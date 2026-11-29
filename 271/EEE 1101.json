@@ -1,0 +1,39 @@
+{
+  "EEE 1101": [
+    [
+      "1",
+      "PC 205",
+      "ASMSU (For EEE)",
+      "Sun & Tue",
+      "9:25 - 10:45 am"
+    ],
+    [
+      "2",
+      "PC 204",
+      "AOMS (for CSE)",
+      "Mon & Wed",
+      "3:05 - 4:25 pm"
+    ],
+    [
+      "3",
+      "PC 204",
+      "ASMSU (for CSE)",
+      "Sun & Tue",
+      "3:05 - 4:25 pm"
+    ],
+    [
+      "4",
+      "PC 204",
+      "IAB (for CSE)",
+      "Mon & Wed",
+      "8:00 - 9:20 am"
+    ],
+    [
+      "5",
+      "PC 204",
+      "Maih (for CSE)",
+      "Sun & Tue",
+      "10:50 - 12:10 pm"
+    ]
+  ]
+}
