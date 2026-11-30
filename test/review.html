@@ -1,0 +1,951 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Teacher Feedback & Rating</title>
+
+<style>
+:root {
+    --primary: #3157d5;
+    --primary-dark: #2443b3;
+    --bg: #f3f6fc;
+    --text: #20283b;
+    --muted: #737e91;
+    --border: #e1e6ef;
+    --white: #ffffff;
+    --success: #16865b;
+    --danger: #d84949;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    padding: 35px 16px;
+    background: var(--bg);
+    color: var(--text);
+    font-family: Inter, "Segoe UI", Arial, sans-serif;
+}
+
+.container {
+    width: 100%;
+    max-width: 720px;
+    margin: auto;
+}
+
+.header {
+    background: var(--primary);
+    color: white;
+    padding: 32px;
+    border-radius: 16px 16px 0 0;
+}
+
+.header h1 {
+    margin: 0 0 10px;
+    font-size: 27px;
+    font-weight: 750;
+}
+
+.header p {
+    margin: 0;
+    line-height: 1.6;
+    opacity: .9;
+    font-size: 14px;
+}
+
+.form-card {
+    background: var(--white);
+    padding: 30px;
+    border-radius: 0 0 16px 16px;
+    box-shadow: 0 10px 35px rgba(25, 45, 90, .07);
+}
+
+.section-title {
+    font-size: 17px;
+    font-weight: 750;
+    margin: 5px 0 22px;
+}
+
+.field {
+    margin-bottom: 23px;
+    position: relative;
+}
+
+label {
+    display: block;
+    font-size: 14px;
+    font-weight: 650;
+    margin-bottom: 9px;
+}
+
+.required {
+    color: var(--danger);
+}
+
+input[type="text"],
+select,
+textarea {
+    width: 100%;
+    padding: 13px 14px;
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    font-size: 14px;
+    color: var(--text);
+    background: white;
+    outline: none;
+    transition: .2s;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px rgba(49, 87, 213, .10);
+}
+
+input[readonly] {
+    background: #f5f7fb;
+    color: #59657a;
+}
+
+textarea {
+    resize: vertical;
+    min-height: 115px;
+    font-family: inherit;
+}
+
+.hint {
+    font-size: 12px;
+    color: var(--muted);
+    margin-top: 7px;
+}
+
+.suggestions {
+    display: none;
+    position: absolute;
+    top: calc(100% - 1px);
+    left: 0;
+    right: 0;
+    max-height: 240px;
+    overflow-y: auto;
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    box-shadow: 0 10px 25px rgba(0,0,0,.10);
+    z-index: 10;
+}
+
+.suggestion {
+    padding: 12px 14px;
+    cursor: pointer;
+    border-bottom: 1px solid #f0f2f6;
+    font-size: 14px;
+}
+
+.suggestion:last-child {
+    border-bottom: none;
+}
+
+.suggestion:hover {
+    background: #f1f4ff;
+}
+
+.suggestion strong {
+    display: block;
+    font-weight: 650;
+}
+
+.suggestion small {
+    color: var(--muted);
+    font-size: 12px;
+}
+
+.rating-group {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 10px;
+}
+
+.rating-option {
+    position: relative;
+}
+
+.rating-option input {
+    position: absolute;
+    opacity: 0;
+}
+
+.rating-option label {
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    text-align: center;
+    padding: 13px 5px;
+    cursor: pointer;
+    margin: 0;
+    font-size: 16px;
+    transition: .2s;
+}
+
+.rating-option input:checked + label {
+    background: var(--primary);
+    color: white;
+    border-color: var(--primary);
+}
+
+.rating-option label:hover {
+    border-color: var(--primary);
+}
+
+.rating-hint {
+    display: flex;
+    justify-content: space-between;
+    font-size: 11px;
+    color: var(--muted);
+    margin-top: 8px;
+}
+
+.divider {
+    height: 1px;
+    background: var(--border);
+    margin: 30px 0;
+}
+
+.submit-btn {
+    width: 100%;
+    padding: 15px;
+    border: none;
+    border-radius: 9px;
+    background: var(--primary);
+    color: white;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: .2s;
+}
+
+.submit-btn:hover {
+    background: var(--primary-dark);
+    transform: translateY(-1px);
+}
+
+.submit-btn:disabled {
+    opacity: .6;
+    cursor: not-allowed;
+    transform: none;
+}
+
+.message {
+    display: none;
+    padding: 14px;
+    border-radius: 9px;
+    margin-top: 18px;
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+.message.success {
+    display: block;
+    background: #e9f8f0;
+    color: #126b45;
+}
+
+.message.error {
+    display: block;
+    background: #fff0f0;
+    color: #b52d2d;
+}
+
+.footer {
+    text-align: center;
+    color: var(--muted);
+    font-size: 12px;
+    margin-top: 20px;
+}
+
+@media(max-width: 520px) {
+    body {
+        padding: 15px 10px;
+    }
+
+    .header {
+        padding: 25px 20px;
+    }
+
+    .header h1 {
+        font-size: 23px;
+    }
+
+    .form-card {
+        padding: 22px 18px;
+    }
+
+    .rating-group {
+        gap: 6px;
+    }
+
+    .rating-option label {
+        padding: 12px 3px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="header">
+        <h1>Teacher Feedback & Rating</h1>
+        <p>Your honest feedback helps improve teaching quality and the overall learning experience. The overall score is calculated automatically from your behavior, teaching and marking ratings.</p>
+    </div>
+
+    <div class="form-card">
+
+        <form
+            id="feedbackForm"
+            action="https://docs.google.com/forms/d/e/1FAIpQLSel3fIxCHXHvniRLALQbHFPjiAeHSQza2FXrBTnVDGCWSrWGA/formResponse"
+            method="POST"
+            target="hidden_iframe"
+        >
+
+            <div class="section-title">Teacher Information</div>
+
+            <div class="field">
+                <label for="teacherSearch">
+                    Search Teacher <span class="required">*</span>
+                </label>
+
+                <input
+                    type="text"
+                    id="teacherSearch"
+                    placeholder="Search by teacher name or code..."
+                    autocomplete="off"
+                    required
+                >
+
+                <div class="suggestions" id="suggestions"></div>
+
+                <div class="hint">
+                    Type a teacher's name or short code and select a suggestion.
+                </div>
+            </div>
+
+            <div class="field">
+                <label for="teacherCode">
+                    Teacher Code Name <span class="required">*</span>
+                </label>
+                <input
+                    type="text"
+                    id="teacherCode"
+                    name="entry.1680374960"
+                    placeholder="Teacher code"
+                    readonly
+                    required
+                >
+            </div>
+
+            <div class="field">
+                <label for="teacherName">
+                    Teacher Full Name <span class="required">*</span>
+                </label>
+                <input
+                    type="text"
+                    id="teacherName"
+                    name="entry.871172094"
+                    placeholder="Teacher full name"
+                    readonly
+                    required
+                >
+            </div>
+
+            <div class="field">
+                <label for="department">
+                    Department Name <span class="required">*</span>
+                </label>
+
+                <select id="department" name="entry.385087286" required>
+                    <option value="" disabled selected>Select Department</option>
+                    <option>Computer Science and Engineering (CSE)</option>
+                    <option>Electrical and Electronic Engineering (EEE)</option>
+                    <option>Business Administration (BBA)</option>
+                    <option>English and Humanities (DEH)</option>
+                    <option>Media Studies and Journalism (MSJ)</option>
+                    <option>Bangla Language and Literature (BLL)</option>
+                    <option>Environmental Studies and Sustainability (ESS)</option>
+                    <option>General Education Department (GED)</option>
+                </select>
+            </div>
+
+            <div class="divider"></div>
+
+            <div class="section-title">Teacher Evaluation</div>
+
+            <div class="field">
+                <label>Behavior Rating <span class="required">*</span></label>
+                <div class="rating-group" id="behaviorRating"></div>
+                <div class="rating-hint">
+                    <span>1 = Poor</span>
+                    <span>5 = Excellent</span>
+                </div>
+            </div>
+
+            <div class="field">
+                <label>Teaching Quality Rating <span class="required">*</span></label>
+                <div class="rating-group" id="teachingRating"></div>
+                <div class="rating-hint">
+                    <span>1 = Poor</span>
+                    <span>5 = Excellent</span>
+                </div>
+            </div>
+
+            <div class="field">
+                <label>Marking Fairness Rating <span class="required">*</span></label>
+                <div class="rating-group" id="markingRating"></div>
+                <div class="rating-hint">
+                    <span>1 = Poor</span>
+                    <span>5 = Excellent</span>
+                </div>
+            </div>
+
+            <div class="field">
+                <label>Overall Rating <span class="required">*</span></label>
+                <div class="rating-group" id="overallRating"></div>
+                <div class="rating-hint">
+                    <span>1 = Poor</span>
+                    <span>5 = Excellent</span>
+                </div>
+            </div>
+
+            <div class="divider"></div>
+
+            <div class="field">
+                <label for="comments">Detailed Review / Comments</label>
+                <textarea
+                    id="comments"
+                    name="entry.1801386573"
+                    placeholder="Share your experience, suggestions, or any additional feedback..."
+                ></textarea>
+            </div>
+
+            <button type="submit" class="submit-btn" id="submitBtn">
+                Submit Feedback
+            </button>
+
+            <div class="message" id="message"></div>
+
+        </form>
+
+    </div>
+
+    <div class="footer">
+        Teacher Feedback & Rating Form &middot; <a href="index.html" style="color:inherit">Back to YouRMS</a>
+    </div>
+
+</div>
+
+<iframe
+    name="hidden_iframe"
+    id="hidden_iframe"
+    style="display:none"
+></iframe>
+
+<script>
+
+// =============================================
+// 1. COMPLETE TEACHER DIRECTORY
+// =============================================
+
+const TEACHERS = {
+    "AKA": "T.M. Abul Kalam Azad",
+    "TBA": "To Be Announced",
+    "MNMA": "Md. Nazmul Abdal",
+    "RaiK": "Raihan Kibria",
+    "FK": "Fatema Khan",
+    "NTNH": "Nazifa Tasnin Hia",
+    "MAP": "Md. Aktaruzzaman Pramanik",
+    "FTZC": "Fariha-Tuz Zahra Chowdhury",
+    "RS": "Rajia Sultana",
+    "AmiS": "Amio Sadman",
+    "IrM": "Iram Mehrin",
+    "ShahA": "Shaheen Ara",
+    "FHS": "Faheem HaSAn Shahed",
+    "TazA": "Tazin Ahmed",
+
+    "AAhM": "Azaz Ahmed",
+    "DMMH": "Md. Mahadhi Hasann",
+    "KHH": "Kaiser Hamidul Huq",
+    "MIUK": "Muhammed Ihsan-Ul-Kabir",
+    "NeG": "Neha Ghose",
+    "SAdA": "Barrister Saad Andalib Aaistu",
+    "SQC": "Selima Quader Chowdhury",
+
+    "AAMM": "Abdullah Al Mahmud",
+    "DSWA": "Sarwar Ahmed",
+    "KAMRH": "K.A.M. Rifat Hasan",
+    "MK": "Moinak Kanungo",
+    "NFH": "Nafia Haque",
+    "SadK": "Sadia Khalid",
+    "SRAL": "Syeda Reshma Akter Laboni",
+
+    "AAR": "Ahmed Abidur Razzaque Khan (GED)",
+    "DZUR": "Zoeb-Ur-Rahman",
+    "KAS": "Kamar Ahmad Simon",
+    "MKB": "Milon Kumar Bhattacharjee",
+    "NIH": "Nishat Hamid",
+    "SahH": "Sahadat Hossain",
+    "SRZ": "Shamim Reza",
+
+    "AB": "Abdul Baten",
+    "EAZ": "Ekhtear Ahmed Zeeshan",
+    "KKK": "Kabya Kritthika",
+    "MKU": "Md Kamal Uddin",
+    "NIUR": "Nayem Imtiaz Uddin Raju",
+    "SahibH": "Sahib Hossain",
+    "SSMJ": "Syeda Sadia Mehjabin (MSJ)",
+
+    "ABM": "Abdul Mannan",
+    "FDAK": "Ferdousi Ara Khatun",
+    "KKS": "Krishna Kumar Saha",
+    "MLM": "Md. LAwha Mahfuz",
+    "NMK": "Naima Khatun",
+    "SakH": "Sakib Hossain",
+    "STHK": "Sk. Tasthekur Hossain Kowshik",
+
+    "AFMM": "A.F.M. Moniruzzaman",
+    "KM": "Kazi Madina",
+    "MM": "Md. Muntasir Mamun",
+    "NNE": "Nazmun Nur Eva",
+    "SAT": "Shirin Akter",
+    "SUAh": "Shamsuddin Ahamad",
+
+    "KMT": "Kazi M. Tarique",
+    "MMP": "Md. Masum Parvez",
+    "NReza": "Nafees Reza",
+    "SaZ": "Sameera Zaman",
+    "SuR": "Sumon Rahman",
+
+    "AMMR": "Al Mahmud Rumman",
+    "FMS": "Faisal Mohammad Shahriar",
+    "LA": "Laboni Akter",
+    "NT": "Nusrat Tajkia (ENG)",
+    "SDA": "Sadia Afrin",
+    "SViA": "Suravi Akhter",
+
+    "ANMFa": "Abu Noor Md Farukh",
+    "GKZ": "GoLAm Kader Zilany",
+    "MaHK": "Mahmud Hasan Khan",
+    "MNUT": "Md Nizam Uddin Tanim",
+    "SDas": "Shatabdi Das",
+    "SWAK": "Shawon Ahmed Kabir",
+
+    "AOMS": "A.O.M. Shamsuddoha",
+    "HaI": "Haseeb Irfanullah",
+    "MaiH": "Mainul Haque",
+    "MoMH": "Mohammed Mozammel Huq",
+    "NUA": "Nasir Uddin Ahmed",
+    "SDH": "Sadia Haque",
+    "TaF": "Tahura Farbin",
+
+    "AR": "Arifa Ghani Rahman",
+    "HBK": "Habiba Kibria",
+    "MAIs": "Md. Aminul Islam",
+    "MosH": "Mosharof Hossainin",
+    "OA": "Oeshwik Ahmed",
+    "TazA": "Tazin Ahmed",
+
+    "ArI": "Arzoo Ismail",
+    "HMR": "Syed Hasib M. Rahman",
+    "MAJB": "Md. Arifujjaman Babu",
+    "MRBR": "Md. Redwan Bin Rahman",
+    "ORS": "Oliur Rahman Sun",
+    "SharN": "Sharminur Nahar",
+    "THR": "Tawhid Reaz, Coordinator EMBA",
+
+    "ARS": "Asma Royhana Sarkar",
+    "HRK": "Harunur Rashid Khan",
+    "MaN": "Mahmudunnabi",
+    "MRMA": "Miduri Rahman Atoshee",
+    "PFQ": "Paromita Fairuz Quarishi",
+    "SHJ": "Shahnaj Husne Jahan",
+    "TJI": "Tahamina Jahan Imran",
+
+    "ASAr": "Abu Sayeed Arif",
+    "IH": "Imran Hossain",
+    "MASQ": "M.Ali Siddiquee",
+    "MSAC": "Md. Saiful Alam Chowdhury",
+    "PH": "Parveen Huda",
+    "ShS": "Shubhankar Shil",
+    "TKDas": "Tusher Kanti Das",
+
+    "ASMR": "Abu Saleh Mohammad Rafi",
+    "MAWA": "Md. Anowarul Abedin",
+    "MSH": "Md. Sazzad Hossainin",
+    "PMR": "Parvez Mahmud Rajib",
+    "SJMF": "Sanjana Mustafa",
+    "TRM": "Tasnova Rahman",
+
+    "ASU": "Ahsann Ullah",
+    "ITH": "Irtifa Haasn",
+    "MAzn": "Muhammad Aminuzzaman",
+    "MSIK": "M Shahidul Islam Khondaker",
+    "SJSQ": "Shah Jafor Sadeek Quaderi",
+    "TRoy": "Tonoy Roy",
+
+    "AT": "Anika Tahsin",
+    "JFR": "Jannatul Ferdous Ruma",
+    "MCy": "Mehek Chowdhury",
+    "MSMM": "Mohammad Sultan Mahmud",
+    "RHF": "Rubaiya Hafiz",
+    "SKHS": "Sakib Hasan Siddiqui",
+    "TSZK": "Towsif Zahin Khan",
+
+    "ATIA": "Antara Ibnat Audhaya",
+    "KAM": "Kader Abdul Muhammad",
+    "MDI": "Md. Didarul Islam",
+    "MSNR": "Md. Shahinur Rahman",
+    "RKH": "Rakib Hasan",
+    "SKTR": "Shawkat Tanveer Rahman",
+    "UAJ": "Umana Anjalin",
+
+    "AUK": "Anirudha Kahaly",
+    "MdKH": "Md Kaviul Hossain",
+    "MSS": "Md. Shawn Sheikh",
+    "RMC": "Rafiq Um Munir Chowdhury",
+    "SLA": "Sadia Lena Alfee",
+    "UH": "Ummay Habiba",
+
+    "AvH": "ABantee Harun",
+    "MGK": "Mohammad Golam Kibria",
+    "MTIs": "Muzhataba Tawkeer Islam",
+    "SMJ": "Sirajum Munira Joti",
+    "UKA": "Uttam Karmaker Aurko",
+
+    "AzH": "Azizul Haque",
+    "MHH": "Muhammad Hasibul Hasan",
+    "MTUS": "Md. Taufiq Us Samad",
+    "RSC": "Rukhsana Choudhury",
+    "SMMR": "S M Mahbubur Rahman",
+    "WA": "Wazir Ahmad",
+
+    "BAK": "Begum Akter Kamal",
+    "MHHr": "MH Haidar",
+    "MUAh": "Mahtab Uddin Ahmed",
+    "RWAIK": "Rezwan Al Islam Khan",
+    "WFU": "Wahida Ferdose Urmi",
+
+    "BCB": "Bikash Chandra Bhowmick",
+    "MinUA": "Minhaz Uddin Ahmed",
+    "MZRM": "Md Ziaur Rahman",
+    "SA": "Shajedul ALAm",
+    "WH": "Wahidur Habib",
+
+    "DS": "Shourav Sikder",
+    "NafM": "Nafees Monsoor",
+    "SABQ": "SArkar Barbaq Quarmal",
+
+    "NAJ": "Nayma Akhter Jahan",
+    "SAC": "Shahana Afrose Chowdhury",
+
+    "NaR": "Nadia Rahman",
+    "NBS": "Nibras Bin SAyed",
+
+    "SRoy": "Somonindro Roy",
+    "DAMT": "Dewan Ahmed Muhtasim",
+    "DSAK": "Sheikh Abdul Kader",
+    "MKK": "Mrittika Kamal",
+    "DSAS": "Dewan Shahnoor Alam Sourav",
+    "SAIS": "Sheriff Al Sire",
+    "DSL": "Sabrina Lutfa",
+    "NPS": "Niluthpaul Sarker",
+    "LN": "Lubaba Nawar",
+    "AMA": "Abul Mansur Ahmed",
+    "NTR": "Naim Tarique",
+    "FES": "Faiham Ebna Sharif",
+    "AniZ": "Anika Zaman",
+    "FMI": "Faiyaz Md. Iqbal",
+    "MAU": "Md. Alauddin",
+    "MSAK": "Md. Shaikh Abrar Kabir",
+    "PMH": "Mahmood Hossain (ESS Head)",
+    "TSN": "Tahseen Nower",
+    "MSMK": "Mst Sumi Khatun",
+    "ASR": "Atanu Shuvam Roy",
+    "IAB": "Ifat Al Baqee",
+    "MFI": "Md. Faisal Imran",
+    "UMR": "Usama Rafid",
+    "MFS": "Mustafiz Shafi",
+    "MTI": "Mohammed Tanvir Imam",
+    "SNY": "Sheikh Nahiyan",
+    "VDG": "Vincent Dip Gomes",
+    "AZI": "Azazul Islam",
+    "MuI": "Muhammad Ibrahim",
+    "MusH": "Mushira Habib",
+    "MYI": "Md Yeasir Iqbal",
+    "NazA": "Nazia Afrin",
+
+    "MIJ": "Mohaimenul Islam Jowarder",
+    "A Rasel": "Ahmed Rasel",
+    "KA": "Kamrul Arefin",
+    "AAJ": "Most. Alpona Akther Jahan",
+    "DAHJ": "Abu Hamja",
+    "KAI": "K M Amirul Islam",
+    "AAMB": "Arshed Ali Matubber",
+    "DhKC": "Dhiman Kumar Chowdhury",
+    "DMMR": "Mohammed Mamun Or Rashid",
+    "AAS": "Al Amin Sheikh",
+    "AATL": "Ayesha Akter Lata",
+    "ABY": "Abir Bin Yousuf",
+    "ADR": "Andalib Rubayat",
+    "AFH": "Ashfaque Hossain",
+    "AFR": "Ashrafur Rahman",
+    "AhS": "Ahmed SharIf",
+    "AziR": "M.M. Azirul Islam Rasel",
+    "EHS": "Emran Hossain Shimul",
+    "FKA": "Farabe Khan Alif",
+    "FSAh": "Foysal Ahmed",
+    "FSK": "Farisa Khalid",
+    "FZT": "Farhana Zamil Tinny",
+    "HN": "Habibun Nahar",
+    "LH": "Laila Habib",
+    "MAbe": "Md.Abedullah",
+    "MAFH": "Md. Ashrafu Haque",
+    "MSC": "Md. Sharafat Chowdhury",
+    "MTK": "Mst. Taskia Khatun",
+    "RBS": "Rubab Salehin",
+    "RDM": "Robindra Mondal",
+    "RKS": "Ramit Kumar Sadhukhan",
+    "RWI": "Rydwanul Islam",
+    "SBMM": "Shawban Mahmud",
+    "SMSM": "Susmita Sangeeta Mridha",
+    "SNM": "Sayeed Noman",
+    "SUA": "Sumaiya Aktari Urmie",
+    "ZN": "Zulker Naeen"
+};
+
+
+// =============================================
+// 2. TEACHER SEARCH AND SELECTION
+// =============================================
+
+const teacherSearch = document.getElementById("teacherSearch");
+const teacherCodeInput = document.getElementById("teacherCode");
+const teacherNameInput = document.getElementById("teacherName");
+const suggestionsBox = document.getElementById("suggestions");
+
+const teacherEntries = Object.entries(TEACHERS);
+
+function selectTeacher(code, name) {
+    teacherCodeInput.value = code;
+    teacherNameInput.value = name;
+    teacherSearch.value = name + " (" + code + ")";
+    suggestionsBox.style.display = "none";
+}
+
+function searchTeachers(query) {
+    const value = query.trim().toLowerCase();
+
+    suggestionsBox.innerHTML = "";
+
+    if (!value) {
+        suggestionsBox.style.display = "none";
+        return;
+    }
+
+    const matches = teacherEntries
+        .filter(([code, name]) =>
+            code.toLowerCase().includes(value) ||
+            name.toLowerCase().includes(value)
+        )
+        .slice(0, 20);
+
+    if (matches.length === 0) {
+        suggestionsBox.innerHTML =
+            '<div class="suggestion">No matching teacher found.</div>';
+
+        suggestionsBox.style.display = "block";
+        return;
+    }
+
+    matches.forEach(([code, name]) => {
+        const item = document.createElement("div");
+        item.className = "suggestion";
+
+        const title = document.createElement("strong");
+        title.textContent = name;
+
+        const subtitle = document.createElement("small");
+        subtitle.textContent = "Teacher Code: " + code;
+
+        item.appendChild(title);
+        item.appendChild(subtitle);
+
+        item.addEventListener("click", () => {
+            selectTeacher(code, name);
+        });
+
+        suggestionsBox.appendChild(item);
+    });
+
+    suggestionsBox.style.display = "block";
+}
+
+teacherSearch.addEventListener("input", function() {
+    teacherCodeInput.value = "";
+    teacherNameInput.value = "";
+
+    searchTeachers(this.value);
+});
+
+document.addEventListener("click", function(event) {
+    if (
+        !teacherSearch.contains(event.target) &&
+        !suggestionsBox.contains(event.target)
+    ) {
+        suggestionsBox.style.display = "none";
+    }
+});
+
+
+// =============================================
+// 3. URL PARAMETER: ?faculty=AKA
+// =============================================
+
+function importTeacherFromURL() {
+    const params = new URLSearchParams(window.location.search);
+    const facultyCode = params.get("faculty");
+
+    if (!facultyCode) return;
+
+    // exact code first, then ignore case; ?name= is used if the code is not in the list
+    let code = facultyCode;
+    if (!TEACHERS[code]) {
+        const hit = Object.keys(TEACHERS).find(k => k.toLowerCase() === facultyCode.trim().toLowerCase());
+        if (hit) code = hit;
+    }
+    const teacherName = TEACHERS[code] || (params.get("name") || "").trim();
+
+    if (teacherName) {
+        selectTeacher(code, teacherName);
+        document.getElementById("department").focus({ preventScroll: true });
+    } else {
+        document.getElementById("message").textContent =
+            "The teacher code in this URL was not found.";
+        document.getElementById("message").className = "message error";
+    }
+}
+
+importTeacherFromURL();
+
+
+// =============================================
+// 4. GENERATE RATING OPTIONS
+// =============================================
+
+const ratingQuestions = [
+    {
+        id: "behaviorRating",
+        name: "entry.401283922"
+    },
+    {
+        id: "teachingRating",
+        name: "entry.602443589"
+    },
+    {
+        id: "markingRating",
+        name: "entry.1262482531"
+    },
+    {
+        id: "overallRating",
+        name: "entry.1598272459"
+    }
+];
+
+ratingQuestions.forEach(question => {
+    const container = document.getElementById(question.id);
+
+    for (let i = 1; i <= 5; i++) {
+        const wrapper = document.createElement("div");
+        wrapper.className = "rating-option";
+
+        const radio = document.createElement("input");
+        radio.type = "radio";
+        radio.name = question.name;
+        radio.id = question.id + "_" + i;
+        radio.value = i;
+        radio.required = true;
+
+        const label = document.createElement("label");
+        label.htmlFor = radio.id;
+        label.textContent = i;
+
+        wrapper.appendChild(radio);
+        wrapper.appendChild(label);
+        container.appendChild(wrapper);
+    }
+});
+
+
+// =============================================
+// 5. FORM SUBMISSION
+// =============================================
+
+const form = document.getElementById("feedbackForm");
+const submitBtn = document.getElementById("submitBtn");
+const message = document.getElementById("message");
+const iframe = document.getElementById("hidden_iframe");
+
+let formSubmitted = false;
+let iframeLoaded = false;
+
+// Ignore the iframe's initial empty-page load.
+iframe.addEventListener("load", function() {
+    if (!formSubmitted) return;
+
+    iframeLoaded = true;
+
+    message.textContent =
+        "Thank you! Your feedback has been submitted. " +
+        "If the submission was accepted by Google Forms, it will appear in the response sheet.";
+
+    message.className = "message success";
+
+    submitBtn.disabled = false;
+    submitBtn.textContent = "Submit Feedback";
+
+    formSubmitted = false;
+});
+
+form.addEventListener("submit", function(event) {
+
+    if (!teacherCodeInput.value || !teacherNameInput.value) {
+        event.preventDefault();
+
+        message.textContent = "Please select a teacher from the search suggestions.";
+        message.className = "message error";
+
+        teacherSearch.focus();
+        return;
+    }
+
+    if (!form.checkValidity()) {
+        event.preventDefault();
+        form.reportValidity();
+        return;
+    }
+
+    formSubmitted = true;
+    iframeLoaded = false;
+
+    submitBtn.disabled = true;
+    submitBtn.textContent = "Submitting...";
+
+    message.className = "message";
+    message.textContent = "";
+});
+
+</script>
+
+</body>
+</html>
