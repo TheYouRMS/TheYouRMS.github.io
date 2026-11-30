@@ -125,10 +125,10 @@
       y.parentNode.insertBefore(t, y);
     })(window, document, "clarity", "script", "meetwzqgp2");
   </script>
-  <script src="https://theyourms.github.io/263/course_data.js"></script>
-  <script src="https://theyourms.github.io/263/course_name.js"></script>
-  <script src="https://theyourms.github.io/263/search.js"></script>
-  <script src="https://theyourms.github.io/263/popup.js"></script>
+  <script src="https://theyourms.github.io/271/course_data.js"></script>
+  <script src="https://theyourms.github.io/271/course_name.js"></script>
+  <script src="https://theyourms.github.io/271/search.js"></script>
+  <script src="https://theyourms.github.io/271/popup.js"></script>
   <style>
     :root {
       --paper: #f7f4ee;
@@ -5269,7 +5269,7 @@ async function loadCourseJSON(courseId, quiet) {
   const candidates = buildCourseIdCandidates(courseId);
   for (const candidate of candidates) {
     try {
-      let response = await fetch(`https://theyourms.github.io/263/${encodeURIComponent(candidate)}.json`);
+      let response = await fetch(`https://theyourms.github.io/271/${encodeURIComponent(candidate)}.json`);
       if (!response.ok) continue;
       let json = await response.json();
       const validatedData = validateAndNormalizeData(json);
