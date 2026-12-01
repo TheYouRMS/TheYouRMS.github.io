@@ -1,36 +1,329 @@
 <!DOCTYPE html>
-<html lang="en"><head>
-<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>About | YouRMS</title>
-<meta name="description" content="What YouRMS is, who it is for and how your data is handled.">
-<link rel="icon" type="image/png" href="https://theyourms.github.io/yourms-icon.png">
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
-<link rel="stylesheet" href="page.css">
-<script src="page.js"></script>
-</head><body>
-<nav class="nav"><div class="nav-in">
-<a class="nav-brand" href="index.html"><img src="https://yourms.netlify.app/YouRMS-banner.png" alt="YouRMS"></a>
-<ul class="nav-links"><li><a href="index.html">App</a></li><li><a href="manual.html">Manual</a></li><li><a href="about.html" class="on">About</a></li><li><a href="contact.html">Contact</a></li></ul>
-<button class="tt" id="tt" aria-label="Light / dark"></button>
-</div></nav>
+<html lang="en">
 
-<div class="wrap">
-<section class="hero"><h1>About YouRMS</h1><p>YouRMS is a free routine maker for ULAB students. Add your courses, pick sections, and see your whole week and exam plan without clashes or spreadsheets.</p></section>
-<section class="sec"><h2>What it does</h2><div class="grid">
-<div class="card"><h3><i class="fas fa-calendar-check"></i>Clash-free picking</h3><p>Every section is checked against your picks. Clashes are dimmed and explained before you can choose them.</p></div>
-<div class="card"><h3><i class="fas fa-wand-magic-sparkles"></i>Routine Builder</h3><p>Choose favourite teachers, days and a time window. YouRMS scores every possible routine and shows the best ones.</p></div>
-<div class="card"><h3><i class="fas fa-star"></i>Student reviews</h3><p>See teacher ratings from other students. The overall score is worked out from behavior, teaching and marking ratings.</p></div>
-<div class="card"><h3><i class="fas fa-share-nodes"></i>Short share links</h3><p>Share a routine with a short link or a QR code that scans quickly.</p></div>
-<div class="card"><h3><i class="fas fa-layer-group"></i>Many routines</h3><p>Keep Plan A, Plan B and more, each with its own courses and sections.</p></div>
-<div class="card"><h3><i class="fas fa-download"></i>Download</h3><p>Save your courses or weekly calendar as a picture with a QR code on it.</p></div>
-</div></section>
-<section class="sec prose"><h2>Your data</h2>
-<p>Your courses, picked sections and routines are saved only in your own browser. There is no account and nothing to sign in to. "Restart" in the menu clears it.</p>
-<p>Teacher reviews are submitted anonymously through a Google Form, and the ratings shown in the app are read from its response sheet. No name or email is asked for.</p>
-<h2>Who made it</h2>
-<p>YouRMS is built and maintained by <a href="https://fb.com/md.shahriar.alam.sikey" target="_blank" rel="noopener">Shahriar</a>, a Computer Science &amp; Engineering student at ULAB, with the help of students who share section data, ideas and bug reports.</p>
-<div class="row"><a class="btn" href="index.html"><i class="fas fa-arrow-right"></i> Open the app</a><a class="btn alt" href="manual.html">Read the manual</a></div></section>
-</div>
-<div class="foot">Developed with <span style="color:#d6453d">&#10084;</span> by <a href="https://fb.com/md.shahriar.alam.sikey" target="_blank" rel="noopener">Shahriar</a></div>
-</body></html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About YouRMS: Free ULAB Routine Maker &amp; Course Scheduler</title>
+    <meta name="description"
+        content="YouRMS is a free ULAB routine maker. Pick sections, avoid class clashes, see exam days, read teacher reviews, build the best routine and share it with a short link or QR code.">
+    <meta name="keywords"
+        content="ULAB routine maker, ULAB course scheduler, ULAB class routine, ULAB exam schedule, ULAB teacher review, university routine builder, YouRMS">
+    <meta name="robots" content="index, follow, max-image-preview:large">
+    <meta name="author" content="Shahriar">
+    <link rel="canonical" href="https://theyourms.github.io/263/about">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="YouRMS">
+    <meta property="og:title" content="About YouRMS: Free ULAB Routine Maker &amp; Course Scheduler">
+    <meta property="og:description"
+        content="Pick sections, avoid clashes, see exams, read teacher reviews and build the best routine for ULAB.">
+    <meta property="og:url" content="https://theyourms.github.io/263/about">
+    <meta property="og:image" content="https://theyourms.github.io/YouRMS-banner.png">
+    <meta property="og:locale" content="en_US">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="About YouRMS: Free ULAB Routine Maker">
+    <meta name="twitter:description"
+        content="Free routine maker for ULAB students: clash detection, exam days, teacher reviews, Routine Builder and QR sharing.">
+    <meta name="twitter:image" content="https://theyourms.github.io/YouRMS-banner.png">
+    <link rel="icon" type="image/png" href="https://theyourms.github.io/yourms-icon.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="page.css">
+    <script
+        type="application/ld+json">[{"@context": "https://schema.org", "@type": "WebApplication", "name": "YouRMS", "alternateName": "YouRMS ULAB Routine Maker", "url": "https://theyourms.github.io/263/", "description": "Free routine maker and course scheduler for ULAB students with clash detection, exam days, weekly calendar, teacher reviews, a routine builder and shareable links.", "applicationCategory": "EducationalApplication", "operatingSystem": "Any (web browser)", "browserRequirements": "Requires JavaScript", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "BDT"}, "inLanguage": "en", "audience": {"@type": "EducationalAudience", "educationalRole": "student"}, "creator": {"@type": "Person", "name": "Shahriar", "url": "https://fb.com/md.shahriar.alam.sikey"}, "featureList": ["Add courses in bulk", "Pick sections with instant clash detection", "Exam day and time for every course", "Weekly calendar with class hours", "Multiple named routines", "Routine Builder with scores", "Teacher ratings and anonymous reviews", "Short share links and QR codes", "Download as picture", "Light and dark theme"]}, {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is YouRMS?", "acceptedAnswer": {"@type": "Answer", "text": "YouRMS is a free online routine maker and course scheduler for ULAB students. You add your courses, pick sections, and it shows clashes, your weekly calendar and exam days in one place."}}, {"@type": "Question", "name": "Is YouRMS free? Do I need an account?", "acceptedAnswer": {"@type": "Answer", "text": "It is free and there is no account or sign-in. Your courses and routines are saved in your own browser."}}, {"@type": "Question", "name": "How does YouRMS avoid class clashes?", "acceptedAnswer": {"@type": "Answer", "text": "Every section is compared with the sections you already picked. A section that overlaps in day and time is faded, and tapping it tells you exactly which course it clashes with."}}, {"@type": "Question", "name": "How does the Routine Builder work?", "acceptedAnswer": {"@type": "Answer", "text": "Choose the teachers you like in order of preference, set the most days you want to come to campus and an earliest start and latest finish. YouRMS tries every combination, removes clashes and shows the best routines with a score out of 100."}}, {"@type": "Question", "name": "How is a teacher's overall rating calculated?", "acceptedAnswer": {"@type": "Answer", "text": "Students rate behavior, teaching quality and marking fairness from 1 to 5. A review's overall score is the average of those three ratings, and a teacher's overall rating is the average across all reviews."}}, {"@type": "Question", "name": "Are teacher reviews anonymous?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. The review form asks only for a department, three ratings and an optional comment. It does not ask for your name or email."}}, {"@type": "Question", "name": "How do I share my routine?", "acceptedAnswer": {"@type": "Answer", "text": "Press Share to get a short link and a QR code. The person who opens it can replace their routines, add to them, or cancel."}}, {"@type": "Question", "name": "Can I keep more than one routine?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. You can keep several routines such as Plan A and Plan B, and rename, duplicate or delete each one."}}, {"@type": "Question", "name": "Where is my data stored?", "acceptedAnswer": {"@type": "Answer", "text": "Only in your browser on your device. Restart clears it. YouRMS has no account system, so nothing about your picks is stored on a server."}}, {"@type": "Question", "name": "Does YouRMS work on my phone?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. It is designed for phones as well as computers, with swipe to delete on course cards and a light and dark theme."}}]}, {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "YouRMS", "item": "https://theyourms.github.io/263/"}, {"@type": "ListItem", "position": 2, "name": "About", "item": "https://theyourms.github.io/263/about"}]}]</script>
+    <script src="page.js"></script>
+</head>
+
+<body>
+    <header>
+        <nav class="nav" aria-label="Main">
+            <div class="nav-in">
+                <a class="nav-brand" href="index.html"><img src="https://yourms.netlify.app/YouRMS-banner.png"
+                        alt="YouRMS logo" width="120" height="30"></a>
+                <ul class="nav-links">
+                    <li><a href="index.html">App</a></li>
+                    <li><a href="manual.html">Manual</a></li>
+                    <li><a href="about.html" class="on" aria-current="page">About</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                </ul>
+                <button class="tt" id="tt" aria-label="Switch light or dark theme"></button>
+            </div>
+        </nav>
+    </header>
+    <main class="wrap">
+        <p class="crumb"><a href="index.html">YouRMS</a> / About</p>
+        <section class="hero" style="padding-top:1rem">
+            <h1>About YouRMS, the free ULAB routine maker</h1>
+            <p>YouRMS helps ULAB students plan a semester without spreadsheets. Add your courses, pick sections, and
+                instantly see class clashes, exam days and your whole week. It is free, needs no account, and works on
+                phones and computers.</p>
+            <div class="row"><a class="btn" href="index.html"><i class="fas fa-arrow-right"></i> Make my routine</a><a
+                    class="btn alt" href="manual.html">Learn how it works</a></div>
+            <ul class="toc" aria-label="On this page">
+                <li><a href="#what">What it is</a></li>
+                <li><a href="#features">All features</a></li>
+                <li><a href="#how">How it works</a></li>
+                <li><a href="#who">Who it is for</a></li>
+                <li><a href="#privacy">Privacy</a></li>
+                <li><a href="#faq">FAQ</a></li>
+            </ul>
+        </section>
+
+        <section class="sec prose" id="what">
+            <h2>What is YouRMS?</h2>
+            <p>YouRMS is a web-based routine maker and course scheduler built for students of the University of Liberal
+                Arts Bangladesh (ULAB). Every semester, students must choose a section for each course so that classes
+                do not overlap and exams do not collide. YouRMS does that checking for you, shows the result as a clear
+                weekly calendar, and lets you compare teachers using real student ratings before you decide.</p>
+            <p>Because it runs in your browser, there is nothing to install. Open the page, add your courses and start
+                picking sections.</p>
+        </section>
+
+        <section class="sec" id="features">
+            <h2>Every feature in detail</h2>
+            <div class="feat">
+                <article>
+                    <h3><i class="fas fa-plus" aria-hidden="true"></i>Add courses in bulk</h3>
+                    <p>Add many courses at once instead of one by one.</p>
+                    <ul>
+                        <li>Type full codes separated by commas or spaces, such as CSE 3201, CSE 3202.</li>
+                        <li>Type part of a code (like CSE 120) or part of a course name to search, then tick every
+                            course you want.</li>
+                        <li>Half-typed codes are only used as a search and are never added by mistake.</li>
+                        <li>UNESCO and other hyphenated course codes are supported.</li>
+                    </ul>
+                </article>
+                <article>
+                    <h3><i class="fas fa-hand-pointer" aria-hidden="true"></i>Pick sections in card or table view</h3>
+                    <p>Every course lists all its sections with section number, room, teacher, days and time.</p>
+                    <ul>
+                        <li>Tap anywhere on a card or table row to pick a section. A green tick shows what you picked,
+                            in both views.</li>
+                        <li>Tap again to remove it. Picking another section of the same course asks before replacing.
+                        </li>
+                        <li>Your preferred view is remembered.</li>
+                    </ul>
+                </article>
+                <article>
+                    <h3><i class="fas fa-triangle-exclamation" aria-hidden="true"></i>Instant class clash detection</h3>
+                    <p>YouRMS compares every section with your picks by day and time.</p>
+                    <ul>
+                        <li>Clashing sections are faded so you do not choose them by accident.</li>
+                        <li>Tap a faded section to see exactly which course, day and time it overlaps.</li>
+                    </ul>
+                </article>
+                <article>
+                    <h3><i class="fas fa-graduation-cap" aria-hidden="true"></i>Course names and exam schedule</h3>
+                    <p>Your Courses shows the course code and name, section, teacher, days, time and room, together with
+                        the exam day and time, so exam clashes are easy to spot.</p>
+                </article>
+                <article>
+                    <h3><i class="fas fa-calendar-week" aria-hidden="true"></i>Weekly calendar and daily schedule</h3>
+                    <p>A colour-coded calendar draws each class. Summary numbers show days on campus, class hours per
+                        week, earliest start and latest finish.</p>
+                </article>
+                <article>
+                    <h3><i class="fas fa-layer-group" aria-hidden="true"></i>Multiple named routines</h3>
+                    <p>Keep several plans at once, such as Plan A and Plan B.</p>
+                    <ul>
+                        <li>Create, rename, duplicate and delete routines.</li>
+                        <li>A new routine can start empty, from the same courses, or as a full copy.</li>
+                    </ul>
+                </article>
+                <article>
+                    <h3><i class="fas fa-wand-magic-sparkles" aria-hidden="true"></i>Routine Builder with scores</h3>
+                    <p>Let YouRMS build the routine for you.</p>
+                    <ul>
+                        <li>Choose favourite teachers per course in order of preference, or leave a course open to allow
+                            every teacher.</li>
+                        <li>Optionally pick exact sections.</li>
+                        <li>Set the most days you can come to campus and your earliest start and latest finish.</li>
+                        <li>YouRMS tries every combination, removes clashes and ranks the rest with a score out of 100
+                            based on your teacher choices, time window, gaps and days.</li>
+                        <li>Use a result in your current routine, save it as a new routine, or save the top three at
+                            once.</li>
+                    </ul>
+                </article>
+                <article>
+                    <h3><i class="fas fa-star" aria-hidden="true"></i>Teacher ratings and reviews</h3>
+                    <p>See what other students say before you choose a section.</p>
+                    <ul>
+                        <li>Stars show the average rating and the number of student evaluations.</li>
+                        <li>The review window lists behavior, teaching and marking ratings and written comments.</li>
+                        <li>The overall score is calculated automatically as the average of behavior, teaching and
+                            marking.</li>
+                    </ul>
+                </article>
+                <article>
+                    <h3><i class="fas fa-pen-to-square" aria-hidden="true"></i>Anonymous review form inside the popup
+                    </h3>
+                    <p>Press Submit your review in the review window and a short form opens with the teacher already
+                        filled in. Choose a department, rate behavior, teaching and marking from 1 to 5, add an optional
+                        comment and send. The form disappears and a thank-you message is shown. No name or email is
+                        asked.</p>
+                </article>
+                <article>
+                    <h3><i class="fas fa-magnifying-glass" aria-hidden="true"></i>Teacher lookup</h3>
+                    <p>Tap any teacher name, in sections, in Your Courses or in the review window, to open a popup web
+                        search for the teacher's full name plus ULAB Faculty.</p>
+                </article>
+                <article>
+                    <h3><i class="fas fa-share-nodes" aria-hidden="true"></i>Short share links and QR codes</h3>
+                    <p>Share one routine or all of them with a short link and a QR code made to scan quickly. The person
+                        who opens it can replace their routines, add to them, or cancel.</p>
+                </article>
+                <article>
+                    <h3><i class="fas fa-download" aria-hidden="true"></i>Download as a picture</h3>
+                    <p>Save your courses or weekly calendar as a PNG image with a QR code on it, ready to send or print.
+                    </p>
+                </article>
+                <article>
+                    <h3><i class="fas fa-moon" aria-hidden="true"></i>Light and dark theme</h3>
+                    <p>Switch between light and dark at any time. Your choice is remembered.</p>
+                </article>
+                <article>
+                    <h3><i class="fas fa-mobile-screen" aria-hidden="true"></i>Made for phones</h3>
+                    <p>The layout adapts to small screens. Swipe a course card sideways to delete it, and drag the
+                        Routine Builder header down to close it.</p>
+                </article>
+                <article>
+                    <h3><i class="fas fa-lock" aria-hidden="true"></i>Private by design</h3>
+                    <p>Your courses, picks and routines are saved only in your own browser. There is no account. Restart
+                        clears everything.</p>
+                </article>
+            </div>
+        </section>
+
+        <section class="sec" id="how">
+            <h2>How YouRMS works in four steps</h2>
+            <ol class="steps">
+                <li>
+                    <div><b>Add your courses</b><span>Press the + button, search by code or name, tick your courses and
+                            add them.</span></div>
+                </li>
+                <li>
+                    <div><b>Pick a section for each course</b><span>Tap a card or row. Clashing sections fade out, so
+                            every pick is safe.</span></div>
+                </li>
+                <li>
+                    <div><b>Compare teachers or let YouRMS build it</b><span>Read ratings and reviews, or open the
+                            Routine Builder to get ranked, clash-free routines.</span></div>
+                </li>
+                <li>
+                    <div><b>Save and share</b><span>Download a picture, or share a short link or QR code with
+                            friends.</span></div>
+                </li>
+            </ol>
+        </section>
+
+        <section class="sec prose" id="who">
+            <h2>Who is YouRMS for?</h2>
+            <p>New students choosing sections for the first time, continuing students who want the best teachers and a
+                compact schedule, and anyone who wants to compare a few plans before registration. It is made for ULAB
+                students, but the idea works for any university that publishes section data.</p>
+        </section>
+
+        <section class="sec prose" id="privacy">
+            <h2>Privacy and your data</h2>
+            <p>Your courses, picked sections and routines are saved only in your own browser. There is no account and no
+                sign-in. Using Restart clears it all.</p>
+            <p>Teacher reviews are anonymous. The form collects a department, three ratings and an optional comment, and
+                never asks for your name or email. Ratings shown in the app come from those submitted reviews.</p>
+            <p>YouRMS is a student-made tool and is not an official ULAB service. Always confirm your final registration
+                with the university.</p>
+        </section>
+
+        <section class="sec" id="faq">
+            <h2>Frequently asked questions</h2>
+            <details class="q">
+                <summary>
+                    <h3 style="font-size:1rem;margin:0">What is YouRMS?</h3>
+                </summary>
+                <p>YouRMS is a free online routine maker and course scheduler for ULAB students. You add your courses,
+                    pick sections, and it shows clashes, your weekly calendar and exam days in one place.</p>
+            </details>
+            <details class="q">
+                <summary>
+                    <h3 style="font-size:1rem;margin:0">Is YouRMS free? Do I need an account?</h3>
+                </summary>
+                <p>It is free and there is no account or sign-in. Your courses and routines are saved in your own
+                    browser.</p>
+            </details>
+            <details class="q">
+                <summary>
+                    <h3 style="font-size:1rem;margin:0">How does YouRMS avoid class clashes?</h3>
+                </summary>
+                <p>Every section is compared with the sections you already picked. A section that overlaps in day and
+                    time is faded, and tapping it tells you exactly which course it clashes with.</p>
+            </details>
+            <details class="q">
+                <summary>
+                    <h3 style="font-size:1rem;margin:0">How does the Routine Builder work?</h3>
+                </summary>
+                <p>Choose the teachers you like in order of preference, set the most days you want to come to campus and
+                    an earliest start and latest finish. YouRMS tries every combination, removes clashes and shows the
+                    best routines with a score out of 100.</p>
+            </details>
+            <details class="q">
+                <summary>
+                    <h3 style="font-size:1rem;margin:0">How is a teacher's overall rating calculated?</h3>
+                </summary>
+                <p>Students rate behavior, teaching quality and marking fairness from 1 to 5. A review's overall score
+                    is the average of those three ratings, and a teacher's overall rating is the average across all
+                    reviews.</p>
+            </details>
+            <details class="q">
+                <summary>
+                    <h3 style="font-size:1rem;margin:0">Are teacher reviews anonymous?</h3>
+                </summary>
+                <p>Yes. The review form asks only for a department, three ratings and an optional comment. It does not
+                    ask for your name or email.</p>
+            </details>
+            <details class="q">
+                <summary>
+                    <h3 style="font-size:1rem;margin:0">How do I share my routine?</h3>
+                </summary>
+                <p>Press Share to get a short link and a QR code. The person who opens it can replace their routines,
+                    add to them, or cancel.</p>
+            </details>
+            <details class="q">
+                <summary>
+                    <h3 style="font-size:1rem;margin:0">Can I keep more than one routine?</h3>
+                </summary>
+                <p>Yes. You can keep several routines such as Plan A and Plan B, and rename, duplicate or delete each
+                    one.</p>
+            </details>
+            <details class="q">
+                <summary>
+                    <h3 style="font-size:1rem;margin:0">Where is my data stored?</h3>
+                </summary>
+                <p>Only in your browser on your device. Restart clears it. YouRMS has no account system, so nothing
+                    about your picks is stored on a server.</p>
+            </details>
+            <details class="q">
+                <summary>
+                    <h3 style="font-size:1rem;margin:0">Does YouRMS work on my phone?</h3>
+                </summary>
+                <p>Yes. It is designed for phones as well as computers, with swipe to delete on course cards and a light
+                    and dark theme.</p>
+            </details>
+        </section>
+
+        <section class="sec prose">
+            <h2>Built by a student, improved by students</h2>
+            <p>YouRMS is built and maintained by <a href="https://fb.com/md.shahriar.alam.sikey" target="_blank"
+                    rel="noopener">Shahriar</a>, a Computer Science &amp; Engineering student at ULAB, with ideas and
+                bug reports from the student community. Found a mistake or want a feature? Visit the <a
+                    href="contact.html">contact page</a>.</p>
+            <div class="row"><a class="btn" href="index.html"><i class="fas fa-arrow-right"></i> Open YouRMS</a><a
+                    class="btn alt" href="manual.html">Read the manual</a></div>
+        </section>
+    </main>
+    <footer class="foot">Developed with <span style="color:#d6453d" aria-hidden="true">&#10084;</span> by <a
+            href="https://fb.com/md.shahriar.alam.sikey" target="_blank" rel="noopener">Shahriar</a> &middot; <a
+            href="index.html">App</a> &middot; <a href="manual.html">Manual</a> &middot; <a
+            href="contact.html">Contact</a></footer>
+</body>
+
+</html>
