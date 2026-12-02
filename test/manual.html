@@ -1022,8 +1022,8 @@
       /* Paste your YouTube link or video ID between the quotes, e.g. 'https://youtu.be/XXXXXXXXXXX' */
       var VIDEO = '';
 
-      function $(s, r) {return (r || document).querySelector(s)}
-      function esc(s) {return String(s).replace(/[&<>"']/g, function (c) {return {'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]})}
+      function $(s, r) { return (r || document).querySelector(s) }
+      function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c] }) }
       /* video */
       (function () {
         var box = $('#vid'), id = '';
@@ -1037,29 +1037,29 @@
       var COURSES = {
         'CSE 1201': {
           name: 'Intro to Programming', secs: [
-            {n: '1', t: 'TA', tn: 'Demo Teacher A', d: ['Sun', 'Tue'], s: 650, e: 730, r: 4.2},
-            {n: '2', t: 'TB', tn: 'Demo Teacher B', d: ['Mon', 'Wed'], s: 650, e: 730, r: 3.8}]
+            { n: '1', t: 'TA', tn: 'Demo Teacher A', d: ['Sun', 'Tue'], s: 650, e: 730, r: 4.2 },
+            { n: '2', t: 'TB', tn: 'Demo Teacher B', d: ['Mon', 'Wed'], s: 650, e: 730, r: 3.8 }]
         },
         'MAT 1101': {
           name: 'Calculus I', secs: [
-            {n: '1', t: 'TC', tn: 'Demo Teacher C', d: ['Sun', 'Tue'], s: 660, e: 740, r: 4.5},
-            {n: '2', t: 'TD', tn: 'Demo Teacher D', d: ['Mon', 'Wed'], s: 660, e: 740, r: 3.9},
-            {n: '3', t: 'TC', tn: 'Demo Teacher C', d: ['Sun', 'Tue'], s: 740, e: 820, r: 4.5}]
+            { n: '1', t: 'TC', tn: 'Demo Teacher C', d: ['Sun', 'Tue'], s: 660, e: 740, r: 4.5 },
+            { n: '2', t: 'TD', tn: 'Demo Teacher D', d: ['Mon', 'Wed'], s: 660, e: 740, r: 3.9 },
+            { n: '3', t: 'TC', tn: 'Demo Teacher C', d: ['Sun', 'Tue'], s: 740, e: 820, r: 4.5 }]
         },
         'ENG 1011': {
           name: 'English Composition', secs: [
-            {n: '1', t: 'TE', tn: 'Demo Teacher E', d: ['Thu'], s: 540, e: 620, r: 4.0},
-            {n: '2', t: 'TE', tn: 'Demo Teacher E', d: ['Thu'], s: 630, e: 710, r: 4.0}]
+            { n: '1', t: 'TE', tn: 'Demo Teacher E', d: ['Thu'], s: 540, e: 620, r: 4.0 },
+            { n: '2', t: 'TE', tn: 'Demo Teacher E', d: ['Thu'], s: 630, e: 710, r: 4.0 }]
         }
       };
       var ORDER = Object.keys(COURSES), COL = ['#b14323', '#2f6b4f', '#2557a7'];
       var added = [], picks = {}, ranks = {}, ticks = {}, maxDays = 3;
-      function fmt(m) {var h = Math.floor(m / 60), mm = m % 60, ap = h >= 12 ? 'pm' : 'am'; if (h > 12) h -= 12; if (h === 0) h = 12; return h + ':' + (mm < 10 ? '0' : '') + mm + ' ' + ap}
-      function sec(c, n) {return COURSES[c].secs.filter(function (x) {return x.n === n})[0]}
-      function over(a, b) {return a.d.some(function (d) {return b.d.indexOf(d) > -1}) && a.s < b.e && b.s < a.e}
-      function clashOf(c, s) {for (var k in picks) {if (k === c) continue; var o = sec(k, picks[k]); if (over(s, o)) return {c: k, s: o, day: s.d.filter(function (d) {return o.d.indexOf(d) > -1})[0]}} return null}
-      function npicks() {return Object.keys(picks).length}
-      function stars(r) {var h = ''; for (var i = 1; i <= 5; i++)h += '<i class="' + (r >= i - .25 ? 'fa-solid' : 'fa-regular') + ' fa-star"></i>'; return h}
+      function fmt(m) { var h = Math.floor(m / 60), mm = m % 60, ap = h >= 12 ? 'pm' : 'am'; if (h > 12) h -= 12; if (h === 0) h = 12; return h + ':' + (mm < 10 ? '0' : '') + mm + ' ' + ap }
+      function sec(c, n) { return COURSES[c].secs.filter(function (x) { return x.n === n })[0] }
+      function over(a, b) { return a.d.some(function (d) { return b.d.indexOf(d) > -1 }) && a.s < b.e && b.s < a.e }
+      function clashOf(c, s) { for (var k in picks) { if (k === c) continue; var o = sec(k, picks[k]); if (over(s, o)) return { c: k, s: o, day: s.d.filter(function (d) { return o.d.indexOf(d) > -1 })[0] } } return null }
+      function npicks() { return Object.keys(picks).length }
+      function stars(r) { var h = ''; for (var i = 1; i <= 5; i++)h += '<i class="' + (r >= i - .25 ? 'fa-solid' : 'fa-regular') + ' fa-star"></i>'; return h }
 
       /* render */
       var elE = $('#sbEmpty'), elC = $('#sbCourses'), elCal = $('#sbCalWrap');
@@ -1076,20 +1076,20 @@
         renderCal();
       }
       function renderCal() {
-        var ks = Object.keys(picks); if (!ks.length) {elCal.hidden = true; elCal.innerHTML = ''; return }
+        var ks = Object.keys(picks); if (!ks.length) { elCal.hidden = true; elCal.innerHTML = ''; return }
         var days = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu'], min = 1e9, max = 0, hrs = 0, used = {};
-        ks.forEach(function (k) {var s = sec(k, picks[k]); min = Math.min(min, s.s); max = Math.max(max, s.e); hrs += (s.e - s.s) * s.d.length / 60; s.d.forEach(function (d) {used[d] = 1})});
+        ks.forEach(function (k) { var s = sec(k, picks[k]); min = Math.min(min, s.s); max = Math.max(max, s.e); hrs += (s.e - s.s) * s.d.length / 60; s.d.forEach(function (d) { used[d] = 1 }) });
         var g0 = Math.floor((min - 30) / 60) * 60, g1 = Math.ceil((max + 30) / 60) * 60, T = g1 - g0;
-        var cols = days.filter(function (d) {return used[d]}).map(function (d) {
-          return '<div class="col"><em>' + d + '</em>' + ks.filter(function (k) {return sec(k, picks[k]).d.indexOf(d) > -1}).map(function (k) {var s = sec(k, picks[k]); return '<div class="blk" style="top:' + ((s.s - g0) / T * 100) + '%;height:' + ((s.e - s.s) / T * 100) + '%;background:' + COL[ORDER.indexOf(k)] + '">' + k + '</div>'}).join('') + '</div>'
+        var cols = days.filter(function (d) { return used[d] }).map(function (d) {
+          return '<div class="col"><em>' + d + '</em>' + ks.filter(function (k) { return sec(k, picks[k]).d.indexOf(d) > -1 }).map(function (k) { var s = sec(k, picks[k]); return '<div class="blk" style="top:' + ((s.s - g0) / T * 100) + '%;height:' + ((s.e - s.s) / T * 100) + '%;background:' + COL[ORDER.indexOf(k)] + '">' + k + '</div>' }).join('') + '</div>'
         }).join('');
         elCal.hidden = false;
         elCal.innerHTML = '<div class="calbox fade"><h4><i class="fas fa-calendar-week"></i> Your week</h4><div class="stats"><div class="stat"><b>' + Object.keys(used).length + '</b><span>days on campus</span></div><div class="stat"><b>' + (Math.round(hrs * 10) / 10) + '</b><span>class hours / week</span></div><div class="stat"><b>' + fmt(min) + '</b><span>earliest start</span></div><div class="stat"><b>' + fmt(max) + '</b><span>latest finish</span></div></div><div class="cal">' + cols + '</div></div>';
       }
 
       /* dialogs */
-      function closeD() {document.querySelectorAll('.dlg.show').forEach(function (d) {d.classList.remove('show')})}
-      function openD(id) {closeD(); $('#' + id).classList.add('show')}
+      function closeD() { document.querySelectorAll('.dlg.show').forEach(function (d) { d.classList.remove('show') }) }
+      function openD(id) { closeD(); $('#' + id).classList.add('show') }
       $('#sb').addEventListener('click', function (e) {
         if (e.target.closest('[data-close]')) closeD();
         else if (e.target.classList && e.target.classList.contains('dlg')) closeD();
@@ -1098,34 +1098,34 @@
       /* add dialog */
       function paintAdd() {
         var q = $('#acInput').value.replace(/\s+/g, '').toUpperCase();
-        $('#acList').innerHTML = ORDER.filter(function (c) {return !q || ticks[c] || c.replace(/ /g, '').indexOf(q) > -1 || COURSES[c].name.toUpperCase().replace(/\s+/g, '').indexOf(q) > -1}).map(function (c) {
+        $('#acList').innerHTML = ORDER.filter(function (c) { return !q || ticks[c] || c.replace(/ /g, '').indexOf(q) > -1 || COURSES[c].name.toUpperCase().replace(/\s+/g, '').indexOf(q) > -1 }).map(function (c) {
           return '<label class="lrow' + (ticks[c] ? ' on' : '') + '"><input type="checkbox" data-c="' + c + '"' + (ticks[c] ? ' checked' : '') + '><b>' + c + '</b><span>' + COURSES[c].name + '</span></label>'
         }).join('') || '<div class="help">No match.</div>';
-        var ok = ticks['CSE 1201'] && ticks['MAT 1101'], n = Object.keys(ticks).filter(function (k) {return ticks[k]}).length;
+        var ok = ticks['CSE 1201'] && ticks['MAT 1101'], n = Object.keys(ticks).filter(function (k) { return ticks[k] }).length;
         $('#acAdd').disabled = !ok; $('#acAdd').textContent = n > 1 ? 'Add ' + n + ' courses' : 'Add';
         $('#acNote').textContent = ok ? '' : 'Tick CSE 1201 and MAT 1101';
       }
-      $('#acInput').addEventListener('input', function () {paintAdd(); emit('typed')});
-      $('#acList').addEventListener('change', function (e) {var c = e.target.getAttribute('data-c'); if (c) {ticks[c] = e.target.checked; paintAdd()} });
+      $('#acInput').addEventListener('input', function () { paintAdd(); emit('typed') });
+      $('#acList').addEventListener('change', function (e) { var c = e.target.getAttribute('data-c'); if (c) { ticks[c] = e.target.checked; paintAdd() } });
       $('#acAdd').addEventListener('click', function () {
-        added = ORDER.filter(function (c) {return ticks[c]}); closeD(); render(); emit('added');
+        added = ORDER.filter(function (c) { return ticks[c] }); closeD(); render(); emit('added');
       });
-      $('#sbAdd').addEventListener('click', function () {$('#acInput').value = ''; paintAdd(); openD('dAdd'); emit('addOpen'); setTimeout(function () {$('#acInput').focus({preventScroll: true})}, 50)});
+      $('#sbAdd').addEventListener('click', function () { $('#acInput').value = ''; paintAdd(); openD('dAdd'); emit('addOpen'); setTimeout(function () { $('#acInput').focus({ preventScroll: true }) }, 50) });
 
       /* cards */
       elC.addEventListener('click', function (e) {
         var tl = e.target.closest('.tl'), rb = e.target.closest('.rev-btn'), cd = e.target.closest('.cd');
-        if (tl) {showTeacher(tl.getAttribute('data-t')); return }
-        if (rb) {showReview(rb.getAttribute('data-t')); return }
+        if (tl) { showTeacher(tl.getAttribute('data-t')); return }
+        if (rb) { showReview(rb.getAttribute('data-t')); return }
         if (!cd) return;
         var c = cd.getAttribute('data-c'), n = cd.getAttribute('data-n');
-        if (picks[c] === n) {delete picks[c]; render(); return }
+        if (picks[c] === n) { delete picks[c]; render(); return }
         var cl = clashOf(c, sec(c, n));
-        if (cl) {$('#msgTxt').innerHTML = 'Clashes with <b>' + cl.c + ' Sec ' + cl.s.n + '</b> on <b>' + cl.day + '</b> at <b>' + fmt(cl.s.s) + ' - ' + fmt(cl.s.e) + '</b>. Nothing was added.'; openD('dMsg'); emit('clashTapped'); return }
+        if (cl) { $('#msgTxt').innerHTML = 'Clashes with <b>' + cl.c + ' Sec ' + cl.s.n + '</b> on <b>' + cl.day + '</b> at <b>' + fmt(cl.s.s) + ' - ' + fmt(cl.s.e) + '</b>. Nothing was added.'; openD('dMsg'); emit('clashTapped'); return }
         picks[c] = n; render(); emit('picked'); if (npicks() >= 2) emit('picked2');
       });
-      function teacherName(t) {for (var c in COURSES) {var s = COURSES[c].secs.filter(function (x) {return x.t === t})[0]; if (s) return s.tn} return t}
-      function showTeacher(t) {$('#tq').textContent = teacherName(t) + ' ULAB Faculty'; openD('dTeacher'); emit('teacherTap')}
+      function teacherName(t) { for (var c in COURSES) { var s = COURSES[c].secs.filter(function (x) { return x.t === t })[0]; if (s) return s.tn } return t }
+      function showTeacher(t) { $('#tq').textContent = teacherName(t) + ' ULAB Faculty'; openD('dTeacher'); emit('teacherTap') }
 
       /* review popup: form appears only after "Submit your review" */
       function showReview(t) {
@@ -1136,24 +1136,24 @@
       $('#rvBox').addEventListener('click', function (e) {
         if (e.target.closest('#rvOpen')) {
           $('#rvCta').style.display = 'none';
-          var rate = function (k, l) {return '<fieldset class="fs"><legend>' + l + '</legend><div class="opts">' + [1, 2, 3, 4, 5].map(function (n) {return '<div><input type="radio" name="rv_' + k + '" id="rv_' + k + n + '" value="' + n + '"><label for="rv_' + k + n + '">' + n + '</label></div>'}).join('') + '</div></fieldset>'};
+          var rate = function (k, l) { return '<fieldset class="fs"><legend>' + l + '</legend><div class="opts">' + [1, 2, 3, 4, 5].map(function (n) { return '<div><input type="radio" name="rv_' + k + '" id="rv_' + k + n + '" value="' + n + '"><label for="rv_' + k + n + '">' + n + '</label></div>' }).join('') + '</div></fieldset>' };
           $('#rvWrap').innerHTML = '<form id="rvForm" class="fade" novalidate><h4 style="margin-top:.8rem">Your review</h4>' + rate('b', 'Behavior') + rate('t', 'Teaching quality') + rate('m', 'Marking fairness') + '<textarea class="ta" placeholder="Comment (optional)"></textarea><div class="err" id="rvErr" hidden></div><div class="dact"><button type="submit" class="b p">Send review</button></div></form>';
-          $('#rvWrap').scrollIntoView({block: 'nearest'}); emit('formOpen');
+          $('#rvWrap').scrollIntoView({ block: 'nearest' }); emit('formOpen');
         }
       });
       $('#rvBox').addEventListener('submit', function (e) {
         e.preventDefault();
-        var f = e.target, ok = ['b', 't', 'm'].every(function (k) {return f.querySelector('input[name=rv_' + k + ']:checked')});
-        if (!ok) {$('#rvErr').textContent = 'Please give all three ratings.'; $('#rvErr').hidden = false; return }
+        var f = e.target, ok = ['b', 't', 'm'].every(function (k) { return f.querySelector('input[name=rv_' + k + ']:checked') });
+        if (!ok) { $('#rvErr').textContent = 'Please give all three ratings.'; $('#rvErr').hidden = false; return }
         $('#rvWrap').innerHTML = '<div class="ok fade"><i class="fa-solid fa-circle-check"></i><div><b>Thank you! Your review was submitted.</b><span>Practice only: nothing was really sent.</span></div></div>';
         emit('sent');
       });
 
       /* builder */
-      function teachersOf(c) {var u = []; COURSES[c].secs.forEach(function (s) {if (u.indexOf(s.t) < 0) u.push(s.t)}); return u}
+      function teachersOf(c) { var u = []; COURSES[c].secs.forEach(function (s) { if (u.indexOf(s.t) < 0) u.push(s.t) }); return u }
       function paintBuild(res) {
         $('#bdBox').innerHTML = '<h4>Routine Builder <button class="x" data-close aria-label="Close">&times;</button></h4><div class="help" style="margin-top:0">Tap teachers in the order you like them. Skip a course to allow everyone.</div>' +
-          added.map(function (c) {var rk = ranks[c] || []; return '<div style="margin-bottom:.6rem"><b>' + c + '</b><div style="margin-top:.3rem">' + teachersOf(c).map(function (t) {var i = rk.indexOf(t); return '<button class="chip' + (i > -1 ? ' r' : '') + '" data-c="' + c + '" data-t="' + t + '">' + (i > -1 ? '<b>' + (i + 1) + '</b>' : '') + teacherName(t) + '</button>'}).join('') + '</div></div>'}).join('') +
+          added.map(function (c) { var rk = ranks[c] || []; return '<div style="margin-bottom:.6rem"><b>' + c + '</b><div style="margin-top:.3rem">' + teachersOf(c).map(function (t) { var i = rk.indexOf(t); return '<button class="chip' + (i > -1 ? ' r' : '') + '" data-c="' + c + '" data-t="' + t + '">' + (i > -1 ? '<b>' + (i + 1) + '</b>' : '') + teacherName(t) + '</button>' }).join('') + '</div></div>' }).join('') +
           '<div style="margin:.3rem 0">Most days on campus <span class="stp"><button data-d="-1" aria-label="Fewer">&minus;</button><b>' + maxDays + '</b><button data-d="1" aria-label="More">+</button></span></div><div class="dact"><button class="b p" id="bdGo"><i class="fas fa-wand-magic-sparkles"></i> Build my routine</button></div><div id="bdRes">' + (res || '') + '</div>';
       }
       function solve() {
@@ -1161,104 +1161,104 @@
         function rec(i, asg) {
           if (i === added.length) {
             var days = {}, tot = 0;
-            Object.keys(asg).forEach(function (c) {var s = sec(c, asg[c]); s.d.forEach(function (d) {days[d] = 1}); var rk = ranks[c] || []; tot += rk.length ? (rk.indexOf(s.t) === 0 ? 1 : rk.indexOf(s.t) === 1 ? .7 : .4) : 1});
+            Object.keys(asg).forEach(function (c) { var s = sec(c, asg[c]); s.d.forEach(function (d) { days[d] = 1 }); var rk = ranks[c] || []; tot += rk.length ? (rk.indexOf(s.t) === 0 ? 1 : rk.indexOf(s.t) === 1 ? .7 : .4) : 1 });
             var nd = Object.keys(days).length; if (nd > maxDays) return;
-            out.push({a: JSON.parse(JSON.stringify(asg)), days: nd, score: Math.min(100, Math.round(50 + tot / added.length * 35 + (maxDays - nd) * 5))}); return
+            out.push({ a: JSON.parse(JSON.stringify(asg)), days: nd, score: Math.min(100, Math.round(50 + tot / added.length * 35 + (maxDays - nd) * 5)) }); return
           }
           var c = added[i];
           COURSES[c].secs.forEach(function (s) {
             var rk = ranks[c] || []; if (rk.length && rk.indexOf(s.t) < 0) return;
-            for (var k in asg) {if (over(s, sec(k, asg[k]))) return }
+            for (var k in asg) { if (over(s, sec(k, asg[k]))) return }
             asg[c] = s.n; rec(i + 1, asg); delete asg[c];
           });
         }
-        rec(0, {}); out.sort(function (a, b) {return b.score - a.score}); return out.slice(0, 3);
+        rec(0, {}); out.sort(function (a, b) { return b.score - a.score }); return out.slice(0, 3);
       }
-      $('#sbBuild').addEventListener('click', function () {paintBuild(); openD('dBuild'); emit('buildOpen')});
+      $('#sbBuild').addEventListener('click', function () { paintBuild(); openD('dBuild'); emit('buildOpen') });
       $('#bdBox').addEventListener('click', function (e) {
         var ch = e.target.closest('.chip'), dd = e.target.closest('[data-d]'), go = e.target.closest('#bdGo'), use = e.target.closest('[data-use]');
-        if (ch) {var c = ch.getAttribute('data-c'), t = ch.getAttribute('data-t'), rk = ranks[c] = ranks[c] || [], i = rk.indexOf(t); if (i > -1) rk.splice(i, 1); else rk.push(t); paintBuild(); emit('ranked')}
-        else if (dd) {maxDays = Math.max(1, Math.min(5, maxDays + (+dd.getAttribute('data-d')))); paintBuild()}
+        if (ch) { var c = ch.getAttribute('data-c'), t = ch.getAttribute('data-t'), rk = ranks[c] = ranks[c] || [], i = rk.indexOf(t); if (i > -1) rk.splice(i, 1); else rk.push(t); paintBuild(); emit('ranked') }
+        else if (dd) { maxDays = Math.max(1, Math.min(5, maxDays + (+dd.getAttribute('data-d')))); paintBuild() }
         else if (go) {
-          var r = solve(), h = r.length ? r.map(function (x, i) {return '<div class="res fade"><div class="h">Routine ' + (i + 1) + (i === 0 ? ' <span class="bd">Best</span>' : '') + ' <span class="bd">' + x.score + '/100</span><span style="color:var(--ink-faint);font-weight:500;font-size:.78rem">' + x.days + ' days</span></div><p>' + Object.keys(x.a).map(function (c) {return c + ' sec ' + x.a[c]}).join(' · ') + '</p><button class="b" data-use="' + i + '">Use this routine</button></div>'}).join('') : '<div class="err">No clash-free routine fits. Try more days or clear a teacher choice.</div>';
+          var r = solve(), h = r.length ? r.map(function (x, i) { return '<div class="res fade"><div class="h">Routine ' + (i + 1) + (i === 0 ? ' <span class="bd">Best</span>' : '') + ' <span class="bd">' + x.score + '/100</span><span style="color:var(--ink-faint);font-weight:500;font-size:.78rem">' + x.days + ' days</span></div><p>' + Object.keys(x.a).map(function (c) { return c + ' sec ' + x.a[c] }).join(' · ') + '</p><button class="b" data-use="' + i + '">Use this routine</button></div>' }).join('') : '<div class="err">No clash-free routine fits. Try more days or clear a teacher choice.</div>';
           window.__res = r; paintBuild(h); emit('built');
         }
-        else if (use) {picks = window.__res[+use.getAttribute('data-use')].a; closeD(); render()}
+        else if (use) { picks = window.__res[+use.getAttribute('data-use')].a; closeD(); render() }
       });
 
       /* share + theme */
       $('#sbShare').addEventListener('click', function () {
-        var p = Object.keys(picks).map(function (c) {return c.replace(/ /g, '') + '.' + picks[c]}).join(',');
+        var p = Object.keys(picks).map(function (c) { return c.replace(/ /g, '') + '.' + picks[c] }).join(',');
         var url = 'https://theyourms.github.io/263/?c=!' + p;
         $('#shUrl').textContent = url; var q = $('#qr'); q.innerHTML = '';
-        try {new QRCode(q, {text: url, width: 150, height: 150, correctLevel: QRCode.CorrectLevel.L})} catch (e) {q.innerHTML = '<span class="help">QR needs an internet connection.</span>'}
+        try { new QRCode(q, { text: url, width: 150, height: 150, correctLevel: QRCode.CorrectLevel.L }) } catch (e) { q.innerHTML = '<span class="help">QR needs an internet connection.</span>' }
         openD('dShare'); emit('shareOpen');
       });
-      $('#shCopy').addEventListener('click', function () {try {navigator.clipboard.writeText($('#shUrl').textContent)} catch (e) { } this.innerHTML = '<i class="fas fa-check"></i> Copied'});
-      function paintTheme() {$('#sbTheme').innerHTML = document.documentElement.getAttribute('data-theme') === 'dark' ? '<i class="fas fa-sun"></i>' : '<i class="fas fa-moon"></i>'}
+      $('#shCopy').addEventListener('click', function () { try { navigator.clipboard.writeText($('#shUrl').textContent) } catch (e) { } this.innerHTML = '<i class="fas fa-check"></i> Copied' });
+      function paintTheme() { $('#sbTheme').innerHTML = document.documentElement.getAttribute('data-theme') === 'dark' ? '<i class="fas fa-sun"></i>' : '<i class="fas fa-moon"></i>' }
       paintTheme();
       $('#sbTheme').addEventListener('click', function () {
         var d = document.documentElement.getAttribute('data-theme') === 'dark';
         if (d) document.documentElement.removeAttribute('data-theme'); else document.documentElement.setAttribute('data-theme', 'dark');
-        try {localStorage.setItem('theme', d ? 'light' : 'dark')} catch (e) { }
+        try { localStorage.setItem('theme', d ? 'light' : 'dark') } catch (e) { }
         paintTheme(); var t = $('#tt'); if (t) t.innerHTML = d ? '<i class="fas fa-moon"></i>' : '<i class="fas fa-sun"></i>'; emit('theme');
       });
 
       /* ensure state so any step can be started directly */
       function ensure(n) {
-        if (n >= 1 && !added.length) {added = ['CSE 1201', 'MAT 1101']; ticks = {'CSE 1201': 1, 'MAT 1101': 1}}
-        if (n === 1.5 && npicks() !== 1) picks = {'CSE 1201': '1'};
-        if (n >= 2 && npicks() < 2) picks = {'CSE 1201': '1', 'MAT 1101': '3'};
+        if (n >= 1 && !added.length) { added = ['CSE 1201', 'MAT 1101']; ticks = { 'CSE 1201': 1, 'MAT 1101': 1 } }
+        if (n === 1.5 && npicks() !== 1) picks = { 'CSE 1201': '1' };
+        if (n >= 2 && npicks() < 2) picks = { 'CSE 1201': '1', 'MAT 1101': '3' };
       }
 
       /* steps */
-      var q = function (s) {return function () {return $(s)}};
+      var q = function (s) { return function () { return $(s) } };
       var STEPS = [
-        {k: 'addOpen', t: q('#sbAdd'), x: 'Tap the + button to add a course.', w: 'addOpen', need: 0},
-        {k: 'type', t: q('#acInput'), x: 'Type CSE to search the list.', w: 'typed', need: 0, dlg: 'dAdd'},
-        {k: 'tick', t: q('#acBox'), x: 'The full list is back. Tick CSE 1201 and MAT 1101, then press Add.', w: 'added', need: 0, dlg: 'dAdd', enter: function () {$('#acInput').value = ''; paintAdd()}},
-        {k: 'pick1', t: function () {return $('#sbCourses .course .cards')}, x: 'Tap a section card to pick it. A green tick shows it is picked.', w: 'picked', need: 1},
-        {k: 'clash', t: function () {return $('#sbCourses .cd.clash')}, x: 'Faded cards clash with your pick. Tap one to see why.', w: 'clashTapped', need: 1.5},
-        {k: 'pick2', t: function () {return $('#sbCourses .course:nth-child(2) .cd:not(.clash):not(.sel)') || $('#sbCourses .cd:not(.clash):not(.sel)')}, x: 'Now pick a section in the other course that does not clash.', w: 'picked2', need: 1.5},
-        {k: 'cal', t: q('#sbCalWrap'), x: 'Your week is drawn for you. Check days, hours and start time.', w: 'next', need: 2},
-        {k: 'teacher', t: function () {return $('#sbCourses .tl')}, x: 'Tap a teacher name to look them up on the web.', w: 'teacherTap', need: 1},
-        {k: 'rvOpen', t: function () {return $('#sbCourses .rev-btn')}, x: 'Tap "see review details" to read student ratings.', w: 'reviewOpen', need: 1},
-        {k: 'formOpen', t: q('#rvOpen'), x: 'Tap "Submit your review". The form appears only now.', w: 'formOpen', need: 1, dlg: 'dRev', enter: function () {if (!$('#rvOpen')) showReview('TA')}},
-        {k: 'send', t: q('#rvForm'), x: 'Choose three ratings and press Send. The overall score is automatic.', w: 'sent', need: 1, dlg: 'dRev', enter: function () {if (!$('#rvOpen') && !$('#rvForm')) showReview('TA'); if ($('#rvOpen') && !$('#rvForm')) $('#rvOpen').click()}},
-        {k: 'buildOpen', t: q('#sbBuild'), x: 'Tap the sparkle button to build a routine for you.', w: 'buildOpen', need: 1},
-        {k: 'build', t: q('#bdBox'), x: 'Tap a teacher you like, then press Build my routine.', w: 'built', need: 1, dlg: 'dBuild', enter: function () {if (!$('#bdBox').innerHTML) paintBuild()}},
-        {k: 'share', t: q('#sbShare'), x: 'Tap Share for a short link and a QR code.', w: 'shareOpen', need: 2},
-        {k: 'theme', t: q('#sbTheme'), x: 'Tap to switch between light and dark.', w: 'theme', need: 0},
-        {k: 'done', t: null, x: 'Done. You have tried every main feature.', w: 'next', need: 0, last: true}
+        { k: 'addOpen', t: q('#sbAdd'), x: 'Tap the + button to add a course.', w: 'addOpen', need: 0 },
+        { k: 'type', t: q('#acInput'), x: 'Type CSE to search the list.', w: 'typed', need: 0, dlg: 'dAdd' },
+        { k: 'tick', t: q('#acBox'), x: 'The full list is back. Tick CSE 1201 and MAT 1101, then press Add.', w: 'added', need: 0, dlg: 'dAdd', enter: function () { $('#acInput').value = ''; paintAdd() } },
+        { k: 'pick1', t: function () { return $('#sbCourses .course .cards') }, x: 'Tap a section card to pick it. A green tick shows it is picked.', w: 'picked', need: 1 },
+        { k: 'clash', t: function () { return $('#sbCourses .cd.clash') }, x: 'Faded cards clash with your pick. Tap one to see why.', w: 'clashTapped', need: 1.5 },
+        { k: 'pick2', t: function () { return $('#sbCourses .course:nth-child(2) .cd:not(.clash):not(.sel)') || $('#sbCourses .cd:not(.clash):not(.sel)') }, x: 'Now pick a section in the other course that does not clash.', w: 'picked2', need: 1.5 },
+        { k: 'cal', t: q('#sbCalWrap'), x: 'Your week is drawn for you. Check days, hours and start time.', w: 'next', need: 2 },
+        { k: 'teacher', t: function () { return $('#sbCourses .tl') }, x: 'Tap a teacher name to look them up on the web.', w: 'teacherTap', need: 1 },
+        { k: 'rvOpen', t: function () { return $('#sbCourses .rev-btn') }, x: 'Tap "see review details" to read student ratings.', w: 'reviewOpen', need: 1 },
+        { k: 'formOpen', t: q('#rvOpen'), x: 'Tap "Submit your review". The form appears only now.', w: 'formOpen', need: 1, dlg: 'dRev', enter: function () { if (!$('#rvOpen')) showReview('TA') } },
+        { k: 'send', t: q('#rvForm'), x: 'Choose three ratings and press Send. The overall score is automatic.', w: 'sent', need: 1, dlg: 'dRev', enter: function () { if (!$('#rvOpen') && !$('#rvForm')) showReview('TA'); if ($('#rvOpen') && !$('#rvForm')) $('#rvOpen').click() } },
+        { k: 'buildOpen', t: q('#sbBuild'), x: 'Tap the sparkle button to build a routine for you.', w: 'buildOpen', need: 1 },
+        { k: 'build', t: q('#bdBox'), x: 'Tap a teacher you like, then press Build my routine.', w: 'built', need: 1, dlg: 'dBuild', enter: function () { if (!$('#bdBox').innerHTML) paintBuild() } },
+        { k: 'share', t: q('#sbShare'), x: 'Tap Share for a short link and a QR code.', w: 'shareOpen', need: 2 },
+        { k: 'theme', t: q('#sbTheme'), x: 'Tap to switch between light and dark.', w: 'theme', need: 0 },
+        { k: 'done', t: null, x: 'Done. You have tried every main feature.', w: 'next', need: 0, last: true }
       ];
-      function idx(k) {for (var i = 0; i < STEPS.length; i++)if (STEPS[i].k === k) return i; return 0}
+      function idx(k) { for (var i = 0; i < STEPS.length; i++)if (STEPS[i].k === k) return i; return 0 }
 
       /* tour engine: re-measures the target every frame, so the highlight can never drift */
-      var T = {on: false, i: 0, live: [], timer: 0}, hole = $('#hole'), tip = $('#tip'), tour = $('#tour'), sb = $('#sb');
+      var T = { on: false, i: 0, live: [], timer: 0 }, hole = $('#hole'), tip = $('#tip'), tour = $('#tour'), sb = $('#sb');
       function emit(ev) {
         if (!T.on) return;
-        for (var j = T.i; j < STEPS.length; j++) {if (STEPS[j].w === ev) {clearTimeout(T.timer); var at = T.i; T.timer = setTimeout(function () {if (T.on && T.i === at) go(j + 1)}, ev === 'typed' ? 900 : 550); return } }
+        for (var j = T.i; j < STEPS.length; j++) { if (STEPS[j].w === ev) { clearTimeout(T.timer); var at = T.i; T.timer = setTimeout(function () { if (T.on && T.i === at) go(j + 1) }, ev === 'typed' ? 900 : 550); return } }
       }
       function go(i) {
-        if (i >= STEPS.length) {stop(); return }
+        if (i >= STEPS.length) { stop(); return }
         var s = STEPS[i]; T.i = i;
         ensure(s.need);
-        if (s.dlg) {if (!$('#' + s.dlg).classList.contains('show')) openD(s.dlg); if (s.dlg === 'dAdd') paintAdd()} else closeD();
+        if (s.dlg) { if (!$('#' + s.dlg).classList.contains('show')) openD(s.dlg); if (s.dlg === 'dAdd') paintAdd() } else closeD();
         render();
         if (s.enter) s.enter();
-        if (s.t && !s.t() && i < STEPS.length - 1) {go(i + 1); return }
+        if (s.t && !s.t() && i < STEPS.length - 1) { go(i + 1); return }
         $('#tn').textContent = s.last ? 'All done' : 'Step ' + (i + 1) + ' of ' + STEPS.length;
         $('#tt2').textContent = s.x;
         $('#tNext').hidden = !(s.w === 'next'); $('#tSkip').hidden = !!s.last;
         $('#tNext').textContent = s.last ? 'Finish' : 'Next';
-        var t = s.t && s.t(); if (t) {var r = t.getBoundingClientRect(); if (r.top < 90 || r.bottom > innerHeight - 110) window.scrollTo({top: scrollY + r.top - innerHeight * .3, behavior: 'instant'})}
+        var t = s.t && s.t(); if (t) { var r = t.getBoundingClientRect(); if (r.top < 90 || r.bottom > innerHeight - 110) window.scrollTo({ top: scrollY + r.top - innerHeight * .3, behavior: 'instant' }) }
       }
       function frame() {
         if (!T.on) return;
         var s = STEPS[T.i], t = s.t && s.t();
-        T.live.forEach(function (e) {if (e !== t) e.classList.remove('live')}); T.live = [];
+        T.live.forEach(function (e) { if (e !== t) e.classList.remove('live') }); T.live = [];
         var vw = innerWidth, vh = innerHeight, tw = tip.offsetWidth, th = tip.offsetHeight;
-        if (!t) {hole.style.cssText = 'left:' + vw / 2 + 'px;top:' + vh / 2 + 'px;width:0;height:0;box-shadow:0 0 0 9999px rgba(8,10,14,.5)'; tip.style.left = Math.max(12, (vw - tw) / 2) + 'px'; tip.style.top = Math.max(12, (vh - th) / 2) + 'px'}
+        if (!t) { hole.style.cssText = 'left:' + vw / 2 + 'px;top:' + vh / 2 + 'px;width:0;height:0;box-shadow:0 0 0 9999px rgba(8,10,14,.5)'; tip.style.left = Math.max(12, (vw - tw) / 2) + 'px'; tip.style.top = Math.max(12, (vh - th) / 2) + 'px' }
         else {
           t.classList.add('live'); T.live = [t];
           var r = t.getBoundingClientRect(), p = 6;
@@ -1271,22 +1271,22 @@
         }
         requestAnimationFrame(frame);
       }
-      function stop() {T.on = false; clearTimeout(T.timer); tour.classList.remove('on'); sb.classList.remove('tour-on'); document.querySelectorAll('.live').forEach(function (e) {e.classList.remove('live')}); closeD()}
+      function stop() { T.on = false; clearTimeout(T.timer); tour.classList.remove('on'); sb.classList.remove('tour-on'); document.querySelectorAll('.live').forEach(function (e) { e.classList.remove('live') }); closeD() }
       function begin(i, fresh) {
-        if (fresh) {added = []; picks = {}; ranks = {}; ticks = {}; $('#bdBox').innerHTML = ''; $('#rvBox').innerHTML = ''}
+        if (fresh) { added = []; picks = {}; ranks = {}; ticks = {}; $('#bdBox').innerHTML = ''; $('#rvBox').innerHTML = '' }
         $('#tryIntro').style.display = 'none';
         $('#sbWrap').classList.add('open'); render();
         var was = T.on; T.on = true; tour.classList.add('on'); sb.classList.add('tour-on');
         setTimeout(function () {
-          $('#try').scrollIntoView({block: 'start', behavior: 'smooth'});
-          setTimeout(function () {go(i); if (!was) requestAnimationFrame(frame)}, 450);
+          $('#try').scrollIntoView({ block: 'start', behavior: 'smooth' });
+          setTimeout(function () { go(i); if (!was) requestAnimationFrame(frame) }, 450);
         }, fresh ? 650 : 300);
       }
-      $('#startTour').addEventListener('click', function () {begin(0, true)});
+      $('#startTour').addEventListener('click', function () { begin(0, true) });
       $('#tExit').addEventListener('click', stop);
-      $('#tSkip').addEventListener('click', function () {go(T.i + 1)});
-      $('#tNext').addEventListener('click', function () {go(T.i + 1)});
-      document.addEventListener('keydown', function (e) {if (e.key === 'Escape' && T.on) stop()});
+      $('#tSkip').addEventListener('click', function () { go(T.i + 1) });
+      $('#tNext').addEventListener('click', function () { go(T.i + 1) });
+      document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && T.on) stop() });
 
       /* feature list */
       var F = [
@@ -1308,9 +1308,9 @@
         ['fa-mobile-screen', 'Made for phones', 'Swipe a course card sideways to delete it, and drag the builder header down to close it. In the app.', ''],
         ['fa-arrow-rotate-right', 'Restart', 'Clears all your courses, picks and routines from this browser. Your theme is kept. In the app.', '']
       ];
-      $('#fgrid').innerHTML = F.map(function (f) {return '<div class="card"><h3><i class="fas ' + f[0] + '"></i>' + f[1] + '</h3><p>' + f[2] + '</p>' + (f[3] ? '<button class="go" data-k="' + f[3] + '">Try it &rarr;</button>' : '') + '</div>'}).join('');
-      $('#fgrid').addEventListener('click', function (e) {var b = e.target.closest('.go'); if (!b) return; begin(idx(b.getAttribute('data-k')), !added.length && !T.on)});
-      if (location.hash === '#tour') setTimeout(function () {begin(0, true)}, 300);
+      $('#fgrid').innerHTML = F.map(function (f) { return '<div class="card"><h3><i class="fas ' + f[0] + '"></i>' + f[1] + '</h3><p>' + f[2] + '</p>' + (f[3] ? '<button class="go" data-k="' + f[3] + '">Try it &rarr;</button>' : '') + '</div>' }).join('');
+      $('#fgrid').addEventListener('click', function (e) { var b = e.target.closest('.go'); if (!b) return; begin(idx(b.getAttribute('data-k')), !added.length && !T.on) });
+      if (location.hash === '#tour') setTimeout(function () { begin(0, true) }, 300);
     })();
   </script>
 </body>

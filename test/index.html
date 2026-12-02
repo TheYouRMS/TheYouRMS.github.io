@@ -3204,6 +3204,372 @@
       cursor: pointer;
     }
 
+
+    /* ── My routines card ── */
+    .rt-bar {
+      margin: 1.1rem auto 1rem
+    }
+
+    .rt-card {
+      background: var(--paper-raised);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-lg, 18px);
+      padding: .85rem 1rem .5rem;
+      box-shadow: var(--shadow-sm)
+    }
+
+    .rt-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: .75rem;
+      margin-bottom: .35rem
+    }
+
+    .rt-top .rt-label {
+      margin: 0
+    }
+
+    .rt-tools {
+      display: inline-flex;
+      gap: .2rem
+    }
+
+    .rt-tools button {
+      background: none;
+      border: 1px solid transparent;
+      color: var(--ink-soft);
+      width: 2rem;
+      height: 2rem;
+      border-radius: 10px;
+      cursor: pointer;
+      font-size: .78rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: background .15s, color .15s, border-color .15s
+    }
+
+    .rt-tools button:hover {
+      background: var(--paper);
+      border-color: var(--line-strong);
+      color: var(--ink)
+    }
+
+    .rt-tools button:disabled {
+      opacity: .3;
+      cursor: not-allowed
+    }
+
+    .rt-card .rt-scroll {
+      padding: .2rem .1rem .55rem
+    }
+
+    .rt-card .rt-pill {
+      border-radius: 12px;
+      padding: .5rem .85rem;
+      background: var(--paper);
+      border-color: transparent
+    }
+
+    .rt-card .rt-pill:hover {
+      border-color: var(--line-strong)
+    }
+
+    .rt-card .rt-pill.active {
+      background: var(--ink);
+      color: var(--on-ink);
+      border-color: var(--ink)
+    }
+
+    .rt-card .rt-add {
+      border-radius: 12px;
+      border-style: solid;
+      border-color: var(--line-strong);
+      color: var(--ink-soft);
+      padding: .5rem .85rem
+    }
+
+    .rt-card .rt-add:hover {
+      color: var(--accent-ink);
+      border-color: var(--accent);
+      background: var(--accent-soft)
+    }
+
+    .rt-card .rt-hint {
+      margin: 0 0 .5rem .1rem
+    }
+
+    :root[data-theme="dark"] .rt-card .rt-pill {
+      background: var(--paper)
+    }
+
+    :root[data-theme="dark"] .rt-card .rt-pill.active {
+      background: var(--ink)
+    }
+
+    /* ── teacher profile popup ── */
+    .tp {
+      text-align: left
+    }
+
+    .tp-head {
+      display: flex;
+      gap: .85rem;
+      align-items: center;
+      margin-bottom: 1rem
+    }
+
+    .tp-av {
+      width: 3rem;
+      height: 3rem;
+      border-radius: 50%;
+      background: var(--accent-soft);
+      color: var(--accent-ink);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 1rem;
+      flex: none
+    }
+
+    .tp-name {
+      font-weight: 800;
+      font-size: 1.05rem;
+      color: var(--ink);
+      line-height: 1.25
+    }
+
+    .tp-sub {
+      font-size: .8rem;
+      color: var(--ink-faint);
+      margin-top: .15rem
+    }
+
+    .tp-rate {
+      display: flex;
+      align-items: center;
+      gap: .9rem;
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: .8rem .95rem;
+      margin-bottom: 1rem
+    }
+
+    .tp-big {
+      font-size: 1.9rem;
+      font-weight: 800;
+      color: var(--ink);
+      line-height: 1
+    }
+
+    .tp-big small {
+      display: block;
+      font-size: .66rem;
+      font-weight: 600;
+      color: var(--ink-faint);
+      margin-top: .25rem;
+      letter-spacing: .02em
+    }
+
+    .tp-bars {
+      flex: 1;
+      display: grid;
+      gap: .3rem
+    }
+
+    .tp-bar {
+      display: grid;
+      grid-template-columns: 4.6rem 1fr 1.8rem;
+      gap: .5rem;
+      align-items: center;
+      font-size: .74rem;
+      color: var(--ink-soft)
+    }
+
+    .tp-bar i {
+      display: block;
+      height: 6px;
+      border-radius: 9px;
+      background: var(--line)
+    }
+
+    .tp-bar i b {
+      display: block;
+      height: 100%;
+      border-radius: 9px;
+      background: var(--good)
+    }
+
+    .tp-bar em {
+      font-style: normal;
+      font-weight: 700;
+      color: var(--ink);
+      text-align: right
+    }
+
+    .tp-none {
+      background: var(--paper);
+      border: 1px dashed var(--line-strong);
+      border-radius: 14px;
+      padding: .85rem;
+      font-size: .86rem;
+      color: var(--ink-soft);
+      margin-bottom: 1rem;
+      text-align: center
+    }
+
+    .tp-h {
+      font-size: .7rem;
+      font-weight: 700;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      color: var(--ink-faint);
+      margin: 0 0 .4rem
+    }
+
+    .tp-list {
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      overflow: hidden;
+      background: var(--paper-raised)
+    }
+
+    .tp-row {
+      display: flex;
+      justify-content: space-between;
+      gap: .8rem;
+      padding: .5rem .75rem;
+      border-bottom: 1px solid var(--line);
+      font-size: .82rem;
+      color: var(--ink)
+    }
+
+    .tp-row:last-child {
+      border-bottom: none
+    }
+
+    .tp-row span {
+      color: var(--ink-faint);
+      text-align: right
+    }
+
+    .tp-web {
+      display: inline-block;
+      margin-top: .8rem;
+      font-size: .76rem;
+      color: var(--ink-faint);
+      text-decoration: underline dotted;
+      cursor: pointer;
+      background: none;
+      border: none;
+      padding: 0
+    }
+
+    .tp-web:hover {
+      color: var(--accent-ink)
+    }
+
+    .faculty-review-card .mine {
+      display: inline-block;
+      margin-left: .4rem;
+      font-size: .64rem;
+      font-weight: 700;
+      letter-spacing: .05em;
+      text-transform: uppercase;
+      background: var(--good-soft);
+      color: var(--good);
+      border-radius: 999px;
+      padding: .12rem .5rem;
+      vertical-align: middle
+    }
+
+    /* ── external scripts (update banner, subscribe popup, suggestion box) in dark mode ── */
+    :root[data-theme="dark"] #yourms-update-banner,
+    :root[data-theme="dark"] #yourms-update-banner .yourms-banner-inner {
+      background: var(--paper) !important;
+      color: var(--ink-soft) !important;
+      border-color: var(--line) !important
+    }
+
+    :root[data-theme="dark"] #yourms-update-banner .yourms-banner-text {
+      color: var(--ink-soft) !important
+    }
+
+    :root[data-theme="dark"] #yourms-update-banner * {
+      border-color: var(--line) !important
+    }
+
+    :root[data-theme="dark"] #yourms-nav-divider {
+      background: var(--line) !important;
+      border-color: var(--line) !important
+    }
+
+    :root[data-theme="dark"] #yourms-subscribe-link {
+      color: var(--accent-ink) !important
+    }
+
+    :root[data-theme="dark"] #yourms-subscribe-modal .ym-panel {
+      background: var(--paper-raised) !important;
+      color: var(--ink) !important;
+      border: 1px solid var(--line-strong)
+    }
+
+    :root[data-theme="dark"] #yourms-subscribe-modal h3 {
+      color: var(--accent-ink) !important
+    }
+
+    :root[data-theme="dark"] #yourms-subscribe-modal .ym-sub,
+    :root[data-theme="dark"] #yourms-subscribe-modal label {
+      color: var(--ink-soft) !important
+    }
+
+    :root[data-theme="dark"] #yourms-subscribe-modal input {
+      background: var(--paper) !important;
+      color: var(--ink) !important;
+      border-color: var(--line-strong) !important
+    }
+
+    :root[data-theme="dark"] #yourms-subscribe-modal button[type='submit'] {
+      background: var(--accent) !important;
+      color: #fff !important
+    }
+
+    :root[data-theme="dark"] #yourms-subscribe-modal .ym-close {
+      color: var(--ink-faint) !important
+    }
+
+    :root[data-theme="dark"] #yourms-subscribe-modal .ym-success {
+      background: var(--good-soft) !important;
+      border-color: var(--good) !important;
+      color: var(--good) !important
+    }
+
+    :root[data-theme="dark"] .swal2-autosuggest-box {
+      background: var(--paper-raised) !important;
+      border-color: var(--line-strong) !important;
+      box-shadow: var(--shadow-md) !important
+    }
+
+    :root[data-theme="dark"] .swal2-autosuggest-row {
+      border-bottom-color: var(--line) !important;
+      color: var(--ink) !important
+    }
+
+    :root[data-theme="dark"] .swal2-autosuggest-row span {
+      color: var(--ink-faint) !important
+    }
+
+    .ac-wrap .ac-tools {
+      margin-bottom: .5rem
+    }
+
+    .ac-wrap .ac-list {
+      max-height: 260px
+    }
+
     /* ── sections toolbar + table ── */
     .sched-toolbar {
       width: 100%;
@@ -5008,30 +5374,30 @@
       let st = null;
       const uid = () => 'r' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
       const clone = o => JSON.parse(JSON.stringify(o || {}));
-      const persist = () => {try {localStorage.setItem(KEY, JSON.stringify(st));} catch (e) { } };
+      const persist = () => { try { localStorage.setItem(KEY, JSON.stringify(st)); } catch (e) { } };
       const byId = id => st.list.find(r => r.id === id);
       const active = () => st.list.find(r => r.id === st.active) || st.list[0];
       const norm = n => String(n || '').trim().toLowerCase();
 
       function pourIntoSelected(sel) {
-        Object.keys(selected).forEach(k => {delete selected[k];});
+        Object.keys(selected).forEach(k => { delete selected[k]; });
         Object.assign(selected, clone(sel));
-        try {localStorage.setItem('selectedCourses', JSON.stringify(selected));} catch (e) { }
+        try { localStorage.setItem('selectedCourses', JSON.stringify(selected)); } catch (e) { }
       }
 
       function init() {
-        try {st = JSON.parse(localStorage.getItem(KEY) || 'null');} catch (e) {st = null;}
+        try { st = JSON.parse(localStorage.getItem(KEY) || 'null'); } catch (e) { st = null; }
         if (!st || !Array.isArray(st.list) || !st.list.length) {
-          st = {active: null, list: [{id: uid(), name: 'Routine 1', sel: clone(selected)}]};
+          st = { active: null, list: [{ id: uid(), name: 'Routine 1', sel: clone(selected) }] };
           st.active = st.list[0].id;
         }
-        st.list.forEach(r => {if (!r.id) r.id = uid(); if (!r.name) r.name = 'Routine'; if (!r.sel) r.sel = {};});
+        st.list.forEach(r => { if (!r.id) r.id = uid(); if (!r.name) r.name = 'Routine'; if (!r.sel) r.sel = {}; });
         if (!byId(st.active)) st.active = st.list[0].id;
         pourIntoSelected(active().sel);
         persist();
       }
 
-      function sync() {active().sel = clone(selected); persist();}
+      function sync() { active().sel = clone(selected); persist(); }
 
       /* each routine has its own course list; a routine saved before this existed shows every loaded course */
       const rawCourses = r => Array.isArray(r.courses) ? r.courses : Object.keys(data);
@@ -5044,7 +5410,7 @@
       function addCourses(keys, id) {
         const r = byId(id) || active();
         const cur = rawCourses(r).slice();
-        keys.forEach(k => {if (!cur.some(c => canonKey(c) === canonKey(k))) cur.push(k);});
+        keys.forEach(k => { if (!cur.some(c => canonKey(c) === canonKey(k))) cur.push(k); });
         r.courses = cur;
         persist();
       }
@@ -5060,18 +5426,18 @@
       }
       function migrate() {
         let changed = false;
-        st.list.forEach(r => {if (!Array.isArray(r.courses)) {r.courses = Object.keys(data); changed = true;} });
+        st.list.forEach(r => { if (!Array.isArray(r.courses)) { r.courses = Object.keys(data); changed = true; } });
         if (changed) persist();
       }
       function applyTo(id, assignment) {
         sync();
         const r = byId(id);
         if (!r) return;
-        Object.keys(assignment).forEach(k => {r.sel[k] = clone(assignment[k]);});
+        Object.keys(assignment).forEach(k => { r.sel[k] = clone(assignment[k]); });
         persist();
-        if (id === st.active) {pourIntoSelected(r.sel); refresh();} else switchTo(id);
+        if (id === st.active) { pourIntoSelected(r.sel); refresh(); } else switchTo(id);
       }
-      function nameTaken(name, exceptId) {return st.list.some(r => r.id !== exceptId && norm(r.name) === norm(name));}
+      function nameTaken(name, exceptId) { return st.list.some(r => r.id !== exceptId && norm(r.name) === norm(name)); }
       function nextName() {
         let i = st.list.length + 1;
         while (nameTaken('Routine ' + i)) i++;
@@ -5084,7 +5450,7 @@
         while (nameTaken(base + ' (' + i + ')')) i++;
         return base + ' (' + i + ')';
       }
-      function refresh() {renderSelected(); renderSchedule();}
+      function refresh() { renderSelected(); renderSchedule(); }
 
       function switchTo(id) {
         if (!byId(id) || id === st.active) return;
@@ -5097,7 +5463,7 @@
       function create(name, sel, opts) {
         sync();
         const src = active();
-        const r = {id: uid(), name: uniqueName(name), sel: clone(sel), courses: (opts && Array.isArray(opts.courses)) ? opts.courses.slice() : rawCourses(src).slice()};
+        const r = { id: uid(), name: uniqueName(name), sel: clone(sel), courses: (opts && Array.isArray(opts.courses)) ? opts.courses.slice() : rawCourses(src).slice() };
         st.list.push(r);
         persist();
         if (!opts || opts.switch !== false) switchTo(r.id);
@@ -5114,7 +5480,7 @@
       function duplicate(id) {
         sync();
         const src = byId(id);
-        return src ? create(src.name + ' copy', src.sel, {courses: rawCourses(src)}) : null;
+        return src ? create(src.name + ' copy', src.sel, { courses: rawCourses(src) }) : null;
       }
       function remove(id) {
         if (st.list.length < 2) return false;
@@ -5132,11 +5498,11 @@
         return true;
       }
       function purgeCourse(k) {
-        st.list.forEach(r => {delete r.sel[k]; if (Array.isArray(r.courses)) r.courses = r.courses.filter(c => canonKey(c) !== canonKey(k));});
+        st.list.forEach(r => { delete r.sel[k]; if (Array.isArray(r.courses)) r.courses = r.courses.filter(c => canonKey(c) !== canonKey(k)); });
         persist();
       }
       function replaceAll(list) {
-        st.list = list.map(r => ({id: uid(), name: String(r.name).slice(0, 40), sel: clone(r.sel), courses: Array.isArray(r.courses) ? r.courses.slice() : Object.keys(r.sel)}));
+        st.list = list.map(r => ({ id: uid(), name: String(r.name).slice(0, 40), sel: clone(r.sel), courses: Array.isArray(r.courses) ? r.courses.slice() : Object.keys(r.sel) }));
         const seen = {};
         st.list.forEach(r => {
           let n = r.name, i = 2;
@@ -5146,7 +5512,7 @@
         st.active = st.list[0].id;
         persist();
       }
-      function setActiveQuiet(id) {if (byId(id)) {st.active = id; persist();} }
+      function setActiveQuiet(id) { if (byId(id)) { st.active = id; persist(); } }
 
       init();
       return {
@@ -5158,10 +5524,10 @@
     window.Routines = RT;
 
     function rtEsc(s) {
-      return String(s).replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]));
+      return String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
     }
     function rtToast(title, icon) {
-      Swal.fire({icon: icon || 'success', title: title, toast: true, position: 'top', timer: 1500, showConfirmButton: false});
+      Swal.fire({ icon: icon || 'success', title: title, toast: true, position: 'top', timer: 1500, showConfirmButton: false });
     }
 
     let _rtLastActive = null;
@@ -5179,25 +5545,23 @@
         const on = r.id === act.id;
         const n = Object.keys(on ? selected : r.sel).length;
         return '<div class="rt-pill' + (on ? ' active' : '') + '" role="tab" tabindex="0" aria-selected="' + on + '" data-id="' + r.id + '" title="' + rtEsc(r.name) + ' · ' + n + ' course' + (n === 1 ? '' : 's') + '">' +
-          '<span class="rt-name">' + rtEsc(r.name) + '</span><span class="rt-count">' + n + '</span>' +
-          (on ? '<span class="rt-acts">' +
-            '<button type="button" data-act="rename" title="Rename routine" aria-label="Rename routine"><i class="fas fa-pen"></i></button>' +
-            '<button type="button" data-act="dup" title="Duplicate routine" aria-label="Duplicate routine"><i class="fas fa-clone"></i></button>' +
-            '<button type="button" data-act="del" title="' + (list.length > 1 ? 'Delete routine' : 'You need at least one routine') + '" aria-label="Delete routine"' + (list.length > 1 ? '' : ' disabled') + '><i class="fas fa-trash"></i></button>' +
-            '</span>' : '') +
-          '</div>';
+          '<span class="rt-name">' + rtEsc(r.name) + '</span><span class="rt-count">' + n + '</span></div>';
       }).join('');
       const empty = Object.keys(selected).length === 0;
-      bar.innerHTML = '<div class="rt-head"><span class="rt-label"><i class="fas fa-layer-group"></i> My routines</span></div>' +
+      bar.innerHTML = '<div class="rt-card"><div class="rt-top"><span class="rt-label"><i class="fas fa-layer-group"></i> My routines</span>' +
+        '<span class="rt-tools">' +
+        '<button type="button" data-act="rename" title="Rename this routine" aria-label="Rename routine"><i class="fas fa-pen"></i></button>' +
+        '<button type="button" data-act="dup" title="Duplicate this routine" aria-label="Duplicate routine"><i class="fas fa-clone"></i></button>' +
+        '<button type="button" data-act="del" title="' + (list.length > 1 ? 'Delete this routine' : 'You need at least one routine') + '" aria-label="Delete routine"' + (list.length > 1 ? '' : ' disabled') + '><i class="fas fa-trash"></i></button></span></div>' +
         '<div class="rt-scroll" role="tablist" aria-label="Routines">' + pills +
-        '<button type="button" class="rt-add" data-act="new" title="Make another routine"><i class="fas fa-plus"></i> New routine</button></div>' +
-        (empty ? '<p class="rt-hint">Nothing picked in <b>' + rtEsc(act.name) + '</b> yet. Tap a section below to start it.</p>' : '');
+        '<button type="button" class="rt-add" data-act="new" title="Make another routine"><i class="fas fa-plus"></i> New</button></div>' +
+        (empty ? '<p class="rt-hint">Nothing picked in <b>' + rtEsc(act.name) + '</b> yet. Tap a section below to start.</p>' : '') + '</div>';
       const sc2 = bar.querySelector('.rt-scroll');
       if (sc2) sc2.scrollLeft = keep;
       if (_rtLastActive && _rtLastActive !== act.id && window.Motion && window.Motion.pop) {
         const p = bar.querySelector('.rt-pill.active');
         if (p) window.Motion.pop(p);
-        if (p && p.scrollIntoView) p.scrollIntoView({inline: 'nearest', block: 'nearest'});
+        if (p && p.scrollIntoView) p.scrollIntoView({ inline: 'nearest', block: 'nearest' });
       }
       _rtLastActive = act.id;
     }
@@ -5213,13 +5577,13 @@
           const i = document.getElementById('rt-name');
           if (!i) return;
           i.focus(); i.select();
-          i.addEventListener('keydown', e => {if (e.key === 'Enter') {e.preventDefault(); Swal.clickConfirm();} });
+          i.addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); Swal.clickConfirm(); } });
         },
         preConfirm: () => {
           const v = (document.getElementById('rt-name').value || '').trim();
-          if (!v) {Swal.showValidationMessage('Give it a name'); return false;}
+          if (!v) { Swal.showValidationMessage('Give it a name'); return false; }
           const m = document.getElementById('rt-mode');
-          return {name: v, mode: m ? m.value : 'same', v: v};
+          return { name: v, mode: m ? m.value : 'same', v: v };
         }
       });
     }
@@ -5237,12 +5601,12 @@
         r = await rtNameDialog(label || 'New routine', def ? RT.uniqueName(def) : RT.nextName(), extra, 'Create');
         if (!r.isConfirmed) return null;
         if (!RT.nameTaken(r.value.name)) break;
-        await Swal.fire({icon: 'info', title: 'Name already used', text: 'You already have a routine called “' + r.value.name + '”. Pick another.'});
+        await Swal.fire({ icon: 'info', title: 'Name already used', text: 'You already have a routine called “' + r.value.name + '”. Pick another.' });
       }
       let made;
-      if (sel) made = RT.create(r.value.name, sel, courses ? {courses: courses} : undefined);
+      if (sel) made = RT.create(r.value.name, sel, courses ? { courses: courses } : undefined);
       else if (r.value.mode === 'copy') made = RT.create(r.value.name, selected);
-      else if (r.value.mode === 'empty') made = RT.create(r.value.name, {}, {courses: []});
+      else if (r.value.mode === 'empty') made = RT.create(r.value.name, {}, { courses: [] });
       else made = RT.create(r.value.name, {});
       rtToast('“' + made.name + '” created');
       return made;
@@ -5255,7 +5619,7 @@
         const r = await rtNameDialog('Rename routine', cur.name, '', 'Rename');
         if (!r.isConfirmed) return;
         if (RT.nameTaken(r.value.name, id)) {
-          await Swal.fire({icon: 'info', title: 'Name already used', text: 'Pick a different name.'});
+          await Swal.fire({ icon: 'info', title: 'Name already used', text: 'Pick a different name.' });
           continue;
         }
         RT.rename(id, r.value.name);
@@ -5289,7 +5653,7 @@
           const id = RT.active().id;
           if (a === 'new') rtPromptNew();
           else if (a === 'rename') rtPromptRename(id);
-          else if (a === 'dup') {const d = RT.duplicate(id); if (d) rtToast('Duplicated as “' + d.name + '”');}
+          else if (a === 'dup') { const d = RT.duplicate(id); if (d) rtToast('Duplicated as “' + d.name + '”'); }
           else if (a === 'del') rtConfirmDelete(id);
           return;
         }
@@ -5297,7 +5661,7 @@
       });
       bar.addEventListener('keydown', e => {
         const pill = e.target.closest && e.target.closest('.rt-pill');
-        if (pill && e.target === pill && (e.key === 'Enter' || e.key === ' ')) {e.preventDefault(); RT.switchTo(pill.getAttribute('data-id'));}
+        if (pill && e.target === pill && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); RT.switchTo(pill.getAttribute('data-id')); }
       });
       bar.addEventListener('dblclick', e => {
         const pill = e.target.closest('.rt-pill');
@@ -5325,7 +5689,7 @@
 
     function saveSelected() {
       localStorage.setItem("selectedCourses", JSON.stringify(selected));
-      try {RT.sync();} catch (e) { }
+      try { RT.sync(); } catch (e) { }
     }
 
     function timeToMin(str) {
@@ -5649,18 +6013,45 @@
       return '<span class="t-link"' + attr + '>' + rtEsc(String(t).trim()) + (ok && String(t).trim() === code ? ' - ' + rtEsc(full) : '') + '</span>';
     }
     function openTeacherSearch(t) {
-      const name = teacherNameOnly(t);
-      if (!name || /^(unknown|to be announced)$/i.test(name)) {
-        Swal.fire({icon: 'info', title: 'No teacher name to search yet', toast: true, position: 'top', timer: 1800, showConfirmButton: false});
+      const full = teacherNameOnly(t), code = teacherCodeFrom(t);
+      if (!full || /^(unknown|to be announced)$/i.test(full)) {
+        Swal.fire({ icon: 'info', title: 'No teacher name yet', toast: true, position: 'top', timer: 1800, showConfirmButton: false });
         return;
       }
-      const url = 'https://www.google.com/search?q=' + encodeURIComponent(name + ' ULAB Faculty');
-      const aw = screen.availWidth || 1000, ah = screen.availHeight || 800;
-      const w = Math.min(980, aw - 40), h = Math.min(760, ah - 60);
-      let win = null;
-      try {win = window.open(url, 'yourms_teacher_search', 'popup=yes,width=' + w + ',height=' + h + ',left=' + Math.max(0, Math.round((aw - w) / 2)) + ',top=' + Math.max(0, Math.round((ah - h) / 2)) + ',resizable=yes,scrollbars=yes');} catch (e) {win = null;}
-      if (!win) window.open(url, '_blank');
-      else {try {win.focus();} catch (e) { } }
+      const rows = [];
+      Object.keys(data).forEach(k => (data[k] || []).forEach(en => {
+        if (teacherCodeFrom(en.teacher) === code) {
+          const tm = Array.isArray(en.time) ? en.time.join(', ') : en.time;
+          rows.push({ c: k, s: en.section, d: en.days, t: tm });
+        }
+      }));
+      const evs = window.getFacultyEvals ? window.getFacultyEvals(code + ' - ' + full) : [];
+      const num = v => { const m = String(v).match(/\d+(?:\.\d+)?/); return m ? Number(m[0]) : 0; };
+      const avg = k => { const a = evs.map(e => num(e[k])).filter(v => v > 0); return a.length ? a.reduce((x, y) => x + y, 0) / a.length : 0; };
+      const dept = (evs.find(e => e.department) || {}).department || '';
+      const initials = full.split(/\s+/).filter(Boolean).slice(0, 2).map(w => w[0]).join('').toUpperCase();
+      let rate;
+      if (evs.length) {
+        const bar = (l, k) => { const v = avg(k); return '<div class="tp-bar"><span>' + l + '</span><i><b style="width:' + (v * 20) + '%"></b></i><em>' + v.toFixed(1) + '</em></div>'; };
+        rate = '<div class="tp-rate"><div class="tp-big">' + avg('overall').toFixed(1) + '<small>' + evs.length + ' review' + (evs.length === 1 ? '' : 's') + '</small></div><div class="tp-bars">' + bar('Behavior', 'behavior') + bar('Teaching', 'teaching') + bar('Marking', 'marking') + '</div></div>';
+      } else rate = '<div class="tp-none">No reviews yet. Be the first to rate.</div>';
+      const list = rows.length
+        ? '<div class="tp-h">Their sections in your courses</div><div class="tp-list">' + rows.slice(0, 8).map(r => '<div class="tp-row"><b>' + rtEsc(r.c) + ' · Sec ' + rtEsc(r.s) + '</b><span>' + rtEsc(r.d) + ' ' + rtEsc(r.t) + '</span></div>').join('') + '</div>'
+        : '';
+      Swal.fire({
+        width: 440,
+        html: '<div class="tp"><div class="tp-head"><div class="tp-av">' + rtEsc(initials) + '</div><div><div class="tp-name">' + rtEsc(full) + '</div><div class="tp-sub">' + rtEsc(code) + (dept ? ' · ' + rtEsc(dept) : '') + '</div></div></div>' + rate + list +
+          '<button type="button" class="tp-web" id="tp-web">Search the web for this teacher</button></div>',
+        showCancelButton: true,
+        confirmButtonText: evs.length ? 'Read reviews' : 'Rate this teacher',
+        cancelButtonText: 'Close',
+        didOpen: () => {
+          const b = document.getElementById('tp-web');
+          if (b) b.addEventListener('click', () => window.open('https://www.google.com/search?q=' + encodeURIComponent(full + ' ULAB Faculty'), '_blank', 'noopener'));
+        }
+      }).then(r => {
+        if (r.isConfirmed && window.openFacultyReviews) window.openFacultyReviews(code + ' - ' + full);
+      });
     }
     window.openTeacherSearch = openTeacherSearch;
     document.addEventListener('click', function (e) {
@@ -5672,7 +6063,7 @@
     document.addEventListener('keydown', function (e) {
       if (e.key !== 'Enter') return;
       const a = e.target.closest && e.target.closest('.t-link');
-      if (a) {e.preventDefault(); openTeacherSearch(a.getAttribute('data-teacher') || a.textContent);}
+      if (a) { e.preventDefault(); openTeacherSearch(a.getAttribute('data-teacher') || a.textContent); }
     });
 
     /* course name without the code, e.g. "Data Structures" */
@@ -5692,11 +6083,11 @@
         const codeRe = new RegExp('^' + String(k).trim().replace(/[.*+?^${}()|[\]\\]/g, '\\$&').replace(/\s+/g, '\\s*') + '\\s*[\u2014\u2013:\\-]*\\s*', 'i');
         v = v.replace(codeRe, '').trim();
         return v;
-      } catch (e) {return '';}
+      } catch (e) { return ''; }
     }
 
     function renderSelected() {
-      try {renderRoutineBar();} catch (e) {console.warn(e);}
+      try { renderRoutineBar(); } catch (e) { console.warn(e); }
       const keys = Object.keys(selected);
       selGrid.className = '';
       selGrid.innerHTML = '';
@@ -5858,7 +6249,7 @@
       }).join('');
       const legendHtml = ALL_KEYS.map(k => '<span class="cal-legend-item"><span class="cal-legend-dot" style="background:' + colorOf(k) + '"></span>' + k + '</span>').join('');
       let statMins = 0;
-      activeDays.forEach(d => dayBlocks[d].forEach(b => {statMins += Math.max(0, b.end - b.start);}));
+      activeDays.forEach(d => dayBlocks[d].forEach(b => { statMins += Math.max(0, b.end - b.start); }));
       const statsHtml = '<div class="cal-stats">' + [
         ['days', String(activeDays.length), 'days on campus'],
         ['hours', String(Number((statMins / 60).toFixed(1))), 'class hours / week'],
@@ -5925,7 +6316,7 @@
       });
     }
 
-    let _schedView = (function () {try {return localStorage.getItem('schedView') === 'table' ? 'table' : 'card';} catch (e) {return 'card';} })();
+    let _schedView = (function () { try { return localStorage.getItem('schedView') === 'table' ? 'table' : 'card'; } catch (e) { return 'card'; } })();
 
     /* one place for the pick / un-pick / clash / replace rules, used by cards and table rows alike */
     function handleSectionToggle(courseKey, entry, cb, anchor) {
@@ -6138,7 +6529,7 @@
             const btn = e.target.closest('.view-toggle-btn');
             if (!btn || btn.dataset.view === _schedView) return;
             _schedView = btn.dataset.view;
-            try {localStorage.setItem('schedView', _schedView);} catch (err) { }
+            try { localStorage.setItem('schedView', _schedView); } catch (err) { }
             renderSchedule();
           });
           window.addEventListener('resize', () => placeToggleInd(document.getElementById('sched-view-toggle')));
@@ -6467,13 +6858,13 @@
       const out = [], seen = new Set();
       const push = c => {
         const k = String(c).toUpperCase().replace(/\s+/g, ' ').trim();
-        if (k && !seen.has(k)) {seen.add(k); out.push(k);}
+        if (k && !seen.has(k)) { seen.add(k); out.push(k); }
       };
       String(text || '').split(/[,;\n\r\t|]+/).forEach(seg => {
         seg = seg.trim();
         if (!seg) return;
         const found = [];
-        const rest = seg.replace(/\b\d{3,4}\s*-\s*\d{3}\s*-\s*\d{3,4}\b/g, m => {found.push(m.replace(/\s+/g, '')); return ' ';});
+        const rest = seg.replace(/\b\d{3,4}\s*-\s*\d{3}\s*-\s*\d{3,4}\b/g, m => { found.push(m.replace(/\s+/g, '')); return ' '; });
         const re = /([A-Za-z]{2,4})\s*-?\s*(\d{3,4}(?:-[A-Za-z])?[A-Za-z]?)/g;
         let m;
         while ((m = re.exec(rest))) found.push(m[1].toUpperCase() + ' ' + m[2].toUpperCase());
@@ -6488,7 +6879,7 @@
       const allCodes = Array.from(new Set(Object.keys(COURSE_MAP).map(k => k.trim()).filter(Boolean))).sort((a, b) => a.localeCompare(b));
       const nameOf = c => {
         let v = COURSE_MAP[c];
-        if (typeof v !== 'string' || !v) {try {v = (typeof getCourseName === 'function') ? getCourseName(c) : '';} catch (e) {v = '';} }
+        if (typeof v !== 'string' || !v) { try { v = (typeof getCourseName === 'function') ? getCourseName(c) : ''; } catch (e) { v = ''; } }
         return (v && v !== c) ? v : '';
       };
       const canon = c => String(c).toUpperCase().replace(/\s+/g, ' ').trim();
@@ -6500,7 +6891,7 @@
       const goodTyped = (txt, keepRaw) => parseCourseCodes(txt, keepRaw).filter(c => !isPartial(c));
       const picked = new Set();   // codes ticked from the list
       let shown = [];             // codes currently listed
-      const ESC = s => String(s).replace(/[&<>"']/g, ch => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[ch]));
+      const ESC = s => String(s).replace(/[&<>"']/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch]));
 
       // what the person is typing right now (the last, unfinished entry)
       const liveQuery = txt => {
@@ -6527,13 +6918,12 @@
 
       const res = await Swal.fire({
         title: 'Add courses',
-        width: 560,
+        width: 480,
         html:
           '<div class="ac-wrap">' +
-          '<input id="ac-input" class="ac-input" type="text" inputmode="text" placeholder="CSE 3201, CSE 3202, cse3203 …" autocomplete="off" autocorrect="off" autocapitalize="characters" spellcheck="false" aria-label="Course codes">' +
-          '<div class="ac-help">Type part of a code to search (like <b>CSE 120</b>), then <b>tick</b> the courses you want. Or type full codes separated by commas.</div>' +
+          '<input id="ac-input" class="ac-input" type="text" inputmode="text" placeholder="Search a course, e.g. CSE 1201" autocomplete="off" autocorrect="off" autocapitalize="characters" spellcheck="false" aria-label="Course codes">' +
           '<div class="ac-chips" id="ac-chips"></div>' +
-          '<div class="ac-tools"><span id="ac-count"></span><span class="sp"></span><button type="button" class="ac-link" id="ac-all">Select all shown</button><button type="button" class="ac-link" id="ac-clear">Clear</button></div>' +
+          '<div class="ac-tools"><span id="ac-count"></span><span class="sp"></span><button type="button" class="ac-link" id="ac-clear">Clear</button></div>' +
           '<div class="ac-list" id="ac-list" role="listbox" aria-multiselectable="true"></div>' +
           '</div>',
         showCancelButton: true,
@@ -6550,18 +6940,18 @@
           input.setAttribute('data-lpignore', 'true');
           input.setAttribute('data-form-type', 'other');
           input.readOnly = true;
-          setTimeout(() => {input.readOnly = false; input.focus();}, 60);
+          setTimeout(() => { input.readOnly = false; input.focus(); }, 60);
 
           const typed = () => goodTyped(input.value, false);
           const total = () => {
             const s = new Set();
             const h = have();
-            typed().concat(Array.from(picked)).forEach(c => {if (!h.has(canon(c))) s.add(canon(c));});
+            typed().concat(Array.from(picked)).forEach(c => { if (!h.has(canon(c))) s.add(canon(c)); });
             return Array.from(s);
           };
           const paintCount = () => {
             const n = total().length;
-            count.textContent = n ? n + ' course' + (n === 1 ? '' : 's') + ' ready to add' : 'Nothing selected yet';
+            count.textContent = n ? n + ' selected' : 'Tick the courses you want';
             const cb = Swal.getConfirmButton();
             if (cb) cb.textContent = n > 1 ? 'Add ' + n + ' courses' : n === 1 ? 'Add course' : 'Add';
             chips.innerHTML = Array.from(picked).map(c => '<button type="button" class="ac-chip" data-code="' + ESC(c) + '" title="Remove">' + ESC(c) + ' <i class="fas fa-xmark"></i></button>').join('');
@@ -6570,10 +6960,10 @@
             const h = have();
             shown = search(liveQuery(input.value));
             if (!allCodes.length) {
-              list.innerHTML = '<div class="ac-none">Type a course code above, for example <b>CSE 2101</b>.</div>';
+              list.innerHTML = '<div class="ac-none">Start typing a course code.</div>';
               return;
             }
-            if (!shown.length) {list.innerHTML = '<div class="ac-none">No course matches that. You can still add it by pressing Add.</div>'; return;}
+            if (!shown.length) { list.innerHTML = '<div class="ac-none">No match. Press Add to try it anyway.</div>'; return; }
             list.innerHTML = shown.map(c => {
               const added = h.has(canon(c)), on = picked.has(c);
               return '<label class="ac-row' + (on ? ' on' : '') + (added ? ' added' : '') + '" role="option">' +
@@ -6597,18 +6987,13 @@
             paintCount();
             paintList();
           });
-          document.getElementById('ac-all').addEventListener('click', () => {
-            const h = have();
-            shown.forEach(c => {if (!h.has(canon(c))) picked.add(c);});
-            paintCount(); paintList();
-          });
           document.getElementById('ac-clear').addEventListener('click', () => {
             picked.clear(); input.value = '';
             paintCount(); paintList(); input.focus();
           });
-          input.addEventListener('input', () => {paintCount(); paintList();});
+          input.addEventListener('input', () => { paintCount(); paintList(); });
           input.addEventListener('keydown', e => {
-            if (e.key === 'Enter') {e.preventDefault(); Swal.clickConfirm();}
+            if (e.key === 'Enter') { e.preventDefault(); Swal.clickConfirm(); }
           });
           paintCount();
           paintList();
@@ -6618,12 +7003,12 @@
           const h = have();
           const wanted = goodTyped(input.value, true).concat(Array.from(picked));
           const seen = new Set(), out = [];
-          wanted.forEach(c => {const k = canon(c); if (k && !seen.has(k)) {seen.add(k); out.push(k);} });
-          if (!out.length) {Swal.showValidationMessage('Tick a course from the list, or type a full code like CSE 1201'); return false;}
+          wanted.forEach(c => { const k = canon(c); if (k && !seen.has(k)) { seen.add(k); out.push(k); } });
+          if (!out.length) { Swal.showValidationMessage('Tick a course from the list, or type a full code like CSE 1201'); return false; }
           return out;
         }
       });
-      if (!res.isConfirmed || !res.value || !res.value.length) {toggleAddCourseButton(true); return;}
+      if (!res.isConfirmed || !res.value || !res.value.length) { toggleAddCourseButton(true); return; }
 
       const codes = res.value;
       const loaded = [], dup = [], empty = [], failed = [];
@@ -6639,14 +7024,14 @@
         const code = codes[i];
         const p = document.getElementById('ac-prog');
         if (p) p.textContent = code + '  (' + (i + 1) + ' of ' + codes.length + ')';
-        if (already.has(canon(code))) {dup.push(code); continue;}
+        if (already.has(canon(code))) { dup.push(code); continue; }
         // another routine may already have loaded it: just give this routine its own copy of the choice
         const known = Object.keys(data).find(k => canon(k).replace(/ /g, '') === canon(code).replace(/ /g, '') && data[k] && data[k].length);
-        if (known) {RT.addCourses([known]); loaded.push(known); already.add(canon(known)); continue;}
+        if (known) { RT.addCourses([known]); loaded.push(known); already.add(canon(known)); continue; }
         let id = null;
-        try {id = await loadCourseJSON(code, true);} catch (e) {id = null;}
+        try { id = await loadCourseJSON(code, true); } catch (e) { id = null; }
         if (id === 'EMPTY') empty.push(code);
-        else if (id) {const k = keyFor(id); RT.addCourses([k]); loaded.push(k); already.add(canon(k));}
+        else if (id) { const k = keyFor(id); RT.addCourses([k]); loaded.push(k); already.add(canon(k)); }
         else failed.push(code);
       }
 
@@ -6747,7 +7132,7 @@
         toggleAddCourseButton(true);
       }
       await loadAllStoredCourses();
-      try {RT.migrate();} catch (e) { }
+      try { RT.migrate(); } catch (e) { }
       renderSelected();
       renderSchedule();
     };
@@ -6770,7 +7155,7 @@
         cancelButtonText: 'Cancel'
       }).then(result => {
         if (result.isConfirmed) {
-          var __th = null; try {__th = localStorage.getItem('theme');} catch (e) { } localStorage.clear(); if (__th) {try {localStorage.setItem('theme', __th);} catch (e) { } }
+          var __th = null; try { __th = localStorage.getItem('theme'); } catch (e) { } localStorage.clear(); if (__th) { try { localStorage.setItem('theme', __th); } catch (e) { } }
           location.reload();
         }
       });
@@ -6858,7 +7243,7 @@
         const R = window.Routines;
         return (rbTarget && R.has(rbTarget)) ? rbTarget : R.active().id;
       }
-      function rbKeys() {return window.Routines.courseKeys(rbTargetId());}
+      function rbKeys() { return window.Routines.courseKeys(rbTargetId()); }
       function rbTargetName() {
         const id = rbTargetId();
         const r = window.Routines.list().find(x => x.id === id);
@@ -7121,15 +7506,15 @@
           };
         }
         renderDaysStepper();
-        renderTimeSelect('rb-start-sel', pts.starts, rbWindow.start, v => {rbWindow.start = v; saveWin(); renderWinReadout();});
-        renderTimeSelect('rb-end-sel', pts.ends, rbWindow.end, v => {rbWindow.end = v; saveWin(); renderWinReadout();});
+        renderTimeSelect('rb-start-sel', pts.starts, rbWindow.start, v => { rbWindow.start = v; saveWin(); renderWinReadout(); });
+        renderTimeSelect('rb-end-sel', pts.ends, rbWindow.end, v => { rbWindow.end = v; saveWin(); renderWinReadout(); });
         renderWinReadout();
       }
 
       function renderTimeSelect(id, points, active, onPick) {
         const el = document.getElementById(id);
         const pts = points.slice();
-        if (active != null && pts.indexOf(active) === -1) {pts.push(active); pts.sort((a, b) => a - b);}
+        if (active != null && pts.indexOf(active) === -1) { pts.push(active); pts.sort((a, b) => a - b); }
         el.innerHTML = pts.map(p => '<option value="' + p + '"' + (p === active ? ' selected' : '') + '>' + fmtMin(p) + '</option>').join('');
         el.onchange = () => onPick(parseInt(el.value, 10));
       }
@@ -7474,7 +7859,7 @@
           bulk.innerHTML = '<button type="button" class="rb-bulk-btn"><i class="fas fa-layer-group"></i> Save top ' + nTop + ' as separate routines</button>';
           bulk.querySelector('button').addEventListener('click', () => {
             const R = window.Routines;
-            for (let i = 0; i < nTop; i++) R.create(i === 0 ? 'Best fit' : 'Option ' + (i + 1), res.routines[i].assignment, {switch: false, courses: rbKeys()});
+            for (let i = 0; i < nTop; i++) R.create(i === 0 ? 'Best fit' : 'Option ' + (i + 1), res.routines[i].assignment, { switch: false, courses: rbKeys() });
             renderRoutineBar();
             paintTargets();
             rtToast(nTop + ' routines saved. Switch between them at the top.');
@@ -7679,7 +8064,7 @@
       "use strict";
 
       function ensureH2C(cb) {
-        if (window.html2canvas) {cb(); return;}
+        if (window.html2canvas) { cb(); return; }
         var s = document.createElement('script');
         s.src = 'https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js';
         s.onload = cb;
@@ -7698,10 +8083,10 @@
         return decodeURIComponent(escape(atob(b)));
       }
       /* short links: ?c=!CSE2101.1,CSE2102.2   (name!course.section,course.section!extra-courses ~ next routine) */
-      function cEnc(x) {return encodeURIComponent(x).replace(/[.!~'()*]/g, function (c) {return '%' + c.charCodeAt(0).toString(16).toUpperCase();});}
-      function cDec(x) {try {return decodeURIComponent(x);} catch (e) {return x;} }
-      function compactCode(k) {return String(k).replace(/\s+/g, '');}
-      function spacedCode(id) {var m = String(id).toUpperCase().match(/^([A-Z]{2,4})(\d{3,4}(?:-[A-Z])?[A-Z]?)$/); return m ? m[1] + ' ' + m[2] : id;}
+      function cEnc(x) { return encodeURIComponent(x).replace(/[.!~'()*]/g, function (c) { return '%' + c.charCodeAt(0).toString(16).toUpperCase(); }); }
+      function cDec(x) { try { return decodeURIComponent(x); } catch (e) { return x; } }
+      function compactCode(k) { return String(k).replace(/\s+/g, ''); }
+      function spacedCode(id) { var m = String(id).toUpperCase().match(/^([A-Z]{2,4})(\d{3,4}(?:-[A-Z])?[A-Z]?)$/); return m ? m[1] + ' ' + m[2] : id; }
       function decodeCompactParam(raw) {
         try {
           var out = raw.split('~').map(function (chunk, i) {
@@ -7709,30 +8094,30 @@
             var name = cDec(parts[0] || '') || ('Routine ' + (i + 1));
             var pairs = (parts[1] || '').split(',').filter(Boolean).map(function (p) {
               var idx = p.lastIndexOf('.');
-              return {id: spacedCode(cDec(p.slice(0, idx))), sec: cDec(p.slice(idx + 1))};
+              return { id: spacedCode(cDec(p.slice(0, idx))), sec: cDec(p.slice(idx + 1)) };
             });
-            var extra = (parts[2] || '').split(',').filter(Boolean).map(function (x) {return spacedCode(cDec(x));});
-            return (pairs.length || extra.length) ? {name: name, pairs: pairs, extra: extra} : null;
+            var extra = (parts[2] || '').split(',').filter(Boolean).map(function (x) { return spacedCode(cDec(x)); });
+            return (pairs.length || extra.length) ? { name: name, pairs: pairs, extra: extra } : null;
           }).filter(Boolean);
           return out.length ? out : null;
-        } catch (e) {return null;}
+        } catch (e) { return null; }
       }
-      function nameEnc(n) {return encodeURIComponent(n).replace(/~/g, '%7E');}
+      function nameEnc(n) { return encodeURIComponent(n).replace(/~/g, '%7E'); }
 
       function routinesToShare(scope) {
         var RT = window.Routines;
         RT.sync();
         var a = RT.active();
-        var all = scope === 'all' ? [a].concat(RT.list().filter(function (r) {return r.id !== a.id;})) : [a];
-        return all.filter(function (r) {return Object.keys(r.sel || {}).length > 0 || RT.courseKeys(r.id).length > 0;});
+        var all = scope === 'all' ? [a].concat(RT.list().filter(function (r) { return r.id !== a.id; })) : [a];
+        return all.filter(function (r) { return Object.keys(r.sel || {}).length > 0 || RT.courseKeys(r.id).length > 0; });
       }
 
       function generateShareUrl(scope) {
         var rs = routinesToShare(scope || 'one');
         if (!rs.length) return null;
         var payload = rs.map(function (r) {
-          var pairs = Object.keys(r.sel).map(function (k) {return cEnc(compactCode(k)) + '.' + cEnc(r.sel[k].section);});
-          var extra = window.Routines.courseKeys(r.id).filter(function (k) {return !(k in r.sel);}).map(function (k) {return cEnc(compactCode(k));});
+          var pairs = Object.keys(r.sel).map(function (k) { return cEnc(compactCode(k)) + '.' + cEnc(r.sel[k].section); });
+          var extra = window.Routines.courseKeys(r.id).filter(function (k) { return !(k in r.sel); }).map(function (k) { return cEnc(compactCode(k)); });
           var nm = /^Routine \d+$/.test(r.name) ? '' : cEnc(r.name);
           return nm + '!' + pairs.join(',') + (extra.length ? '!' + extra.join(',') : '');
         }).join('~');
@@ -7748,13 +8133,13 @@
             var name = decodeURIComponent(parts[0]) || 'Shared routine';
             var pairs = parts[1].split(',').filter(Boolean).map(function (p) {
               var idx = p.lastIndexOf('|');
-              return {id: p.slice(0, idx), sec: p.slice(idx + 1)};
+              return { id: p.slice(0, idx), sec: p.slice(idx + 1) };
             });
             var extra = (parts[2] || '').split(',').filter(Boolean);
-            return (pairs.length || extra.length) ? {name: name, pairs: pairs, extra: extra} : null;
+            return (pairs.length || extra.length) ? { name: name, pairs: pairs, extra: extra } : null;
           }).filter(Boolean);
           return out.length ? out : null;
-        } catch (e) {return null;}
+        } catch (e) { return null; }
       }
 
       function decodeShareParam(param) {
@@ -7762,14 +8147,14 @@
           var raw = b64d(param);
           return raw.split(',').map(function (p) {
             var idx = p.lastIndexOf('|');
-            return {id: p.slice(0, idx), sec: p.slice(idx + 1)};
+            return { id: p.slice(0, idx), sec: p.slice(idx + 1) };
           });
-        } catch (e) {return null;}
+        } catch (e) { return null; }
       }
 
       function buildQR(container, url) {
         container.innerHTML = '';
-        if (typeof QRCode === 'undefined') {container.textContent = 'QR unavailable'; return;}
+        if (typeof QRCode === 'undefined') { container.textContent = 'QR unavailable'; return; }
         try {
           new QRCode(container, {
             text: url, width: 170, height: 170,
@@ -7781,14 +8166,14 @@
         }
       }
 
-      function escH(s) {return String(s).replace(/[&<>"']/g, function (c) {return {'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c];});}
+      function escH(s) { return String(s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
 
       window.getShareLink = function () {
         var RT = window.Routines;
         RT.sync();
-        var withPicks = RT.list().filter(function (r) {return Object.keys(r.sel || {}).length > 0 || RT.courseKeys(r.id).length > 0;});
+        var withPicks = RT.list().filter(function (r) { return Object.keys(r.sel || {}).length > 0 || RT.courseKeys(r.id).length > 0; });
         var activeHas = Object.keys(RT.active().sel || {}).length > 0 || RT.courseKeys(RT.active().id).length > 0;
-        if (!withPicks.length) {Swal.fire('Nothing to share', 'Select at least one section first.', 'info'); return;}
+        if (!withPicks.length) { Swal.fire('Nothing to share', 'Select at least one section first.', 'info'); return; }
         var multi = withPicks.length > 1;
         var scope = activeHas ? 'one' : 'all';
         var url = generateShareUrl(scope);
@@ -7797,7 +8182,7 @@
           var rs = routinesToShare(scope);
           return rs.length === 1
             ? 'Sharing <strong>' + escH(rs[0].name) + '</strong>'
-            : 'Sharing <strong>' + rs.length + ' routines</strong>: ' + rs.map(function (r) {return escH(r.name);}).join(', ');
+            : 'Sharing <strong>' + rs.length + ' routines</strong>: ' + rs.map(function (r) { return escH(r.name); }).join(', ');
         }
         function paint() {
           url = generateShareUrl(scope);
@@ -7805,7 +8190,7 @@
           if (qr) buildQR(qr, url);
           if (inp) inp.value = url;
           if (n) n.innerHTML = note();
-          document.querySelectorAll('.sh-seg button').forEach(function (b) {b.classList.toggle('on', b.getAttribute('data-scope') === scope);});
+          document.querySelectorAll('.sh-seg button').forEach(function (b) { b.classList.toggle('on', b.getAttribute('data-scope') === scope); });
         }
 
         Swal.fire({
@@ -7834,9 +8219,9 @@
         }).then(function (r) {
           if (r.isConfirmed) {
             navigator.clipboard.writeText(url).catch(function () {
-              var el = document.getElementById('sw-url'); if (el) {el.select(); document.execCommand('copy');}
+              var el = document.getElementById('sw-url'); if (el) { el.select(); document.execCommand('copy'); }
             });
-            Swal.fire({title: 'Copied!', icon: 'success', toast: true, position: 'top', timer: 1400, showConfirmButton: false});
+            Swal.fire({ title: 'Copied!', icon: 'success', toast: true, position: 'top', timer: 1400, showConfirmButton: false });
           }
         });
       };
@@ -7852,8 +8237,8 @@
         else if (params.get('r')) routines = decodeRoutinesParam(params.get('r'));
         else {
           var list = params.get('s') ? decodeShareParam(code) : null;
-          if (!list) {try {list = JSON.parse(atob(code));} catch (e) { } }
-          if (list && list.length) routines = [{name: 'Shared routine', pairs: list}];
+          if (!list) { try { list = JSON.parse(atob(code)); } catch (e) { } }
+          if (list && list.length) routines = [{ name: 'Shared routine', pairs: list }];
         }
         if (!routines || !routines.length) {
           window.history.replaceState({}, '', window.location.pathname);
@@ -7862,13 +8247,13 @@
 
         var ids = [];
         routines.forEach(function (r) {
-          r.pairs.forEach(function (p) {if (ids.indexOf(p.id) === -1) ids.push(p.id);});
-          (r.extra || []).forEach(function (id) {if (ids.indexOf(id) === -1) ids.push(id);});
+          r.pairs.forEach(function (p) { if (ids.indexOf(p.id) === -1) ids.push(p.id); });
+          (r.extra || []).forEach(function (id) { if (ids.indexOf(id) === -1) ids.push(id); });
         });
         var res = await Swal.fire({
           title: routines.length > 1 ? 'Import ' + routines.length + ' routines?' : 'Import schedule?',
           html: '<div style="text-align:left;font-size:.9rem;color:var(--ink-soft)">Found ' + ids.length + ' course' + (ids.length === 1 ? '' : 's') + ' in:<ul style="margin:.5rem 0 .2rem 1.1rem;padding:0">' +
-            routines.map(function (r) {return '<li><strong>' + escH(r.name) + '</strong> (' + (r.pairs.length + (r.extra || []).length) + ' course' + ((r.pairs.length + (r.extra || []).length) === 1 ? '' : 's') + ')</li>';}).join('') +
+            routines.map(function (r) { return '<li><strong>' + escH(r.name) + '</strong> (' + (r.pairs.length + (r.extra || []).length) + ' course' + ((r.pairs.length + (r.extra || []).length) === 1 ? '' : 's') + ')</li>'; }).join('') +
             '</ul></div>',
           icon: 'question',
           showCancelButton: true, showDenyButton: true,
@@ -7880,7 +8265,7 @@
         }
         var addMode = res.isDenied;
 
-        Swal.fire({title: 'Importing…', didOpen: function () {Swal.showLoading();}});
+        Swal.fire({ title: 'Importing…', didOpen: function () { Swal.showLoading(); } });
 
         if (!addMode) {
           localStorage.removeItem('selectedCourses');
@@ -7895,7 +8280,7 @@
           var rid = await loadCourseJSON(ids[i], true);
           if (!rid || rid === 'EMPTY') continue;
           if (newAdded.indexOf(rid) === -1) newAdded.push(rid);
-          resolvedKey[ids[i]] = Object.keys(data).find(function (x) {return x.toLowerCase() === rid.toLowerCase();}) || rid;
+          resolvedKey[ids[i]] = Object.keys(data).find(function (x) { return x.toLowerCase() === rid.toLowerCase(); }) || rid;
         }
 
         var built = routines.map(function (r) {
@@ -7903,22 +8288,22 @@
           r.pairs.forEach(function (p) {
             var key = resolvedKey[p.id];
             var opts = key && data[key];
-            var found = opts && opts.find(function (s) {return s.section === p.sec;});
+            var found = opts && opts.find(function (s) { return s.section === p.sec; });
             if (found) sel[key] = found;
           });
           var courses = [];
-          r.pairs.concat((r.extra || []).map(function (id) {return {id: id};})).forEach(function (p) {
+          r.pairs.concat((r.extra || []).map(function (id) { return { id: id }; })).forEach(function (p) {
             var key = resolvedKey[p.id];
             if (key && courses.indexOf(key) === -1) courses.push(key);
           });
-          return {name: r.name, sel: sel, courses: courses};
+          return { name: r.name, sel: sel, courses: courses };
         });
 
         var RT = window.Routines;
         if (addMode) {
           var firstId = null;
           built.forEach(function (b) {
-            var made = RT.create(b.name, b.sel, {switch: false, courses: b.courses});
+            var made = RT.create(b.name, b.sel, { switch: false, courses: b.courses });
             if (!firstId) firstId = made.id;
           });
           if (firstId) RT.setActiveQuiet(firstId);
@@ -8002,7 +8387,7 @@
                 clonedEl.style.width = w + 'px';
                 clonedEl.style.maxWidth = 'none';
               }
-              clonedDoc.querySelectorAll('.delete-btn,.tbl-del').forEach(function (n) {n.style.display = 'none';});
+              clonedDoc.querySelectorAll('.delete-btn,.tbl-del').forEach(function (n) { n.style.display = 'none'; });
               clonedDoc.querySelectorAll('.cal-wrap,.selected-table-wrap').forEach(function (n) {
                 n.style.overflow = 'visible';
                 n.style.overflowX = 'visible';
@@ -8035,22 +8420,22 @@
       }
 
       function stitchQR(mainCanvas, qrUrl, callback) {
-        if (typeof QRCode === 'undefined' || !qrUrl) {callback(mainCanvas); return;}
+        if (typeof QRCode === 'undefined' || !qrUrl) { callback(mainCanvas); return; }
         var tmp = document.createElement('div');
         var W = Math.round(mainCanvas.width / 2);
-        Object.assign(tmp.style, {position: 'fixed', left: '-9999px', top: '0', width: W + 'px', padding: '14px 16px 12px', background: '#fffdf9', display: 'flex', alignItems: 'center', gap: '12px', fontFamily: "'Inter',sans-serif", boxSizing: 'border-box', borderTop: '1px solid #e6e0d2'});
+        Object.assign(tmp.style, { position: 'fixed', left: '-9999px', top: '0', width: W + 'px', padding: '14px 16px 12px', background: '#fffdf9', display: 'flex', alignItems: 'center', gap: '12px', fontFamily: "'Inter',sans-serif", boxSizing: 'border-box', borderTop: '1px solid #e6e0d2' });
         var qrBox = document.createElement('div');
         var label = document.createElement('div');
         label.innerHTML = '<div style="font-size:10px;font-weight:700;color:#1d1a16;margin-bottom:3px">Scan to view</div><div style="font-size:9px;color:#9a9385;word-break:break-all">' + qrUrl.replace(/"/g, '%22') + '</div>';
         tmp.appendChild(qrBox); tmp.appendChild(label); document.body.appendChild(tmp);
-        new QRCode(qrBox, {text: qrUrl, width: 68, height: 68, colorDark: '#1d1a16', colorLight: '#fffdf9', correctLevel: QRCode.CorrectLevel.L});
+        new QRCode(qrBox, { text: qrUrl, width: 68, height: 68, colorDark: '#1d1a16', colorLight: '#fffdf9', correctLevel: QRCode.CorrectLevel.L });
         setTimeout(function () {
-          html2canvas(tmp, {scale: 2, useCORS: true, backgroundColor: '#fffdf9', logging: false}).then(function (qrCanvas) {
+          html2canvas(tmp, { scale: 2, useCORS: true, backgroundColor: '#fffdf9', logging: false }).then(function (qrCanvas) {
             if (document.body.contains(tmp)) document.body.removeChild(tmp);
             var out = document.createElement('canvas'); out.width = mainCanvas.width; out.height = mainCanvas.height + qrCanvas.height;
             var ctx = out.getContext('2d'); ctx.drawImage(mainCanvas, 0, 0); ctx.drawImage(qrCanvas, 0, mainCanvas.height);
             callback(out);
-          }).catch(function () {if (document.body.contains(tmp)) document.body.removeChild(tmp); callback(mainCanvas);});
+          }).catch(function () { if (document.body.contains(tmp)) document.body.removeChild(tmp); callback(mainCanvas); });
         }, 300);
       }
 
@@ -8059,7 +8444,7 @@
           var R = window.Routines;
           if (!R || R.count() < 2) return '';
           return '-' + R.active().name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 30);
-        } catch (e) {return '';}
+        } catch (e) { return ''; }
       }
 
       function triggerDownload(canvas, filename) {
@@ -8069,26 +8454,26 @@
 
       window.downloadSelected = function () {
         var el = document.getElementById('selected-courses');
-        if (!el || !el.children.length) {Swal.fire('Nothing to download', 'Select at least one section first.', 'info'); return;}
+        if (!el || !el.children.length) { Swal.fire('Nothing to download', 'Select at least one section first.', 'info'); return; }
         var view = localStorage.getItem('selView') || 'card';
         var label = view === 'table' ? 'Table' : 'Cards';
-        Swal.fire({title: 'Preparing ' + label + '…', didOpen: function () {Swal.showLoading();}});
+        Swal.fire({ title: 'Preparing ' + label + '…', didOpen: function () { Swal.showLoading(); } });
         captureEl(el, function (canvas) {
           stitchQR(canvas, generateShareUrl(), function (final) {
             Swal.close(); triggerDownload(final, 'yourms' + rtSlug() + '-' + view + '.png');
-            Swal.fire({title: label + ' downloaded!', icon: 'success', toast: true, position: 'top', timer: 1800, showConfirmButton: false});
+            Swal.fire({ title: label + ' downloaded!', icon: 'success', toast: true, position: 'top', timer: 1800, showConfirmButton: false });
           });
         });
       };
 
       window.downloadCal = function () {
         var el = document.getElementById('cal-capture-area') || document.getElementById('daily-schedule-summary');
-        if (!el || el.style.display === 'none') {Swal.fire('Nothing to download', 'Select sections first to see the calendar.', 'info'); return;}
-        Swal.fire({title: 'Preparing calendar…', didOpen: function () {Swal.showLoading();}});
+        if (!el || el.style.display === 'none') { Swal.fire('Nothing to download', 'Select sections first to see the calendar.', 'info'); return; }
+        Swal.fire({ title: 'Preparing calendar…', didOpen: function () { Swal.showLoading(); } });
         captureEl(el, function (canvas) {
           stitchQR(canvas, generateShareUrl(), function (final) {
             Swal.close(); triggerDownload(final, 'yourms' + rtSlug() + '-calendar.png');
-            Swal.fire({title: 'Calendar downloaded!', icon: 'success', toast: true, position: 'top', timer: 1800, showConfirmButton: false});
+            Swal.fire({ title: 'Calendar downloaded!', icon: 'success', toast: true, position: 'top', timer: 1800, showConfirmButton: false });
           });
         });
       };
@@ -8110,9 +8495,9 @@
       "use strict";
 
       const root = document.documentElement;
-      const mq = window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)') : {matches: false};
+      const mq = window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)') : { matches: false };
       let reduced = !!mq.matches;
-      if (mq.addEventListener) mq.addEventListener('change', e => {reduced = e.matches;});
+      if (mq.addEventListener) mq.addEventListener('change', e => { reduced = e.matches; });
 
       const sup = (p, v) => !!(window.CSS && CSS.supports && CSS.supports(p, v));
       const supportsLinear = sup('animation-timing-function', 'linear(0, 1)');
@@ -8173,24 +8558,24 @@
 
       /* ───────────────────────── helpers ───────────────────────── */
       const $ = s => document.querySelector(s);
-      const rect = r => ({left: r.left, top: r.top, width: r.width, height: r.height});
+      const rect = r => ({ left: r.left, top: r.top, width: r.width, height: r.height });
       const vis = el => !!el && getComputedStyle(el).display !== 'none';
       const goodSoft = () => (getComputedStyle(root).getPropertyValue('--good-soft') || '#e2eee5').trim();
 
       function play(el, frames, spring, opts) {
         if (!on() || !el) return null;
         const s = typeof spring === 'string' ? S[spring] : spring;
-        const o = Object.assign({duration: s.duration, easing: s.easing, fill: 'backwards'}, opts || {});
-        try {return el.animate(frames, o);} catch (e) {return null;}
+        const o = Object.assign({ duration: s.duration, easing: s.easing, fill: 'backwards' }, opts || {});
+        try { return el.animate(frames, o); } catch (e) { return null; }
       }
 
       function raw(el, frames, opts) {
         if (!on() || !el) return null;
-        try {return el.animate(frames, opts);} catch (e) {return null;}
+        try { return el.animate(frames, opts); } catch (e) { return null; }
       }
 
       function after(anim, fn) {
-        if (!anim || !anim.finished) {fn(); return;}
+        if (!anim || !anim.finished) { fn(); return; }
         anim.finished.then(fn, fn);
       }
 
@@ -8224,14 +8609,14 @@
         const moved = Math.abs(dx) > .5 || Math.abs(dy) > .5;
         const scaled = useScale && (Math.abs(sx - 1) > .01 || Math.abs(sy - 1) > .01);
         if (!moved && !scaled) return;
-        const from = {translate: dx + 'px ' + dy + 'px'}, to = {translate: '0px 0px'};
+        const from = { translate: dx + 'px ' + dy + 'px' }, to = { translate: '0px 0px' };
         if (useScale) {
           from.scale = sx + ' ' + sy;
           to.scale = '1 1';
           el.style.transformOrigin = '0 0';
         }
         const a = play(el, [from, to], 'snappy');
-        if (useScale) after(a, () => {el.style.transformOrigin = '';});
+        if (useScale) after(a, () => { el.style.transformOrigin = ''; });
       }
 
       // containers only translate, and *add* to any in-flight animation so nothing jumps
@@ -8239,7 +8624,7 @@
         if (!o || !n || !el) return;
         const dx = o.left - n.left, dy = o.top - n.top;
         if (Math.abs(dx) < .5 && Math.abs(dy) < .5) return;
-        play(el, [{translate: dx + 'px ' + dy + 'px'}, {translate: '0px 0px'}], 'heavy', {composite: 'add'});
+        play(el, [{ translate: dx + 'px ' + dy + 'px' }, { translate: '0px 0px' }], 'heavy', { composite: 'add' });
       }
 
       /* ── ghosts: detached old nodes are reused as exit animations ── */
@@ -8251,14 +8636,14 @@
       }
 
       function dispose(node, anim) {
-        const kill = () => {if (node.parentNode) node.parentNode.removeChild(node);};
+        const kill = () => { if (node.parentNode) node.parentNode.removeChild(node); };
         after(anim, kill);
         setTimeout(kill, 2500);
       }
 
       function exitGhost(node, r, kind, extra) {
         if (!on() || !r || !r.width) return;
-        try {node.getAnimations && node.getAnimations().forEach(a => a.cancel());} catch (e) { }
+        try { node.getAnimations && node.getAnimations().forEach(a => a.cancel()); } catch (e) { }
         ghostify(node, r);
         let a = null;
         if (kind === 'suck') {
@@ -8267,57 +8652,57 @@
           const ox = t ? t.left + t.width / 2 - r.left : r.width - 24;
           const oy = t ? t.top + t.height / 2 - r.top : 24;
           node.style.transformOrigin = ox + 'px ' + oy + 'px';
-          a = node.animate([{scale: '1', rotate: '0deg', opacity: 1}, {scale: '.04', rotate: '-16deg', opacity: 0}],
-            {duration: 420, easing: 'cubic-bezier(.6,-.28,.735,.045)', fill: 'forwards'});
+          a = node.animate([{ scale: '1', rotate: '0deg', opacity: 1 }, { scale: '.04', rotate: '-16deg', opacity: 0 }],
+            { duration: 420, easing: 'cubic-bezier(.6,-.28,.735,.045)', fill: 'forwards' });
         } else if (kind === 'collapse') {
-          a = node.animate([{scale: '1', translate: '0 0', opacity: 1}, {scale: '.94', translate: '0 16px', opacity: 0}],
-            {duration: 320, easing: 'cubic-bezier(.55,0,.8,.4)', fill: 'forwards'});
+          a = node.animate([{ scale: '1', translate: '0 0', opacity: 1 }, { scale: '.94', translate: '0 16px', opacity: 0 }],
+            { duration: 320, easing: 'cubic-bezier(.55,0,.8,.4)', fill: 'forwards' });
         } else if (kind === 'crumble') {
           crumble(r, node.style.backgroundColor || node.style.background || '#b14323');
-          a = node.animate([{scale: '1', opacity: 1}, {scale: '.84 .55', opacity: 0}],
-            {duration: 220, easing: 'ease-out', fill: 'forwards'});
+          a = node.animate([{ scale: '1', opacity: 1 }, { scale: '.84 .55', opacity: 0 }],
+            { duration: 220, easing: 'ease-out', fill: 'forwards' });
         } else if (kind === 'lift') {
-          a = node.animate([{scale: '1', translate: '0 0', opacity: 1}, {scale: '.9', translate: '0 -26px', opacity: 0}],
-            {duration: 320, easing: 'cubic-bezier(.4,0,.8,.5)', fill: 'forwards'});
+          a = node.animate([{ scale: '1', translate: '0 0', opacity: 1 }, { scale: '.9', translate: '0 -26px', opacity: 0 }],
+            { duration: 320, easing: 'cubic-bezier(.4,0,.8,.5)', fill: 'forwards' });
         } else if (kind === 'return') {
           // a calendar block flying back into the card it came from
           const to = extra;
           const dx = to.left - r.left, dy = to.top - r.top;
           node.style.transformOrigin = '0 0';
           a = node.animate([
-            {translate: '0px 0px', scale: '1 1', opacity: 1},
-            {translate: dx + 'px ' + dy + 'px', scale: (to.width / r.width) + ' ' + (to.height / r.height), opacity: 0}
-          ], {duration: 420, easing: 'cubic-bezier(.5,0,.75,.3)', fill: 'forwards'});
+            { translate: '0px 0px', scale: '1 1', opacity: 1 },
+            { translate: dx + 'px ' + dy + 'px', scale: (to.width / r.width) + ' ' + (to.height / r.height), opacity: 0 }
+          ], { duration: 420, easing: 'cubic-bezier(.5,0,.75,.3)', fill: 'forwards' });
         } else {
-          a = node.animate([{scale: '1', opacity: 1}, {scale: '.96', opacity: 0}],
-            {duration: 180, easing: 'ease-out', fill: 'forwards'});
+          a = node.animate([{ scale: '1', opacity: 1 }, { scale: '.96', opacity: 0 }],
+            { duration: 180, easing: 'ease-out', fill: 'forwards' });
         }
         dispose(node, a);
       }
 
       /* ── entrance / landing effects ── */
       function enter(el, i) {
-        play(el, [{translate: '0 20px', scale: '.92', opacity: 0}, {translate: '0 0', scale: '1', opacity: 1}],
-          'bouncy', {delay: Math.min(i, 12) * 45});
+        play(el, [{ translate: '0 20px', scale: '.92', opacity: 0 }, { translate: '0 0', scale: '1', opacity: 1 }],
+          'bouncy', { delay: Math.min(i, 12) * 45 });
       }
 
       function squash(el) {
         el.style.transformOrigin = '50% 100%';
-        const a = play(el, [{scale: '1.07 .84'}, {scale: '1 1'}], 'bouncy', {fill: 'none'});
-        after(a, () => {el.style.transformOrigin = '';});
+        const a = play(el, [{ scale: '1.07 .84' }, { scale: '1 1' }], 'bouncy', { fill: 'none' });
+        after(a, () => { el.style.transformOrigin = ''; });
       }
 
       // gravity: accelerate down, squash on impact, bounce up a little, settle
       function dropIn(el, delay) {
         el.style.transformOrigin = '50% 100%';
         const a = raw(el, [
-          {translate: '0 -34px', scale: '1 1', opacity: 0, offset: 0, easing: 'cubic-bezier(.55,0,.9,.45)'},
-          {translate: '0 0', scale: '1.06 .86', opacity: 1, offset: .42, easing: 'cubic-bezier(.2,.7,.3,1)'},
-          {translate: '0 -7px', scale: '.99 1.03', opacity: 1, offset: .66, easing: 'cubic-bezier(.55,0,.9,.45)'},
-          {translate: '0 0', scale: '1.02 .97', opacity: 1, offset: .82, easing: 'cubic-bezier(.2,.7,.3,1)'},
-          {translate: '0 0', scale: '1 1', opacity: 1, offset: 1}
-        ], {duration: 740, delay: delay || 0, easing: 'linear', fill: 'backwards'});
-        after(a, () => {el.style.transformOrigin = '';});
+          { translate: '0 -34px', scale: '1 1', opacity: 0, offset: 0, easing: 'cubic-bezier(.55,0,.9,.45)' },
+          { translate: '0 0', scale: '1.06 .86', opacity: 1, offset: .42, easing: 'cubic-bezier(.2,.7,.3,1)' },
+          { translate: '0 -7px', scale: '.99 1.03', opacity: 1, offset: .66, easing: 'cubic-bezier(.55,0,.9,.45)' },
+          { translate: '0 0', scale: '1.02 .97', opacity: 1, offset: .82, easing: 'cubic-bezier(.2,.7,.3,1)' },
+          { translate: '0 0', scale: '1 1', opacity: 1, offset: 1 }
+        ], { duration: 740, delay: delay || 0, easing: 'linear', fill: 'backwards' });
+        after(a, () => { el.style.transformOrigin = ''; });
       }
 
       // shared-element flight: the card's ghost launches on a real arc. Progress comes from the heavy
@@ -8374,24 +8759,24 @@
         ghosts.forEach((g, i) => {
           let a = null;
           try {
-            a = g.animate(frames, {duration: secs * 1000, easing: 'linear', delay: (delay || 0) + (2 - i) * 46, fill: 'both'});
-          } catch (e) {a = null;}
+            a = g.animate(frames, { duration: secs * 1000, easing: 'linear', delay: (delay || 0) + (2 - i) * 46, fill: 'both' });
+          } catch (e) { a = null; }
           if (i === 2) main = a;
         });
         const land = () => {
           block.style.visibility = '';
-          ghosts.forEach(g => {if (g.parentNode) g.parentNode.removeChild(g);});
+          ghosts.forEach(g => { if (g.parentNode) g.parentNode.removeChild(g); });
           squash(block);
           shockwave(c1x, c1y, col, 150);
           buzz(10);
           const colEl = block.closest && block.closest('.cal-col');
           const head = colEl && colEl.querySelector('.cal-col-head');
-          if (head) play(head, [{scale: '1.25'}, {scale: '1'}], 'bouncy', {fill: 'none'});
+          if (head) play(head, [{ scale: '1.25' }, { scale: '1' }], 'bouncy', { fill: 'none' });
         };
         after(main, land);
         setTimeout(() => {
           block.style.visibility = '';
-          ghosts.forEach(g => {if (g.parentNode) g.parentNode.removeChild(g);});
+          ghosts.forEach(g => { if (g.parentNode) g.parentNode.removeChild(g); });
         }, 2800);
         return true;
       }
@@ -8402,14 +8787,14 @@
         const c = e.target.closest && e.target.closest('.card');
         if (!c) return;
         const r = c.getBoundingClientRect();
-        lastPress = {key: c.getAttribute('data-fkey'), x: e.clientX - r.left, y: e.clientY - r.top};
+        lastPress = { key: c.getAttribute('data-fkey'), x: e.clientX - r.left, y: e.clientY - r.top };
       }, true);
 
       let pendingOrigin = null;
       function setOrigin(r) {
         shockwave(r.left + r.width / 2, r.top + r.height / 2, '#2f6b4f', 150);
         pendingOrigin = rect(r);
-        setTimeout(() => {pendingOrigin = null;}, 1200);
+        setTimeout(() => { pendingOrigin = null; }, 1200);
       }
 
       /* ───────────────────── renderSelected wrapper ───────────────────── */
@@ -8479,8 +8864,8 @@
           if (b.selVis && selVisNow) flipBox(selC, b.selRect, N.selRect);
           flipBox(schC, b.schRect, N.schRect);
         }
-        if (selVisNow && !b.selVis) play(selC, [{translate: '0 24px', opacity: 0}, {translate: '0 0', opacity: 1}], 'heavy');
-        if (sumVisNow && !b.sumVis) play(sumC, [{opacity: 0}, {opacity: 1}], 'gentle');
+        if (selVisNow && !b.selVis) play(selC, [{ translate: '0 24px', opacity: 0 }, { translate: '0 0', opacity: 1 }], 'heavy');
+        if (sumVisNow && !b.sumVis) play(sumC, [{ opacity: 0 }, { opacity: 1 }], 'gentle');
 
         /* selected cards */
         let ni = 0;
@@ -8490,7 +8875,7 @@
             flipItem(n.el, o, n, true, false);
             const course = key.slice(3);
             if (prevSel[course] !== undefined && prevSel[course] !== selNow[course].section) {
-              play(n.el, [{scale: '.96'}, {scale: '1'}], 'bouncy', {fill: 'none'});
+              play(n.el, [{ scale: '.96' }, { scale: '1' }], 'bouncy', { fill: 'none' });
             }
           } else {
             enter(n.el, ni++);
@@ -8507,7 +8892,7 @@
         N.tr.forEach((n, key) => {
           const o = b.tr.get(key);
           if (o) flipItem(n.el, o, n, true, false);
-          else play(n.el, [{translate: '0 10px', opacity: 0}, {translate: '0 0', opacity: 1}], 'snappy', {delay: Math.min(ni++, 12) * 40});
+          else play(n.el, [{ translate: '0 10px', opacity: 0 }, { translate: '0 0', opacity: 1 }], 'snappy', { delay: Math.min(ni++, 12) * 40 });
         });
 
         /* calendar furniture: hour labels, headers, gridlines */
@@ -8515,20 +8900,20 @@
         N.hl.forEach((n, key) => {
           const o = b.hl.get(key);
           if (o) flipItem(n.el, o, n, false, false);
-          else play(n.el, [{opacity: 0}, {opacity: 1}], 'gentle');
+          else play(n.el, [{ opacity: 0 }, { opacity: 1 }], 'gentle');
         });
         N.ch.forEach((n, key) => {
           const o = b.ch.get(key);
           if (o) flipItem(n.el, o, n, false, false);
-          else play(n.el, [{opacity: 0, translate: '0 -8px'}, {opacity: 1, translate: '0 0'}], 'bouncy');
+          else play(n.el, [{ opacity: 0, translate: '0 -8px' }, { opacity: 1, translate: '0 0' }], 'bouncy');
         });
         N.gl.forEach((n, key) => {
           const o = b.gl.get(key);
           if (o) flipItem(n.el, o, n, true, true);
           else {
             n.el.style.transformOrigin = '0 50%';
-            const a = play(n.el, [{scale: '0 1'}, {scale: '1 1'}], 'gentle', {delay: Math.min(gi++, 16) * 22});
-            after(a, () => {n.el.style.transformOrigin = '';});
+            const a = play(n.el, [{ scale: '0 1' }, { scale: '1 1' }], 'gentle', { delay: Math.min(gi++, 16) * 22 });
+            after(a, () => { n.el.style.transformOrigin = ''; });
           }
         });
 
@@ -8536,11 +8921,11 @@
         let flights = 0, drops = 0;
         N.bl.forEach((n, key) => {
           const o = b.bl.get(key);
-          if (o) {flipItem(n.el, o, n, false, true); return;}
+          if (o) { flipItem(n.el, o, n, false, true); return; }
           const course = n.el.getAttribute('data-course');
           if (added.indexOf(course) !== -1 && flights < 6) {
             const src = srcFor(course);
-            if (src && flyIn(src, n.el, flights * 70)) {flights++; return;}
+            if (src && flyIn(src, n.el, flights * 70)) { flights++; return; }
           }
           dropIn(n.el, Math.min(drops++, 14) * 55);
         });
@@ -8555,13 +8940,13 @@
           }
         });
 
-        try {runStats(); if (selVisNow && !b.selVis) splitTitle();} catch (e) {console.warn('motion', e);}
+        try { runStats(); if (selVisNow && !b.selVis) splitTitle(); } catch (e) { console.warn('motion', e); }
 
         /* the routine FAB reacts to a fuller schedule */
         if (added.length && selKeys.length >= 2) pendulum($('#routine-builder-btn'), 26);
 
         prevSel = {};
-        selKeys.forEach(k => {prevSel[k] = selNow[k].section;});
+        selKeys.forEach(k => { prevSel[k] = selNow[k].section; });
         placeIndicator();
         firstSel = false;
       }
@@ -8583,10 +8968,10 @@
           } else {
             const idx = bi++;
             revealOnView(n.el, () => {
-              play(n.el, [{translate: '0 28px', scale: '.97', opacity: 0}, {translate: '0 0', scale: '1', opacity: 1}], 'heavy', {delay: Math.min(idx, 8) * 70});
+              play(n.el, [{ translate: '0 28px', scale: '.97', opacity: 0 }, { translate: '0 0', scale: '1', opacity: 1 }], 'heavy', { delay: Math.min(idx, 8) * 70 });
               n.el.querySelectorAll('.card').forEach((c, ci) => {
-                play(c, [{translate: '0 16px', scale: '.94', opacity: 0}, {translate: '0 0', scale: '1', opacity: 1}], 'bouncy',
-                  {delay: 120 + Math.min(idx, 8) * 70 + Math.min(ci, 12) * 30});
+                play(c, [{ translate: '0 16px', scale: '.94', opacity: 0 }, { translate: '0 0', scale: '1', opacity: 1 }], 'bouncy',
+                  { delay: 120 + Math.min(idx, 8) * 70 + Math.min(ci, 12) * 30 });
               });
             });
           }
@@ -8611,7 +8996,7 @@
           });
         }
         prevSchedSel = {};
-        Object.keys(selNow).forEach(k => {prevSchedSel[k] = selNow[k].section;});
+        Object.keys(selNow).forEach(k => { prevSchedSel[k] = selNow[k].section; });
         firstSch = false;
       }
 
@@ -8620,14 +9005,14 @@
         if (typeof origSel === 'function') {
           window.renderSelected = function () {
             let b = null;
-            if (on()) {try {b = captureSel();} catch (e) {console.warn('motion capture', e);} }
+            if (on()) { try { b = captureSel(); } catch (e) { console.warn('motion capture', e); } }
             const res = origSel.apply(this, arguments);
-            try {fxPost();} catch (e) { }
-            if (b) {try {afterSel(b);} catch (e) {console.warn('motion', e);} }
+            try { fxPost(); } catch (e) { }
+            if (b) { try { afterSel(b); } catch (e) { console.warn('motion', e); } }
             else {
               // keep bookkeeping correct even when animations are off
               prevSel = {};
-              Object.keys(selected).forEach(k => {prevSel[k] = selected[k].section;});
+              Object.keys(selected).forEach(k => { prevSel[k] = selected[k].section; });
               firstSel = false;
               placeIndicator();
             }
@@ -8639,14 +9024,14 @@
           window.renderSchedule = function () {
             let b = null;
             if (on()) {
-              try {b = {boxes: snapItems('#schedule-container .course', $('#schedule-container'))};} catch (e) {console.warn('motion capture', e);}
+              try { b = { boxes: snapItems('#schedule-container .course', $('#schedule-container')) }; } catch (e) { console.warn('motion capture', e); }
             }
             const res = origSch.apply(this, arguments);
-            try {fxPost();} catch (e) { }
-            if (b) {try {afterSchedule(b);} catch (e) {console.warn('motion', e);} }
+            try { fxPost(); } catch (e) { }
+            if (b) { try { afterSchedule(b); } catch (e) { console.warn('motion', e); } }
             else {
               prevSchedSel = {};
-              Object.keys(selected).forEach(k => {prevSchedSel[k] = selected[k].section;});
+              Object.keys(selected).forEach(k => { prevSchedSel[k] = selected[k].section; });
               firstSch = false;
             }
             return res;
@@ -8680,40 +9065,40 @@
         const A = amp || 12, N = 22, frames = [];
         for (let i = 0; i <= N; i++) {
           const t = i / N;
-          frames.push({translate: (Math.sin(t * Math.PI * 2 * 4.5) * Math.exp(-t * 3.2) * A).toFixed(2) + 'px 0', offset: t});
+          frames.push({ translate: (Math.sin(t * Math.PI * 2 * 4.5) * Math.exp(-t * 3.2) * A).toFixed(2) + 'px 0', offset: t });
         }
-        raw(el, frames, {duration: 520, easing: 'linear'});
+        raw(el, frames, { duration: 520, easing: 'linear' });
       }
 
       function conflict(cardEl, conf) {
         if (!on()) return;
         shake(cardEl, 12);
-        {const cr = cardEl.getBoundingClientRect(); shockwave(cr.left + cr.width / 2, cr.top + cr.height / 2, '#ad3434', 210); buzz([14, 40, 14]);}
-        raw(cardEl, [{boxShadow: '0 0 0 0 rgba(173,52,52,.55)'}, {boxShadow: '0 0 0 12px rgba(173,52,52,0)'}], {duration: 650, easing: 'ease-out'});
+        { const cr = cardEl.getBoundingClientRect(); shockwave(cr.left + cr.width / 2, cr.top + cr.height / 2, '#ad3434', 210); buzz([14, 40, 14]); }
+        raw(cardEl, [{ boxShadow: '0 0 0 0 rgba(173,52,52,.55)' }, { boxShadow: '0 0 0 12px rgba(173,52,52,0)' }], { duration: 650, easing: 'ease-out' });
         const blocks = Array.prototype.slice.call(document.querySelectorAll('#daily-schedule-summary .cal-block'))
           .filter(b => b.getAttribute('data-course') === conf.course);
         const sameDay = blocks.filter(b => (b.getAttribute('data-fkey') || '').indexOf('|' + conf.day + '|') > 0);
         (sameDay.length ? sameDay : blocks).forEach(b => {
           raw(b, [
-            {boxShadow: '0 0 0 0 rgba(173,52,52,.75)', scale: '1 1'},
-            {boxShadow: '0 0 0 14px rgba(173,52,52,0)', scale: '1.08 1.08', offset: .5},
-            {boxShadow: '0 0 0 0 rgba(173,52,52,0)', scale: '1 1'}
-          ], {duration: 700, easing: 'ease-out', iterations: 2});
+            { boxShadow: '0 0 0 0 rgba(173,52,52,.75)', scale: '1 1' },
+            { boxShadow: '0 0 0 14px rgba(173,52,52,0)', scale: '1.08 1.08', offset: .5 },
+            { boxShadow: '0 0 0 0 rgba(173,52,52,0)', scale: '1 1' }
+          ], { duration: 700, easing: 'ease-out', iterations: 2 });
         });
       }
 
       /* ───────────────────── small interactions ───────────────────── */
-      function pop(el) {play(el, [{scale: '.86'}, {scale: '1'}], 'bouncy', {fill: 'none'});}
-      function badgePop(el) {play(el, [{scale: '0', rotate: '-90deg'}, {scale: '1', rotate: '0deg'}], 'bouncy');}
-      function roll(el, dir) {play(el, [{translate: '0 ' + (dir * 14) + 'px', opacity: 0}, {translate: '0 0', opacity: 1}], 'snappy', {fill: 'none'});}
-      function qrPop(el) {play(el, [{scale: '.5', rotate: '-8deg', opacity: 0}, {scale: '1', rotate: '0deg', opacity: 1}], 'bouncy');}
+      function pop(el) { play(el, [{ scale: '.86' }, { scale: '1' }], 'bouncy', { fill: 'none' }); }
+      function badgePop(el) { play(el, [{ scale: '0', rotate: '-90deg' }, { scale: '1', rotate: '0deg' }], 'bouncy'); }
+      function roll(el, dir) { play(el, [{ translate: '0 ' + (dir * 14) + 'px', opacity: 0 }, { translate: '0 0', opacity: 1 }], 'snappy', { fill: 'none' }); }
+      function qrPop(el) { play(el, [{ scale: '.5', rotate: '-8deg', opacity: 0 }, { scale: '1', rotate: '0deg', opacity: 1 }], 'bouncy'); }
 
       function flash() {
         if (!on()) return;
         const d = document.createElement('div');
         d.style.cssText = 'position:fixed;inset:0;background:#fff;z-index:99999;pointer-events:none;opacity:0;';
         document.body.appendChild(d);
-        const a = raw(d, [{opacity: 0}, {opacity: .85, offset: .12}, {opacity: 0}], {duration: 420, easing: 'ease-out'});
+        const a = raw(d, [{ opacity: 0 }, { opacity: .85, offset: .12 }, { opacity: 0 }], { duration: 420, easing: 'ease-out' });
         dispose(d, a);
       }
 
@@ -8727,7 +9112,7 @@
       }
 
       function cancelAnims(el) {
-        try {el.getAnimations().forEach(a => a.cancel());} catch (e) { }
+        try { el.getAnimations().forEach(a => a.cancel()); } catch (e) { }
       }
 
       function openModal(overlay, modal, origin) {
@@ -8744,14 +9129,14 @@
         if (!on()) return;
         try {
           const s = centerShift(modal, origin);
-          overlay.animate([{opacity: 0}, {opacity: 1}], {duration: 260, easing: 'ease-out', fill: 'backwards'});
+          overlay.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 260, easing: 'ease-out', fill: 'backwards' });
           modal.animate([
-            {translate: s.dx + 'px ' + s.dy + 'px', scale: '.15', opacity: 0},
-            {translate: '0px 0px', scale: '1', opacity: 1}
-          ], {duration: S.heavy.duration, easing: S.heavy.easing, fill: 'backwards'});
+            { translate: s.dx + 'px ' + s.dy + 'px', scale: '.15', opacity: 0 },
+            { translate: '0px 0px', scale: '1', opacity: 1 }
+          ], { duration: S.heavy.duration, easing: S.heavy.easing, fill: 'backwards' });
           modal.querySelectorAll('.rb-head, .rb-section, .rb-build-btn, #rb-result').forEach((p, i) => {
-            p.animate([{translate: '0 16px', opacity: 0}, {translate: '0 0', opacity: 1}],
-              {duration: S.snappy.duration, easing: S.snappy.easing, delay: 140 + i * 60, fill: 'backwards'});
+            p.animate([{ translate: '0 16px', opacity: 0 }, { translate: '0 0', opacity: 1 }],
+              { duration: S.snappy.duration, easing: S.snappy.easing, delay: 140 + i * 60, fill: 'backwards' });
           });
         } catch (e) { }
       }
@@ -8763,19 +9148,19 @@
           overlay._closing = false;
           root.classList.remove('modal-open');
         };
-        if (overlay._skipAnim) {overlay._skipAnim = false; finish(); return;}
+        if (overlay._skipAnim) { overlay._skipAnim = false; finish(); return; }
         if (!overlay.classList.contains('open') || overlay._closing) return;
-        if (!on()) {finish(); return;}
+        if (!on()) { finish(); return; }
         overlay._closing = true;
         overlay.style.pointerEvents = 'none';          // the page is usable the instant you press close
         let a = null, b = null;
         try {
           const s = centerShift(modal, origin);
           a = modal.animate([
-            {translate: '0px 0px', scale: '1', opacity: 1},
-            {translate: s.dx + 'px ' + s.dy + 'px', scale: '.35', opacity: 0}
-          ], {duration: 220, easing: 'cubic-bezier(.4,0,1,1)', fill: 'forwards'});
-          b = overlay.animate([{opacity: 1}, {opacity: 0}], {duration: 220, easing: 'linear', fill: 'forwards'});
+            { translate: '0px 0px', scale: '1', opacity: 1 },
+            { translate: s.dx + 'px ' + s.dy + 'px', scale: '.35', opacity: 0 }
+          ], { duration: 220, easing: 'cubic-bezier(.4,0,1,1)', fill: 'forwards' });
+          b = overlay.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 220, easing: 'linear', fill: 'forwards' });
         } catch (e) { }
         const done = () => {
           finish();
@@ -8790,18 +9175,18 @@
       /* ───────────────────── accordion with measured height ───────────────────── */
       function setAccordion(item, open) {
         const body = item.querySelector('.rb-routine-body');
-        if (!on() || !body) {item.classList.toggle('open', open); return;}
+        if (!on() || !body) { item.classList.toggle('open', open); return; }
         if (open) {
           item.classList.add('open');
           const h = body.getBoundingClientRect().height;
-          play(body, [{height: '0px'}, {height: h + 'px'}], 'gentle');
+          play(body, [{ height: '0px' }, { height: h + 'px' }], 'gentle');
           body.querySelectorAll('.mck-wrap, .rb-result-card, .rb-apply-row').forEach((c, i) => {
-            play(c, [{translate: '0 14px', opacity: 0}, {translate: '0 0', opacity: 1}], 'snappy', {delay: 70 + i * 45});
+            play(c, [{ translate: '0 14px', opacity: 0 }, { translate: '0 0', opacity: 1 }], 'snappy', { delay: 70 + i * 45 });
           });
         } else {
           const h = body.getBoundingClientRect().height;
           item.classList.remove('open');
-          raw(body, [{height: h + 'px'}, {height: '0px'}], {duration: 280, easing: 'cubic-bezier(.3,0,.2,1)', fill: 'backwards'});
+          raw(body, [{ height: h + 'px' }, { height: '0px' }], { duration: 280, easing: 'cubic-bezier(.3,0,.2,1)', fill: 'backwards' });
         }
       }
 
@@ -8812,8 +9197,8 @@
         el.textContent = '0/100';
         (function f(now) {
           const t = (now - t0) / 1000;
-          if (t < 0) {requestAnimationFrame(f); return;}
-          if (t >= s.seconds) {el.textContent = to + '/100'; return;}
+          if (t < 0) { requestAnimationFrame(f); return; }
+          if (t >= s.seconds) { el.textContent = to + '/100'; return; }
           el.textContent = Math.round(Math.min(1, s.fn(t)) * to) + '/100';
           requestAnimationFrame(f);
         })(performance.now());
@@ -8832,7 +9217,7 @@
           document.body.appendChild(el);
           const ang = -Math.PI / 2 + (Math.random() - .5) * Math.PI * 1.15;
           const sp = 260 + Math.random() * 280;
-          ps.push({el: el, x: cx, y: cy, vx: Math.cos(ang) * sp, vy: Math.sin(ang) * sp, rot: Math.random() * 360, vr: (Math.random() - .5) * 720, life: 0});
+          ps.push({ el: el, x: cx, y: cy, vx: Math.cos(ang) * sp, vy: Math.sin(ang) * sp, rot: Math.random() * 360, vr: (Math.random() - .5) * 720, life: 0 });
         }
         let last = performance.now();
         (function step(now) {
@@ -8848,7 +9233,7 @@
             p.y += p.vy * dt;
             p.rot += p.vr * dt;
             p.life += dt;
-            if (p.life > .95) {p.el.remove(); p.el = null; return;}
+            if (p.life > .95) { p.el.remove(); p.el = null; return; }
             p.el.style.opacity = String(Math.max(0, 1 - p.life / .95));
             p.el.style.transform = 'translate(' + p.x.toFixed(1) + 'px,' + p.y.toFixed(1) + 'px) rotate(' + p.rot.toFixed(0) + 'deg)';
             alive++;
@@ -8862,12 +9247,12 @@
         const items = container.querySelectorAll('.rb-routine-item');
         items.forEach((it, i) => {
           if (i > 20) return;
-          play(it, [{translate: '0 -46px', scale: '.96', opacity: 0}, {translate: '0 0', scale: '1', opacity: 1}], 'bouncy', {delay: 80 + i * 55});
+          play(it, [{ translate: '0 -46px', scale: '.96', opacity: 0 }, { translate: '0 0', scale: '1', opacity: 1 }], 'bouncy', { delay: 80 + i * 55 });
           const badge = it.querySelector('.rb-score-badge');
           if (badge) countUp(badge, parseInt(badge.getAttribute('data-score'), 10) || 0, 200 + i * 55);
         });
         const best = container.querySelector('.rb-best');
-        if (best) setTimeout(() => {if (document.body.contains(best)) burst(best);}, 520);
+        if (best) setTimeout(() => { if (document.body.contains(best)) burst(best); }, 520);
       }
 
       /* ───────────────────── pendulum (damped, real physics) ───────────────────── */
@@ -8883,7 +9268,7 @@
           w += a * dt;
           th += w * dt;
           el.style.rotate = (th * 180 / Math.PI).toFixed(2) + 'deg';
-          if (Math.abs(th) < .002 && Math.abs(w) < .01) {el.style.rotate = ''; el._pend = 0; return;}
+          if (Math.abs(th) < .002 && Math.abs(w) < .01) { el.style.rotate = ''; el._pend = 0; return; }
           el._pend = requestAnimationFrame(step);
         })(last);
       }
@@ -8917,9 +9302,9 @@
           if (Math.hypot(dx, dy) < R) {
             tx = Math.max(-MAX, Math.min(MAX, dx * .25));
             ty = Math.max(-MAX, Math.min(MAX, dy * .25));
-          } else {tx = 0; ty = 0;}
-          if (!raf) {last = performance.now(); raf = requestAnimationFrame(tick);}
-        }, {passive: true});
+          } else { tx = 0; ty = 0; }
+          if (!raf) { last = performance.now(); raf = requestAnimationFrame(tick); }
+        }, { passive: true });
       }
 
       /* ───────────────────── ticker: physical slow-down / speed-up ───────────────────── */
@@ -8946,16 +9331,16 @@
           }
           raf = requestAnimationFrame(loop);
         }
-        const kick = () => {if (!raf && on()) {last = performance.now(); raf = requestAnimationFrame(loop);} };
-        host.addEventListener('pointerenter', () => {hovering = true; kick();});
-        host.addEventListener('pointerleave', () => {hovering = false; kick();});
+        const kick = () => { if (!raf && on()) { last = performance.now(); raf = requestAnimationFrame(loop); } };
+        host.addEventListener('pointerenter', () => { hovering = true; kick(); });
+        host.addEventListener('pointerleave', () => { hovering = false; kick(); });
         window.addEventListener('scroll', () => {
           const now = performance.now(), dy = Math.abs(window.scrollY - lastY), dt = Math.max(1, now - lastT);
           lastY = window.scrollY;
           lastT = now;
           boost = Math.max(boost, Math.min(3, (dy / dt * 1000) / 900));
           kick();
-        }, {passive: true});
+        }, { passive: true });
       }
 
       /* ───────────────────── calendar block tilt + dock nudge ───────────────────── */
@@ -8969,13 +9354,13 @@
           cur.classList.remove('tilt');
           cur.style.removeProperty('--rx');
           cur.style.removeProperty('--ry');
-          if (body) body.querySelectorAll('.cal-block').forEach(o => {o.style.translate = '';});
+          if (body) body.querySelectorAll('.cal-block').forEach(o => { o.style.translate = ''; });
           cur = null;
         }
         host.addEventListener('pointermove', e => {
           if (!on()) return;
           const b = e.target.closest && e.target.closest('.cal-block');
-          if (!b) {clear(); return;}
+          if (!b) { clear(); return; }
           if (b !== cur) {
             clear();
             cur = b;
@@ -9007,7 +9392,7 @@
           if (e.pointerType === 'mouse' || !on()) return;
           const c = e.target.closest && e.target.closest('.selected-card');
           if (!c || e.target.closest('button')) return;
-          st = {c: c, id: e.pointerId, x: e.clientX, y: e.clientY, dragging: false, dx: 0, shown: 0, v: 0, lx: e.clientX, lt: performance.now()};
+          st = { c: c, id: e.pointerId, x: e.clientX, y: e.clientY, dragging: false, dx: 0, shown: 0, v: 0, lx: e.clientX, lt: performance.now() };
         });
         host.addEventListener('pointermove', e => {
           if (!st || e.pointerId !== st.id) return;
@@ -9015,7 +9400,7 @@
           if (!st.dragging) {
             if (Math.abs(dx) > 8 && Math.abs(dx) > Math.abs(dy) * 1.4) {
               st.dragging = true;
-              try {st.c.setPointerCapture(e.pointerId);} catch (_) { }
+              try { st.c.setPointerCapture(e.pointerId); } catch (_) { }
             } else return;
           }
           const a = Math.abs(dx);
@@ -9037,13 +9422,13 @@
           st = null;
           if (!s.dragging) return;
           justDragged = true;
-          setTimeout(() => {justDragged = false;}, 60);
+          setTimeout(() => { justDragged = false; }, 60);
           const del = Math.abs(s.dx) > T || Math.abs(s.v) > .9;
           const from = s.shown;
           s.c.style.translate = '';
           s.c.style.rotate = '';
           s.c.style.borderColor = '';
-          play(s.c, [{translate: from + 'px 0', rotate: (from / T * 2.5) + 'deg'}, {translate: '0px 0px', rotate: '0deg'}], 'bouncy');
+          play(s.c, [{ translate: from + 'px 0', rotate: (from / T * 2.5) + 'deg' }, { translate: '0px 0px', rotate: '0deg' }], 'bouncy');
           if (del) {
             const btn = s.c.querySelector('.delete-btn');
             if (btn) btn.click();
@@ -9052,7 +9437,7 @@
         host.addEventListener('pointerup', end);
         host.addEventListener('pointercancel', end);
         host.addEventListener('click', e => {
-          if (justDragged) {e.stopPropagation(); e.preventDefault();}
+          if (justDragged) { e.stopPropagation(); e.preventDefault(); }
         }, true);
       }
 
@@ -9062,7 +9447,7 @@
          ═════════════════════════════════════════════════════════════════ */
       const fine = !!(window.matchMedia && matchMedia('(hover:hover) and (pointer:fine)').matches);
       const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
-      const buzz = p => {try {if (navigator.vibrate) navigator.vibrate(p);} catch (e) { } };
+      const buzz = p => { try { if (navigator.vibrate) navigator.vibrate(p); } catch (e) { } };
       const fmtClock = m => {
         m = Math.round(m / 5) * 5;
         let hh = Math.floor(m / 60), mm = m % 60;
@@ -9082,7 +9467,7 @@
         d.style.cssText = 'position:fixed;left:' + (x - s / 2) + 'px;top:' + (y - s / 2) + 'px;width:' + s + 'px;height:' + s +
           'px;border-radius:50%;pointer-events:none;z-index:3400;border:2px solid ' + color + ';box-shadow:0 0 36px -2px ' + color + ';';
         document.body.appendChild(d);
-        const a = raw(d, [{scale: '.15', opacity: .9}, {scale: '1.6', opacity: 0}], {duration: 680, easing: 'cubic-bezier(.16,1,.3,1)'});
+        const a = raw(d, [{ scale: '.15', opacity: .9 }, { scale: '1.6', opacity: 0 }], { duration: 680, easing: 'cubic-bezier(.16,1,.3,1)' });
         dispose(d, a);
       }
 
@@ -9111,19 +9496,19 @@
             o.className = 'od-o';
             o.textContent = oc === ' ' ? ' ' : oc;
             w.appendChild(o);
-            play(n, [{translate: '0 ' + (dir * 105) + '%', opacity: 0}, {translate: '0 0', opacity: 1}], 'bouncy', {delay: i * 35});
-            const a = raw(o, [{translate: '0 0', opacity: 1}, {translate: '0 ' + (-dir * 105) + '%', opacity: 0}],
-              {duration: 320, easing: 'cubic-bezier(.4,0,.2,1)', delay: i * 35, fill: 'forwards'});
+            play(n, [{ translate: '0 ' + (dir * 105) + '%', opacity: 0 }, { translate: '0 0', opacity: 1 }], 'bouncy', { delay: i * 35 });
+            const a = raw(o, [{ translate: '0 0', opacity: 1 }, { translate: '0 ' + (-dir * 105) + '%', opacity: 0 }],
+              { duration: 320, easing: 'cubic-bezier(.4,0,.2,1)', delay: i * 35, fill: 'forwards' });
             after(a, () => o.remove());
           } else if (oc === undefined) {
-            play(n, [{translate: '0 105%', opacity: 0}, {translate: '0 0', opacity: 1}], 'bouncy', {delay: i * 35});
+            play(n, [{ translate: '0 105%', opacity: 0 }, { translate: '0 0', opacity: 1 }], 'bouncy', { delay: i * 35 });
           }
         });
       }
 
       function runStats() {
         const host = document.getElementById('daily-schedule-summary');
-        if (!host || !vis(host)) {statPrev = {}; return;}
+        if (!host || !vis(host)) { statPrev = {}; return; }
         host.querySelectorAll('.cs-num[data-stat]').forEach(el => {
           const k = el.getAttribute('data-stat'), t = el.textContent;
           odo(el, t, statPrev[k]);
@@ -9144,14 +9529,14 @@
           s.setAttribute('aria-hidden', 'true');
           s.textContent = c;
           h.appendChild(s);
-          play(s, [{translate: '0 -.7em', rotate: (i % 2 ? 8 : -8) + 'deg', opacity: 0}, {translate: '0 0', rotate: '0deg', opacity: 1}], 'bouncy', {delay: i * 32});
+          play(s, [{ translate: '0 -.7em', rotate: (i % 2 ? 8 : -8) + 'deg', opacity: 0 }, { translate: '0 0', rotate: '0deg', opacity: 1 }], 'bouncy', { delay: i * 32 });
         });
       }
 
       /* ── reveal below-the-fold content as it scrolls into view ── */
       function revealOnView(el, fn) {
         const r = el.getBoundingClientRect();
-        if (r.top < innerHeight * .92 || !('IntersectionObserver' in window)) {fn(); return;}
+        if (r.top < innerHeight * .92 || !('IntersectionObserver' in window)) { fn(); return; }
         el.style.opacity = '0';
         let done = false;
         const go = (animate) => {
@@ -9161,7 +9546,7 @@
           el.style.opacity = '';
           if (animate) fn();
         };
-        const io = new IntersectionObserver(es => {es.forEach(en => {if (en.isIntersecting) go(true);});}, {threshold: .06});
+        const io = new IntersectionObserver(es => { es.forEach(en => { if (en.isIntersecting) go(true); }); }, { threshold: .06 });
         io.observe(el);
         setTimeout(() => go(false), 20000);
       }
@@ -9178,7 +9563,7 @@
           el.style.cssText = 'position:fixed;left:0;top:0;width:' + sz + 'px;height:' + sz + 'px;border-radius:1.5px;z-index:3600;pointer-events:none;background:' + color;
           document.body.appendChild(el);
           const x = r.left + Math.random() * r.width, y = r.top + Math.random() * r.height;
-          ps.push({el: el, x: x, y: y, vx: (x - cx) * 2.2 + (Math.random() - .5) * 120, vy: -40 - Math.random() * 220, rot: 0, vr: (Math.random() - .5) * 900, life: 0, max: .8 + Math.random() * .6});
+          ps.push({ el: el, x: x, y: y, vx: (x - cx) * 2.2 + (Math.random() - .5) * 120, vy: -40 - Math.random() * 220, rot: 0, vr: (Math.random() - .5) * 900, life: 0, max: .8 + Math.random() * .6 });
         }
         let last = performance.now();
         (function step(now) {
@@ -9193,7 +9578,7 @@
             p.y += p.vy * dt;
             p.rot += p.vr * dt;
             p.life += dt;
-            if (p.life > p.max) {p.el.remove(); p.el = null; return;}
+            if (p.life > p.max) { p.el.remove(); p.el = null; return; }
             p.el.style.opacity = String(clamp(1 - Math.max(0, p.life / p.max - .4) / .6, 0, 1));
             p.el.style.transform = 'translate3d(' + p.x.toFixed(1) + 'px,' + p.y.toFixed(1) + 'px,0) rotate(' + p.rot.toFixed(0) + 'deg)';
             alive++;
@@ -9221,7 +9606,7 @@
           x: W * [.2, .75, .5][i], y: H * [.25, .35, .85][i], vx: 0, vy: 0,
           k: [24, 10, 5][i], c: [9.5, 6.2, 4.4][i]
         }));
-        const measure = () => {W = innerWidth; H = innerHeight; P.forEach(p => {p.w = p.el.offsetWidth; p.h = p.el.offsetHeight;});};
+        const measure = () => { W = innerWidth; H = innerHeight; P.forEach(p => { p.w = p.el.offsetWidth; p.h = p.el.offsetHeight; }); };
         measure();
         let raf = 0, last = 0;
         const target = i => {
@@ -9230,7 +9615,7 @@
           if (i === 1) return [W - mx * .55 + 40, H * .45 + (my - H * .5) * .35 - sy * .05];
           return [W * .55 + (mx - W * .5) * .12, H * .85 - Math.min(sy, H * 2) * .22];
         };
-        const draw = p => {p.el.style.transform = 'translate3d(' + (p.x - p.w / 2).toFixed(1) + 'px,' + (p.y - p.h / 2).toFixed(1) + 'px,0)';};
+        const draw = p => { p.el.style.transform = 'translate3d(' + (p.x - p.w / 2).toFixed(1) + 'px,' + (p.y - p.h / 2).toFixed(1) + 'px,0)'; };
         function tick(now) {
           const dt = Math.min(.033, (now - last) / 1000 || .016);
           last = now;
@@ -9246,10 +9631,10 @@
           });
           raf = moving ? requestAnimationFrame(tick) : 0;
         }
-        const kick = () => {if (!raf) {last = performance.now(); raf = requestAnimationFrame(tick);} };
-        window.addEventListener('pointermove', e => {mx = e.clientX; my = e.clientY; kick();}, {passive: true});
-        window.addEventListener('scroll', kick, {passive: true});
-        window.addEventListener('resize', () => {measure(); kick();});
+        const kick = () => { if (!raf) { last = performance.now(); raf = requestAnimationFrame(tick); } };
+        window.addEventListener('pointermove', e => { mx = e.clientX; my = e.clientY; kick(); }, { passive: true });
+        window.addEventListener('scroll', kick, { passive: true });
+        window.addEventListener('resize', () => { measure(); kick(); });
         P.forEach(draw);
         kick();
       }
@@ -9276,19 +9661,19 @@
           const settled = Math.abs(x - tx) < .1 && Math.abs(y - ty) < .1 && sp < .5 && Math.abs(s - ts) < .003 && Math.abs(sv) < .01;
           raf = settled ? 0 : requestAnimationFrame(tick);
         }
-        const kick = () => {if (!raf) {last = performance.now(); raf = requestAnimationFrame(tick);} };
+        const kick = () => { if (!raf) { last = performance.now(); raf = requestAnimationFrame(tick); } };
         window.addEventListener('pointermove', e => {
           if (e.pointerType === 'touch') return;
           tx = e.clientX;
           ty = e.clientY;
-          if (!shown) {x = tx; y = ty; shown = true; ring.classList.add('show');}
+          if (!shown) { x = tx; y = ty; shown = true; ring.classList.add('show'); }
           over = !!(e.target.closest && e.target.closest(HOT));
           ring.classList.toggle('is-hover', over);
           kick();
-        }, {passive: true});
-        window.addEventListener('pointerdown', e => {if (e.pointerType === 'touch') return; pressed = true; kick();}, true);
-        window.addEventListener('pointerup', () => {pressed = false; kick();}, true);
-        document.documentElement.addEventListener('mouseleave', () => {ring.classList.remove('show'); shown = false;});
+        }, { passive: true });
+        window.addEventListener('pointerdown', e => { if (e.pointerType === 'touch') return; pressed = true; kick(); }, true);
+        window.addEventListener('pointerup', () => { pressed = false; kick(); }, true);
+        document.documentElement.addEventListener('mouseleave', () => { ring.classList.remove('show'); shown = false; });
       }
 
       /* ── card spotlight + tilt (one delegated listener) ── */
@@ -9322,22 +9707,22 @@
           if (e.pointerType === 'touch') return;
           ev = e;
           if (!raf) raf = requestAnimationFrame(tick);
-        }, {passive: true});
-        document.documentElement.addEventListener('mouseleave', () => {if (cur) {reset(cur); cur = null;} });
+        }, { passive: true });
+        document.documentElement.addEventListener('mouseleave', () => { if (cur) { reset(cur); cur = null; } });
       }
 
       /* ── hover preview: ghost on the calendar + "will it fit?" chip ── */
       let pvCur = null, pvGhosts = [], pvHint = null;
 
       function pvKill(el) {
-        const a = raw(el, [{opacity: 1}, {opacity: 0}], {duration: 110, fill: 'forwards'});
+        const a = raw(el, [{ opacity: 1 }, { opacity: 0 }], { duration: 110, fill: 'forwards' });
         after(a, () => el.remove());
       }
 
       function pvClear(instant) {
-        pvGhosts.forEach(g => {if (instant) g.remove(); else pvKill(g);});
+        pvGhosts.forEach(g => { if (instant) g.remove(); else pvKill(g); });
         pvGhosts = [];
-        if (pvHint) {if (instant) pvHint.remove(); else pvKill(pvHint); pvHint = null;}
+        if (pvHint) { if (instant) pvHint.remove(); else pvKill(pvHint); pvHint = null; }
         pvCur = null;
       }
 
@@ -9349,7 +9734,7 @@
         if (!Object.keys(selected).length) return;
         const isSel = !!(selected[course] && selected[course].section === sec);
         let conf = false;
-        if (!isSel && typeof findConflict === 'function') {try {conf = findConflict(entry, course);} catch (e) {conf = false;} }
+        if (!isSel && typeof findConflict === 'function') { try { conf = findConflict(entry, course); } catch (e) { conf = false; } }
         const sum = document.getElementById('daily-schedule-summary');
         if (!isSel && sum && vis(sum) && sum.dataset.gmin !== undefined) {
           const gmin = +sum.dataset.gmin, total = +sum.dataset.total, bodyh = +sum.dataset.bodyh;
@@ -9373,16 +9758,10 @@
               g.textContent = course;
               body.appendChild(g);
               pvGhosts.push(g);
-              play(g, [{scale: '.94', opacity: 0}, {scale: '1', opacity: 1}], 'bouncy');
+              play(g, [{ scale: '.94', opacity: 0 }, { scale: '1', opacity: 1 }], 'bouncy');
             });
           });
         }
-        const h = document.createElement('span');
-        h.className = 'card-hint ' + (isSel ? 'sel' : conf ? 'bad' : 'good');
-        h.textContent = isSel ? '✓ In your routine' : conf ? '⚠ Clashes · ' + conf.course + ' ' + conf.day : '✓ Fits your week';
-        ((card.classList.contains('sec-row') && card.querySelector('.sr-hintcell')) || card).appendChild(h);
-        pvHint = h;
-        play(h, [{scale: '.8', opacity: 0, translate: '0 4px'}, {scale: '1', opacity: 1, translate: '0 0'}], 'bouncy');
       }
 
       function initPreview() {
@@ -9417,15 +9796,15 @@
           if (line) line.style.translate = '0 ' + y.toFixed(1) + 'px';
           raf = (Math.abs(y - ty) > .1 || Math.abs(vy) > .1) ? requestAnimationFrame(tick) : 0;
         }
-        const kick = () => {if (!raf) {last = performance.now(); raf = requestAnimationFrame(tick);} };
-        function hide() {if (line) line.style.opacity = '0'; active = false;}
+        const kick = () => { if (!raf) { last = performance.now(); raf = requestAnimationFrame(tick); } };
+        function hide() { if (line) line.style.opacity = '0'; active = false; }
         host.addEventListener('pointermove', e => {
           if (!on() || e.pointerType === 'touch') return;
           const inner = e.target.closest && e.target.closest('.cal-inner');
           const body = inner && inner.querySelector('.cal-col-body');
-          if (!body || host.dataset.gmin === undefined) {hide(); return;}
+          if (!body || host.dataset.gmin === undefined) { hide(); return; }
           const br = body.getBoundingClientRect(), yy = e.clientY - br.top;
-          if (yy < 0 || yy > br.height) {hide(); return;}
+          if (yy < 0 || yy > br.height) { hide(); return; }
           if (!line || line.parentNode !== inner) {
             line = document.createElement('div');
             line.className = 'cal-cross';
@@ -9438,7 +9817,7 @@
           const gmin = +host.dataset.gmin, total = +host.dataset.total, bodyh = +host.dataset.bodyh;
           chip.textContent = fmtClock(gmin + yy / bodyh * total);
           ty = (br.top - inner.getBoundingClientRect().top) + yy;
-          if (!active) {active = true; y = ty; vy = 0; line.style.translate = '0 ' + y + 'px'; line.style.opacity = '1';}
+          if (!active) { active = true; y = ty; vy = 0; line.style.translate = '0 ' + y + 'px'; line.style.opacity = '1'; }
           kick();
         });
         host.addEventListener('pointerleave', hide);
@@ -9459,11 +9838,11 @@
           deck.appendChild(k);
           const m = i - 2.5;
           raw(k, [
-            {translate: '0 0', rotate: '0deg'},
-            {translate: (m * 34) + 'px ' + (-Math.abs(m) * 4) + 'px', rotate: (m * 9) + 'deg', offset: .35},
-            {translate: (-m * 20) + 'px 0', rotate: (-m * 5) + 'deg', offset: .7},
-            {translate: '0 0', rotate: '0deg'}
-          ], {duration: 900, iterations: Infinity, delay: i * 40, easing: 'cubic-bezier(.45,0,.2,1)'});
+            { translate: '0 0', rotate: '0deg' },
+            { translate: (m * 34) + 'px ' + (-Math.abs(m) * 4) + 'px', rotate: (m * 9) + 'deg', offset: .35 },
+            { translate: (-m * 20) + 'px 0', rotate: (-m * 5) + 'deg', offset: .7 },
+            { translate: '0 0', rotate: '0deg' }
+          ], { duration: 900, iterations: Infinity, delay: i * 40, easing: 'cubic-bezier(.45,0,.2,1)' });
         });
         const lab = document.createElement('div');
         lab.className = 'rb-sh-label';
@@ -9471,8 +9850,8 @@
         box.appendChild(deck);
         box.appendChild(lab);
         container.appendChild(box);
-        play(box, [{opacity: 0, scale: '.9'}, {opacity: 1, scale: '1'}], 'bouncy');
-        return function stop() {if (box.parentNode) box.parentNode.removeChild(box);};
+        play(box, [{ opacity: 0, scale: '.9' }, { opacity: 1, scale: '1' }], 'bouncy');
+        return function stop() { if (box.parentNode) box.parentNode.removeChild(box); };
       }
 
       /* ── Routine sheet: drag the header to dismiss (1:1 tracking, rubber-band, flick momentum) ── */
@@ -9484,7 +9863,7 @@
         head.addEventListener('pointerdown', e => {
           if (!on() || st || e.target.closest('button')) return;
           cancelAnims(modal);
-          st = {id: e.pointerId, y0: e.clientY, dy: 0, shown: 0, lastY: e.clientY, lastT: performance.now(), v: 0, drag: false};
+          st = { id: e.pointerId, y0: e.clientY, dy: 0, shown: 0, lastY: e.clientY, lastT: performance.now(), v: 0, drag: false };
         });
         head.addEventListener('pointermove', e => {
           if (!st || e.pointerId !== st.id) return;
@@ -9492,7 +9871,7 @@
           if (!st.drag) {
             if (Math.abs(dy) < 6) return;
             st.drag = true;
-            try {head.setPointerCapture(e.pointerId);} catch (_) { }
+            try { head.setPointerCapture(e.pointerId); } catch (_) { }
           }
           const now = performance.now();
           st.v = .6 * st.v + .4 * ((e.clientY - st.lastY) / Math.max(1, now - st.lastT));
@@ -9514,12 +9893,12 @@
           const dismiss = proj > 200 || s.v > .9;
           if (dismiss) {
             overlay._skipAnim = true;
-            const a = modal.animate([{translate: '0 ' + s.shown + 'px'}, {translate: '0 ' + innerHeight + 'px'}],
-              {duration: 260, easing: 'cubic-bezier(.4,0,1,1)', fill: 'forwards'});
+            const a = modal.animate([{ translate: '0 ' + s.shown + 'px' }, { translate: '0 ' + innerHeight + 'px' }],
+              { duration: 260, easing: 'cubic-bezier(.4,0,1,1)', fill: 'forwards' });
             const fin = () => {
               const cb = document.getElementById('rb-close');
               if (cb) cb.click();
-              try {a.cancel();} catch (_) { }
+              try { a.cancel(); } catch (_) { }
               modal.style.translate = '';
               modal.style.scale = '';
               overlay.style.backgroundColor = '';
@@ -9530,7 +9909,7 @@
             modal.style.translate = '';
             modal.style.scale = '';
             overlay.style.backgroundColor = '';
-            play(modal, [{translate: '0 ' + from + 'px'}, {translate: '0 0'}], 'bouncy', {fill: 'none'});
+            play(modal, [{ translate: '0 ' + from + 'px' }, { translate: '0 0' }], 'bouncy', { fill: 'none' });
           }
         }
         head.addEventListener('pointerup', end);
@@ -9544,28 +9923,28 @@
         const cur = () => root.getAttribute('data-theme') === 'dark' ? 'dark' : 'light';
         function apply(t) {
           if (t === 'dark') root.setAttribute('data-theme', 'dark'); else root.removeAttribute('data-theme');
-          try {localStorage.setItem('theme', t);} catch (e) { }
+          try { localStorage.setItem('theme', t); } catch (e) { }
           btn.setAttribute('aria-pressed', t === 'dark' ? 'true' : 'false');
         }
         btn.setAttribute('aria-pressed', cur() === 'dark' ? 'true' : 'false');
         btn.addEventListener('click', () => {
           const next = cur() === 'dark' ? 'light' : 'dark';
           const r = btn.getBoundingClientRect(), x = r.left + r.width / 2, y = r.top + r.height / 2;
-          if (!on() || !document.startViewTransition) {apply(next); return;}
+          if (!on() || !document.startViewTransition) { apply(next); return; }
           root.classList.add('vt-theme');
           let t;
-          try {t = document.startViewTransition(() => apply(next));} catch (err) {apply(next); root.classList.remove('vt-theme'); return;}
+          try { t = document.startViewTransition(() => apply(next)); } catch (err) { apply(next); root.classList.remove('vt-theme'); return; }
           t.ready.then(() => {
             const rad = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y));
-            root.animate({clipPath: ['circle(0px at ' + x + 'px ' + y + 'px)', 'circle(' + rad + 'px at ' + x + 'px ' + y + 'px)']},
-              {duration: Math.min(1100, 520 + rad * .45), easing: 'cubic-bezier(.65,0,.2,1)', pseudoElement: '::view-transition-new(root)'});
+            root.animate({ clipPath: ['circle(0px at ' + x + 'px ' + y + 'px)', 'circle(' + rad + 'px at ' + x + 'px ' + y + 'px)'] },
+              { duration: Math.min(1100, 520 + rad * .45), easing: 'cubic-bezier(.65,0,.2,1)', pseudoElement: '::view-transition-new(root)' });
           }).catch(() => { });
           t.finished.then(() => root.classList.remove('vt-theme'), () => root.classList.remove('vt-theme'));
         });
       }
 
       /* ── Gravity mode: the page's loose pieces fall, pile up, and can be thrown ── */
-      const G = {on: false, b: [], raf: 0, pill: null, last: 0, keyH: null};
+      const G = { on: false, b: [], raf: 0, pill: null, last: 0, keyH: null };
 
       function gravityStart() {
         if (G.on || !on()) return;
@@ -9594,14 +9973,14 @@
           el.style.visibility = 'hidden';
           g.addEventListener('pointerdown', e => {
             e.preventDefault();
-            try {g.setPointerCapture(e.pointerId);} catch (_) { }
-            b.drag = {id: e.pointerId, ox: e.clientX - b.x, oy: e.clientY - b.y, tx: e.clientX, ty: e.clientY};
+            try { g.setPointerCapture(e.pointerId); } catch (_) { }
+            b.drag = { id: e.pointerId, ox: e.clientX - b.x, oy: e.clientY - b.y, tx: e.clientX, ty: e.clientY };
             g.style.zIndex = '3600';
             g.style.cursor = 'grabbing';
           });
-          g.addEventListener('pointermove', e => {if (b.drag && e.pointerId === b.drag.id) {b.drag.tx = e.clientX; b.drag.ty = e.clientY;} });
+          g.addEventListener('pointermove', e => { if (b.drag && e.pointerId === b.drag.id) { b.drag.tx = e.clientX; b.drag.ty = e.clientY; } });
           const up = e => {
-            if (b.drag && e.pointerId === b.drag.id) {b.drag = null; g.style.cursor = 'grab'; g.style.zIndex = '3500';}
+            if (b.drag && e.pointerId === b.drag.id) { b.drag = null; g.style.cursor = 'grab'; g.style.zIndex = '3500'; }
           };
           g.addEventListener('pointerup', up);
           g.addEventListener('pointercancel', up);
@@ -9614,8 +9993,8 @@
         pill.addEventListener('click', gravityEnd);
         document.body.appendChild(pill);
         G.pill = pill;
-        play(pill, [{translate: '0 30px', opacity: 0, scale: '.9'}, {translate: '0 0', opacity: 1, scale: '1'}], 'bouncy', {delay: 500});
-        G.keyH = e => {if (e.key === 'Escape') gravityEnd();};
+        play(pill, [{ translate: '0 30px', opacity: 0, scale: '.9' }, { translate: '0 0', opacity: 1, scale: '1' }], 'bouncy', { delay: 500 });
+        G.keyH = e => { if (e.key === 'Escape') gravityEnd(); };
         document.addEventListener('keydown', G.keyH);
         buzz(12);
         G.last = performance.now();
@@ -9624,7 +10003,7 @@
 
       function gimpact(b, v) {
         if (v < 380) return;
-        raw(b.g, [{scale: '1.08 .88'}, {scale: '1 1'}], {duration: 300, easing: S.bouncy.easing});
+        raw(b.g, [{ scale: '1.08 .88' }, { scale: '1 1' }], { duration: 300, easing: S.bouncy.easing });
       }
 
       function gstep(now) {
@@ -9650,11 +10029,11 @@
         });
         for (let it = 0; it < 3; it++) {
           bs.forEach(b => {
-            if (b.x < 0) {b.x = 0; b.vx = Math.abs(b.vx) * .4;}
-            if (b.x + b.w > W) {b.x = W - b.w; b.vx = -Math.abs(b.vx) * .4;}
+            if (b.x < 0) { b.x = 0; b.vx = Math.abs(b.vx) * .4; }
+            if (b.x + b.w > W) { b.x = W - b.w; b.vx = -Math.abs(b.vx) * .4; }
             if (b.y + b.h > floor) {
               b.y = floor - b.h;
-              if (b.vy > 0) {gimpact(b, b.vy); b.vy = b.vy > 160 ? -b.vy * .32 : 0;}
+              if (b.vy > 0) { gimpact(b, b.vy); b.vy = b.vy > 160 ? -b.vy * .32 : 0; }
               b.vx *= (1 - Math.min(1, 6 * dt));
             }
           });
@@ -9686,7 +10065,7 @@
                   const e = vn < -160 ? .25 : 0, jj = -(1 + e) * vn / is;
                   a.vy -= jj * ia * n;
                   c.vy += jj * ic * n;
-                  if (e) {gimpact(a, -vn); gimpact(c, -vn);}
+                  if (e) { gimpact(a, -vn); gimpact(c, -vn); }
                 }
                 const f = (c.vx - a.vx) * Math.min(1, 8 * dt) * .5;
                 a.vx += f * ia / is;
@@ -9710,7 +10089,7 @@
         if (G.pill) {
           const p = G.pill;
           G.pill = null;
-          const a = raw(p, [{opacity: 1, translate: '0 0'}, {opacity: 0, translate: '0 20px'}], {duration: 200, fill: 'forwards'});
+          const a = raw(p, [{ opacity: 1, translate: '0 0' }, { opacity: 0, translate: '0 20px' }], { duration: 200, fill: 'forwards' });
           dispose(p, a);
         }
         const bs = G.b;
@@ -9720,7 +10099,7 @@
           b.home = null;
           if (b.el.isConnected) {
             const r = b.el.getBoundingClientRect();
-            if (r.width > 2) b.home = {x: r.left, y: r.top};
+            if (r.width > 2) b.home = { x: r.left, y: r.top };
           }
           b.done = false;
         });
@@ -9737,8 +10116,8 @@
           let alive = 0;
           bs.forEach(b => {
             if (b.done) return;
-            if (now - t0 < b.delay) {alive++; return;}
-            if (!b.home) {finish(b); return;}
+            if (now - t0 < b.delay) { alive++; return; }
+            if (!b.home) { finish(b); return; }
             b.drag = null;
             b.vx += (-190 * (b.x - b.home.x) - 21 * b.vx) * dt;
             b.vy += (-190 * (b.y - b.home.y) - 21 * b.vy) * dt;
@@ -9760,7 +10139,7 @@
         const heart = document.getElementById('heart-btn');
         if (heart) {
           heart.addEventListener('click', () => {
-            raw(heart, [{scale: '1'}, {scale: '1.6', offset: .2}, {scale: '.9', offset: .4}, {scale: '1.3', offset: .6}, {scale: '1'}], {duration: 620, easing: 'ease-out'});
+            raw(heart, [{ scale: '1' }, { scale: '1.6', offset: .2 }, { scale: '.9', offset: .4 }, { scale: '1.3', offset: .6 }, { scale: '1' }], { duration: 620, easing: 'ease-out' });
             if (G.on) gravityEnd(); else gravityStart();
           });
         }
@@ -9769,7 +10148,7 @@
         document.addEventListener('keydown', e => {
           const k = e.key.length === 1 ? e.key.toLowerCase() : e.key;
           pos = (k === seq[pos]) ? pos + 1 : (k === seq[0] ? 1 : 0);
-          if (pos === seq.length) {pos = 0; if (!G.on) gravityStart();}
+          if (pos === seq.length) { pos = 0; if (!G.on) gravityStart(); }
         });
       }
 
@@ -9777,9 +10156,9 @@
       function intro() {
         if (!on()) return;
         const brand = document.querySelector('.nav-brand');
-        if (brand) play(brand, [{translate: '0 -26px', scale: '.9', opacity: 0}, {translate: '0 0', scale: '1', opacity: 1}], 'bouncy');
+        if (brand) play(brand, [{ translate: '0 -26px', scale: '.9', opacity: 0 }, { translate: '0 0', scale: '1', opacity: 1 }], 'bouncy');
         document.querySelectorAll('.nav-links li:not(.nav-glide), .theme-toggle').forEach((li, i) => {
-          play(li, [{translate: '0 -14px', opacity: 0}, {translate: '0 0', opacity: 1}], 'bouncy', {delay: 120 + i * 60});
+          play(li, [{ translate: '0 -14px', opacity: 0 }, { translate: '0 0', opacity: 1 }], 'bouncy', { delay: 120 + i * 60 });
         });
       }
 
@@ -9855,17 +10234,30 @@
     const SHEET_ID = "1mu0U3HPJa8ePXCL9FTXmxYjW0LBOQ0Yr_BL8U5QJ7K0";
     // reviews are sent straight to the Google Form from the review popup (no overall field: it is calculated here)
     const FORM_ACTION = "https://docs.google.com/forms/d/e/1FAIpQLSel3fIxCHXHvniRLALQbHFPjiAeHSQza2FXrBTnVDGCWSrWGA/formResponse";
-    const FORM_ENTRY = {code: "entry.1680374960", name: "entry.871172094", department: "entry.385087286", behavior: "entry.401283922", teaching: "entry.602443589", marking: "entry.1262482531", comments: "entry.1801386573"};
+    const FORM_ENTRY = { code: "entry.1680374960", name: "entry.871172094", department: "entry.385087286", behavior: "entry.401283922", teaching: "entry.602443589", marking: "entry.1262482531", comments: "entry.1801386573" };
     const DEPARTMENTS = ["Computer Science and Engineering (CSE)", "Electrical and Electronic Engineering (EEE)", "Business Administration (BBA)", "English and Humanities (DEH)", "Media Studies and Journalism (MSJ)", "Bangla Language and Literature (BLL)", "Environmental Studies and Sustainability (ESS)", "General Education Department (GED)"];
     // sheet columns: Timestamp, code, name, department, behavior, teaching, marking, comments (no overall column: it is calculated here)
-    let COLUMNS = {code: 1, name: 2, department: 3, behavior: 4, teaching: 5, marking: 6, review: 7};
+    let COLUMNS = { code: 1, name: 2, department: 3, behavior: 4, teaching: 5, marking: 6, review: 7 };
 
     function parseTeacher(teacherText) {
       const t = String(teacherText || "").trim();
       const m = t.match(/^(.+?)(?:\s*\([^)]*\))?\s+[-\u2013\u2014]\s+(.+)$/);
-      return {code: m ? m[1].trim() : t.split(/[\s(]/)[0], name: m ? m[2].trim() : t};
+      return { code: m ? m[1].trim() : t.split(/[\s(]/)[0], name: m ? m[2].trim() : t };
     }
     let evaluations = [];
+    const MINE_KEY = "ym_my_reviews";
+    const rKey = r => [r.code, r.department, r.behavior, r.teaching, r.marking, r.review].map(x => String(x || "").trim().toLowerCase()).join("|");
+    function loadMine() { try { return (JSON.parse(localStorage.getItem(MINE_KEY) || "[]") || []).filter(x => x && x.r && Date.now() - x.ts < 7 * 864e5); } catch (e) { return []; } }
+    function saveMine(a) { try { localStorage.setItem(MINE_KEY, JSON.stringify(a)); } catch (e) { } }
+    function addMine(r) { evaluations.push(r); const a = loadMine(); a.push({ r, ts: Date.now() }); saveMine(a); }
+    // keep reviews this device sent until the sheet's cached feed shows them
+    function mergeMine() {
+      const have = new Set(evaluations.filter(e => !e.mine).map(rKey));
+      const keep = loadMine().filter(x => !have.has(rKey(x.r)));
+      saveMine(keep);
+      evaluations = evaluations.filter(e => !e.mine);
+      keep.forEach(x => evaluations.push(x.r));
+    }
     let scanTimer;
 
     // ----- CSS -----
@@ -10065,15 +10457,16 @@
             review: getCell(c, COLUMNS.review)
           };
         }).filter(x => x.code || x.name);
-      } catch (e) {console.error(e);}
+      } catch (e) { console.error(e); }
       finally {
+        try { mergeMine(); } catch (e) { }
         evalsReady = true;   // also on failure, so the review button still appears
         scanTimetable();
         document.dispatchEvent(new CustomEvent("faculty-ratings-ready"));
       }
     }
-    function getCell(cells, i) {const cell = cells[i]; return cell ? String(cell.v ?? cell.f ?? "").trim() : "";}
-    function getRating(v) {const m = String(v).match(/\d+(?:\.\d+)?/); return m ? Number(m[0]) : 0;}
+    function getCell(cells, i) { const cell = cells[i]; return cell ? String(cell.v ?? cell.f ?? "").trim() : ""; }
+    function getRating(v) { const m = String(v).match(/\d+(?:\.\d+)?/); return m ? Number(m[0]) : 0; }
     function findEvaluations(t) {
       const cleaned = t.trim();
       // also accepts lab teachers like "AKA (S) - Name"
@@ -10093,7 +10486,7 @@
       const name = (typeof teacherFull !== "undefined" && teacherFull[code]) || "Unknown";
       const vals = findEvaluations(code + " - " + name).map(r => getRating(r.overall)).filter(v => v > 0);
       if (!vals.length) return null;
-      return {avg: vals.reduce((s, v) => s + v, 0) / vals.length, count: vals.length};
+      return { avg: vals.reduce((s, v) => s + v, 0) / vals.length, count: vals.length };
     };
 
     // Builds the teacher name + rating + review button, shared by the card view and the table view
@@ -10139,7 +10532,7 @@
       metaWrap.className = "faculty-meta";
       metaWrap.appendChild(ratingEl);
       metaWrap.appendChild(trigger);
-      return {nameSpan: nameSpan, metaWrap: metaWrap};
+      return { nameSpan: nameSpan, metaWrap: metaWrap };
     }
 
     function scanTimetable() {
@@ -10199,7 +10592,7 @@
       }
       if (window.renderSelected && !window.renderSelected._facultyPatched) {
         const orig2 = window.renderSelected;
-        window.renderSelected = function (...a) {const r = orig2.apply(this, a); setTimeout(() => scanTimetable(), 30); return r;};
+        window.renderSelected = function (...a) { const r = orig2.apply(this, a); setTimeout(() => scanTimetable(), 30); return r; };
         window.renderSelected._facultyPatched = true;
       }
     }
@@ -10210,23 +10603,18 @@
       modal.id = "facultyReviewModal";
       modal.innerHTML = `<div class="faculty-review-container"><div class="faculty-review-header"><h2 id="facultyReviewTitle">Faculty Reviews</h2><button class="faculty-review-close" id="facultyReviewClose" aria-label="Close">&times;</button></div><div id="facultyReviewContent"></div></div>`;
       document.body.appendChild(modal);
-      modal.addEventListener("click", e => {if (e.target === modal) closeModal();});
+      modal.addEventListener("click", e => { if (e.target === modal) closeModal(); });
       document.getElementById("facultyReviewClose").addEventListener("click", closeModal);
-      document.addEventListener("keydown", e => {if (e.key === "Escape" && modal.classList.contains("active")) closeModal();});
+      document.addEventListener("keydown", e => { if (e.key === "Escape" && modal.classList.contains("active")) closeModal(); });
     }
-    function showReviews(teacherText) {
+    function showReviews(teacherText, opts) {
       createModal();
       const reviews = findEvaluations(teacherText);
       const title = document.getElementById("facultyReviewTitle");
       const content = document.getElementById("facultyReviewContent");
-      title.innerHTML = "";
-      const tl = document.createElement("span");
-      tl.className = "t-link"; tl.setAttribute("role", "link"); tl.setAttribute("tabindex", "0");
-      tl.setAttribute("data-teacher", teacherText); tl.title = "Search this teacher on the web";
-      tl.textContent = teacherText;
-      title.appendChild(tl);
-      function avg(key) {const vals = reviews.map(it => getRating(it[key])).filter(v => v > 0); if (!vals.length) return 0; return vals.reduce((s, v) => s + v, 0) / vals.length;}
-      function avgStr(key) {const vals = reviews.map(it => getRating(it[key])).filter(v => v > 0); if (!vals.length) return "N/A"; return (vals.reduce((s, v) => s + v, 0) / vals.length).toFixed(2);}
+      title.textContent = teacherText;
+      function avg(key) { const vals = reviews.map(it => getRating(it[key])).filter(v => v > 0); if (!vals.length) return 0; return vals.reduce((s, v) => s + v, 0) / vals.length; }
+      function avgStr(key) { const vals = reviews.map(it => getRating(it[key])).filter(v => v > 0); if (!vals.length) return "N/A"; return (vals.reduce((s, v) => s + v, 0) / vals.length).toFixed(2); }
       let html = "";
       if (!reviews.length) {
         html += `<div class="faculty-review-muted">No evaluations found for this faculty member.</div>`;
@@ -10240,12 +10628,17 @@
         html += reviews.map((item, i) => {
           const ov = getRating(item.overall);
           const stars = ov > 0 ? `<span class="stars-inline">${getStarIcons(ov)}</span>` : "";
-          return `<div class="faculty-review-card"><h4>Evaluation #${i + 1} ${stars}</h4><p><strong>Behavior:</strong> ${escapeHTML(item.behavior || "N/A")}</p><p><strong>Teaching:</strong> ${escapeHTML(item.teaching || "N/A")}</p><p><strong>Marking:</strong> ${escapeHTML(item.marking || "N/A")}</p><p><strong>Overall:</strong> ${item.overall ? escapeHTML(item.overall) + " <span style=\"color:var(--ink-faint)\">(average of the 3 ratings)</span>" : "N/A"}</p><div class="faculty-review-text">${escapeHTML(item.review || "No written review provided.")}</div></div>`;
+          return `<div class="faculty-review-card"><h4>Evaluation #${i + 1} ${stars}${item.mine ? '<span class="mine">Your review</span>' : ''}</h4><p><strong>Behavior:</strong> ${escapeHTML(item.behavior || "N/A")}</p><p><strong>Teaching:</strong> ${escapeHTML(item.teaching || "N/A")}</p><p><strong>Marking:</strong> ${escapeHTML(item.marking || "N/A")}</p><p><strong>Overall:</strong> ${item.overall ? escapeHTML(item.overall) + " <span style=\"color:var(--ink-faint)\">(average of the 3 ratings)</span>" : "N/A"}</p><div class="faculty-review-text">${escapeHTML(item.review || "No written review provided.")}</div></div>`;
         }).join("");
       }
       content.innerHTML = html;
       wireReviewForm(teacherText);
+      if (opts && opts.sent) {
+        document.getElementById("frCta").style.display = "none";
+        document.getElementById("frWrap").innerHTML = `<div class="fr-ok" role="status"><i class="fa-solid fa-circle-check"></i><div><b>Thank you! Your review was submitted.</b><span>It is already added below.</span></div></div>`;
+      }
       document.getElementById("facultyReviewModal").classList.add("active");
+      if (opts && opts.sent) { const m = document.getElementById("facultyReviewModal"); m.scrollTop = 0; }
       document.body.style.overflow = "hidden";
     }
 
@@ -10264,23 +10657,25 @@
         <div class="fr-err" id="fr_err" style="display:none"></div>
         <div class="fr-act"><button type="button" class="fr-b" id="fr_cancel">Cancel</button><button type="submit" class="fr-b p" id="fr_send">Send review</button></div></form>`;
         const form = wrap.querySelector("form"), err = document.getElementById("fr_err"), send = document.getElementById("fr_send");
-        form.scrollIntoView({behavior: "smooth", block: "nearest"});
-        document.getElementById("fr_cancel").addEventListener("click", () => {wrap.innerHTML = ""; cta.style.display = "";});
+        form.scrollIntoView({ behavior: "smooth", block: "nearest" });
+        document.getElementById("fr_cancel").addEventListener("click", () => { wrap.innerHTML = ""; cta.style.display = ""; });
         form.addEventListener("submit", async ev => {
           ev.preventDefault();
-          const val = k => {const r = form.querySelector(`input[name="fr_${k}"]:checked`); return r ? r.value : "";};
+          const val = k => { const r = form.querySelector(`input[name="fr_${k}"]:checked`); return r ? r.value : ""; };
           const dept = document.getElementById("fr_dept").value;
           const miss = []; if (!dept) miss.push("department"); if (!val("behavior")) miss.push("behavior"); if (!val("teaching")) miss.push("teaching quality"); if (!val("marking")) miss.push("marking fairness");
-          if (miss.length) {err.textContent = "Please choose: " + miss.join(", ") + "."; err.style.display = ""; return;}
+          if (miss.length) { err.textContent = "Please choose: " + miss.join(", ") + "."; err.style.display = ""; return; }
           err.style.display = "none"; send.disabled = true; send.textContent = "Sending...";
           const body = new URLSearchParams();
           body.append(FORM_ENTRY.code, t.code); body.append(FORM_ENTRY.name, t.name); body.append(FORM_ENTRY.department, dept);
           body.append(FORM_ENTRY.behavior, val("behavior")); body.append(FORM_ENTRY.teaching, val("teaching")); body.append(FORM_ENTRY.marking, val("marking"));
           body.append(FORM_ENTRY.comments, document.getElementById("fr_text").value.trim());
           try {
-            await fetch(FORM_ACTION, {method: "POST", mode: "no-cors", body});
-            wrap.innerHTML = `<div class="fr-ok" role="status"><i class="fa-solid fa-circle-check"></i><div><b>Thank you! Your review was submitted.</b><span>It will show up here after the response sheet updates.</span></div></div>`;
-            wrap.scrollIntoView({behavior: "smooth", block: "nearest"});
+            await fetch(FORM_ACTION, { method: "POST", mode: "no-cors", body });
+            const nums = [val("behavior"), val("teaching"), val("marking")].map(Number);
+            addMine({ code: t.code, name: t.name, department: dept, behavior: val("behavior"), teaching: val("teaching"), marking: val("marking"), overall: (nums.reduce((a, b) => a + b, 0) / 3).toFixed(2), review: document.getElementById("fr_text").value.trim(), mine: true });
+            try { scanTimetable(); } catch (e) { }
+            showReviews(teacherText, { sent: true });
           } catch (e) {
             send.disabled = false; send.textContent = "Send review";
             err.textContent = "Could not send. Check your internet connection and try again."; err.style.display = "";
@@ -10288,12 +10683,14 @@
         });
       });
     }
-    function closeModal() {document.getElementById("facultyReviewModal")?.classList.remove("active"); document.body.style.overflow = "";}
-    function escapeHTML(v) {return String(v).replace(/[&<>"']/g, c => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#039;"}[c]));}
-    function scheduleScan() {clearTimeout(scanTimer); scanTimer = setTimeout(() => {patchRender(); scanTimetable();}, 50);}
+    window.getFacultyEvals = findEvaluations;
+    window.openFacultyReviews = showReviews;
+    function closeModal() { document.getElementById("facultyReviewModal")?.classList.remove("active"); document.body.style.overflow = ""; }
+    function escapeHTML(v) { return String(v).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#039;" }[c])); }
+    function scheduleScan() { clearTimeout(scanTimer); scanTimer = setTimeout(() => { patchRender(); scanTimetable(); }, 50); }
 
     const observer = new MutationObserver(scheduleScan);
-    observer.observe(document.body, {childList: true, subtree: true});
+    observer.observe(document.body, { childList: true, subtree: true });
 
     // Initial patch attempt (retry a few times until renderSchedule exists)
     let patchTries = 0;
