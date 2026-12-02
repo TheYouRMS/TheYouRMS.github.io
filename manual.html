@@ -1,0 +1,1318 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>YouRMS Manual: Learn the ULAB Routine Maker Step by Step</title>
+  <meta name="description"
+    content="Learn YouRMS by doing. Add courses, pick sections, avoid class clashes, check teacher reviews, build a routine and share it. A hands-on guide for ULAB students.">
+  <link rel="canonical" href="https://theyourms.github.io/manual">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="YouRMS Manual: Learn the ULAB Routine Maker Step by Step">
+  <meta property="og:description"
+    content="A hands-on practice tour and video tutorial for the YouRMS ULAB routine maker.">
+  <meta property="og:url" content="https://theyourms.github.io/manual">
+  <meta property="og:image" content="https://theyourms.github.io/YouRMS-banner.png">
+  <link rel="icon" type="image/png" href="https://theyourms.github.io/yourms-icon.png">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+  <link rel="stylesheet" href="page.css">
+  <script src="page.js"></script>
+  <style>
+    html {
+      overflow-y: scroll
+    }
+
+    .vid {
+      position: relative;
+      aspect-ratio: 16/9;
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      border: 1px solid var(--line-strong);
+      background: var(--paper-raised);
+      box-shadow: var(--shadow-md)
+    }
+
+    .vid iframe {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      border: 0
+    }
+
+    .vid-ph {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: .5rem;
+      color: var(--ink-soft);
+      text-align: center;
+      padding: 1rem
+    }
+
+    .vid-ph i {
+      font-size: 2.4rem;
+      color: var(--accent)
+    }
+
+    .intro {
+      display: flex;
+      gap: 1rem;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap
+    }
+
+    .intro p {
+      margin: 0;
+      color: var(--ink-soft);
+      max-width: 46ch
+    }
+
+    .intro h3 {
+      margin-bottom: .3rem;
+      font-size: 1.1rem
+    }
+
+    /* practice screen */
+    .sbwrap {
+      display: grid;
+      grid-template-rows: 0fr;
+      transition: grid-template-rows .6s ease
+    }
+
+    .sbwrap.open {
+      grid-template-rows: 1fr
+    }
+
+    .sbwrap>div {
+      overflow: hidden;
+      min-height: 0
+    }
+
+    .sb {
+      position: relative;
+      margin-top: 1rem;
+      background: var(--paper);
+      border: 1px solid var(--line-strong);
+      border-radius: var(--radius-lg);
+      min-height: 470px;
+      box-shadow: var(--shadow-md);
+      overflow: hidden
+    }
+
+    .sb-bar {
+      display: flex;
+      align-items: center;
+      gap: .5rem;
+      padding: .7rem 1rem;
+      border-bottom: 1px solid var(--line);
+      background: var(--nav-bg)
+    }
+
+    .sb-bar b {
+      margin-right: auto;
+      font-size: .9rem
+    }
+
+    .ic {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: 1px solid var(--line-strong);
+      background: var(--paper-raised);
+      color: var(--ink);
+      cursor: pointer;
+      font-size: .85rem
+    }
+
+    .ic:hover {
+      border-color: var(--accent)
+    }
+
+    .sb-body {
+      padding: 1rem 1rem 6rem
+    }
+
+    .sb-empty {
+      text-align: center;
+      color: var(--ink-soft);
+      border: 1.5px dashed var(--line-strong);
+      border-radius: var(--radius);
+      padding: 2.2rem 1rem;
+      font-size: .95rem
+    }
+
+    .fade {
+      animation: fin .45s ease both
+    }
+
+    @keyframes fin {
+      from {
+        opacity: 0;
+        transform: translateY(8px)
+      }
+
+      to {
+        opacity: 1;
+        transform: none
+      }
+    }
+
+    .course {
+      margin-bottom: 1.1rem
+    }
+
+    .course h4 {
+      margin: 0 0 .5rem;
+      font-size: 1rem;
+      display: flex;
+      gap: .5rem;
+      align-items: baseline;
+      flex-wrap: wrap
+    }
+
+    .course h4 small {
+      color: var(--ink-faint);
+      font-weight: 500
+    }
+
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: .7rem
+    }
+
+    .cd {
+      position: relative;
+      background: var(--paper-raised);
+      border: 1px solid var(--line-strong);
+      border-radius: 14px;
+      padding: .85rem 2.6rem .85rem 1.1rem;
+      font-size: .82rem;
+      line-height: 1.55;
+      cursor: pointer;
+      transition: border-color .2s, background .2s, opacity .2s
+    }
+
+    .cd::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: .7rem;
+      bottom: .7rem;
+      width: 3px;
+      border-radius: 3px;
+      background: var(--line-strong)
+    }
+
+    .cd.sel {
+      border-color: var(--good);
+      background: var(--good-soft)
+    }
+
+    .cd.sel::before {
+      background: var(--good)
+    }
+
+    .cd.clash {
+      opacity: .5
+    }
+
+    .cd.clash::before {
+      background: var(--bad)
+    }
+
+    .cd .bx {
+      position: absolute;
+      top: .8rem;
+      right: .8rem;
+      width: 20px;
+      height: 20px;
+      border-radius: 6px;
+      border: 1.5px solid var(--line-strong);
+      background: var(--paper-raised);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: .7rem;
+      color: var(--on-good)
+    }
+
+    .cd.sel .bx {
+      background: var(--good);
+      border-color: var(--good)
+    }
+
+    .cd .tg {
+      color: var(--ink-faint);
+      font-weight: 600
+    }
+
+    .tl {
+      text-decoration: underline dotted;
+      text-underline-offset: 3px;
+      cursor: pointer
+    }
+
+    .rate {
+      display: flex;
+      align-items: center;
+      gap: .4rem;
+      font-size: .76rem;
+      font-weight: 700;
+      margin: .1rem 0
+    }
+
+    .rate i {
+      color: var(--accent)
+    }
+
+    .rev-btn {
+      border: 1px solid var(--line);
+      background: transparent;
+      border-radius: 99px;
+      color: var(--accent-ink);
+      font: inherit;
+      font-size: .72rem;
+      font-weight: 600;
+      padding: .1rem .55rem;
+      cursor: pointer
+    }
+
+    .calbox {
+      background: var(--paper-raised);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: .8rem
+    }
+
+    .calbox h4 {
+      margin: 0 0 .6rem;
+      font-size: 1rem
+    }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: .5rem;
+      margin-bottom: 1.3rem
+    }
+
+    .stat {
+      background: var(--surface-2);
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: .4rem;
+      text-align: center
+    }
+
+    .stat b {
+      display: block;
+      font-size: 1rem
+    }
+
+    .stat span {
+      font-size: .64rem;
+      color: var(--ink-faint)
+    }
+
+    .cal {
+      display: grid;
+      grid-auto-flow: column;
+      grid-auto-columns: 1fr;
+      gap: .4rem
+    }
+
+    .col {
+      position: relative;
+      height: 150px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: var(--surface-2)
+    }
+
+    .col em {
+      position: absolute;
+      top: -1rem;
+      left: 0;
+      right: 0;
+      text-align: center;
+      font-style: normal;
+      font-size: .68rem;
+      font-weight: 700;
+      color: var(--ink-soft)
+    }
+
+    .blk {
+      position: absolute;
+      left: 6%;
+      right: 6%;
+      border-radius: 5px;
+      color: #fff;
+      font-size: .62rem;
+      font-weight: 700;
+      padding: 2px 4px;
+      overflow: hidden
+    }
+
+    .fab {
+      position: absolute;
+      right: 1rem;
+      width: 50px;
+      height: 50px;
+      border-radius: 50%;
+      border: 0;
+      background: var(--ink);
+      color: var(--paper);
+      font-size: 1.1rem;
+      cursor: pointer;
+      box-shadow: var(--shadow-md);
+      z-index: 3
+    }
+
+    :root[data-theme="dark"] .fab {
+      color: #0d1117
+    }
+
+    .fab.fadd {
+      bottom: 1rem
+    }
+
+    .fab.fbuild {
+      bottom: 4.5rem
+    }
+
+    .dlg {
+      position: absolute;
+      inset: 0;
+      background: rgba(10, 12, 16, .55);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: .8rem;
+      z-index: 10
+    }
+
+    .dlg.show {
+      display: flex;
+      animation: fin .25s ease both
+    }
+
+    .dbox {
+      width: 100%;
+      max-width: 460px;
+      max-height: 100%;
+      overflow: auto;
+      background: var(--paper-raised);
+      border: 1px solid var(--line-strong);
+      border-radius: 18px;
+      box-shadow: var(--shadow-lg);
+      padding: 1.1rem 1.15rem;
+      font-size: .86rem
+    }
+
+    .dbox h4 {
+      margin: 0 0 .6rem;
+      font-size: 1.05rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: .5rem
+    }
+
+    .x {
+      background: none;
+      border: 0;
+      color: var(--ink-faint);
+      font-size: 1.2rem;
+      cursor: pointer;
+      line-height: 1
+    }
+
+    .inp,
+    .sel,
+    .ta {
+      width: 100%;
+      padding: .65rem .8rem;
+      border: 1.5px solid var(--line-strong);
+      border-radius: 10px;
+      background: var(--paper);
+      color: var(--ink);
+      font: inherit;
+      font-size: .9rem
+    }
+
+    .inp:focus,
+    .sel:focus,
+    .ta:focus {
+      outline: none;
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px var(--accent-soft)
+    }
+
+    .ta {
+      min-height: 70px;
+      resize: vertical
+    }
+
+    .help {
+      color: var(--ink-faint);
+      font-size: .76rem;
+      margin: .4rem 0 .6rem
+    }
+
+    .lrow {
+      display: flex;
+      gap: .6rem;
+      align-items: center;
+      padding: .5rem .55rem;
+      border-radius: 10px;
+      cursor: pointer
+    }
+
+    .lrow:hover {
+      background: var(--paper)
+    }
+
+    .lrow.on {
+      background: var(--good-soft)
+    }
+
+    .lrow input {
+      accent-color: var(--good);
+      width: 17px;
+      height: 17px
+    }
+
+    .lrow b {
+      width: 5.3rem;
+      flex: none
+    }
+
+    .lrow span {
+      color: var(--ink-soft)
+    }
+
+    .dact {
+      display: flex;
+      gap: .6rem;
+      justify-content: flex-end;
+      align-items: center;
+      margin-top: .8rem;
+      flex-wrap: wrap
+    }
+
+    .dact .sp {
+      margin-right: auto;
+      color: var(--ink-faint);
+      font-size: .78rem
+    }
+
+    .b {
+      font: inherit;
+      font-weight: 700;
+      font-size: .86rem;
+      padding: .6rem 1.1rem;
+      border-radius: 10px;
+      border: 1.5px solid var(--line-strong);
+      background: transparent;
+      color: var(--ink);
+      cursor: pointer
+    }
+
+    .b.p {
+      background: var(--ink);
+      color: var(--paper);
+      border-color: var(--ink)
+    }
+
+    :root[data-theme="dark"] .b.p {
+      color: #0d1117
+    }
+
+    .b:disabled {
+      opacity: .45;
+      cursor: not-allowed
+    }
+
+    .tiles {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: .4rem;
+      margin: .6rem 0
+    }
+
+    .tiles div {
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      text-align: center;
+      padding: .4rem;
+      background: var(--paper)
+    }
+
+    .tiles b {
+      display: block
+    }
+
+    .tiles span {
+      font-size: .62rem;
+      color: var(--ink-faint);
+      text-transform: uppercase
+    }
+
+    .cta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: .6rem;
+      flex-wrap: wrap;
+      border: 1px dashed var(--line-strong);
+      border-radius: 12px;
+      padding: .7rem .8rem;
+      margin-top: .7rem
+    }
+
+    .cta p {
+      margin: 0;
+      color: var(--ink-soft);
+      font-size: .84rem
+    }
+
+    .fs {
+      border: 0;
+      padding: 0;
+      margin: 0 0 .8rem
+    }
+
+    .fs legend {
+      font-weight: 700;
+      font-size: .84rem;
+      margin-bottom: .35rem;
+      padding: 0
+    }
+
+    .opts {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: .35rem
+    }
+
+    .opts label {
+      text-align: center;
+      border: 1.5px solid var(--line-strong);
+      border-radius: 9px;
+      padding: .5rem 0;
+      cursor: pointer;
+      font-weight: 700;
+      background: var(--paper)
+    }
+
+    .opts input {
+      position: absolute;
+      opacity: 0;
+      pointer-events: none
+    }
+
+    .opts div {
+      position: relative
+    }
+
+    .opts input:checked+label {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff
+    }
+
+    .ok {
+      display: flex;
+      gap: .7rem;
+      background: var(--good-soft);
+      color: var(--good);
+      border-radius: 12px;
+      padding: .9rem 1rem;
+      margin-top: .7rem
+    }
+
+    .ok i {
+      font-size: 1.3rem
+    }
+
+    .ok span {
+      display: block;
+      color: var(--ink-soft);
+      font-size: .82rem
+    }
+
+    .err {
+      background: var(--bad-soft);
+      color: var(--bad);
+      border-radius: 10px;
+      padding: .5rem .7rem;
+      margin: .5rem 0;
+      font-size: .82rem
+    }
+
+    .chip {
+      display: inline-flex;
+      align-items: center;
+      gap: .4rem;
+      border: 1.5px solid var(--line-strong);
+      border-radius: 99px;
+      padding: .35rem .75rem;
+      margin: 0 .35rem .35rem 0;
+      font: inherit;
+      font-weight: 600;
+      font-size: .82rem;
+      background: var(--paper);
+      color: var(--ink);
+      cursor: pointer
+    }
+
+    .chip.r {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff
+    }
+
+    .chip b {
+      background: rgba(255, 255, 255, .28);
+      border-radius: 50%;
+      width: 18px;
+      height: 18px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: .68rem
+    }
+
+    .stp {
+      display: inline-flex;
+      align-items: center;
+      gap: .6rem;
+      border: 1px solid var(--line-strong);
+      border-radius: 99px;
+      padding: .15rem .3rem;
+      margin-left: .4rem
+    }
+
+    .stp button {
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      border: 1px solid var(--line-strong);
+      background: var(--paper);
+      color: var(--ink);
+      cursor: pointer
+    }
+
+    .res {
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: .6rem .75rem;
+      margin-top: .5rem
+    }
+
+    .res .h {
+      display: flex;
+      gap: .5rem;
+      align-items: center;
+      flex-wrap: wrap;
+      font-weight: 700
+    }
+
+    .bd {
+      background: var(--good-soft);
+      color: var(--good);
+      border-radius: 99px;
+      padding: .05rem .55rem;
+      font-size: .72rem;
+      font-weight: 700
+    }
+
+    .res p {
+      margin: .3rem 0;
+      color: var(--ink-soft);
+      font-size: .8rem
+    }
+
+    .qr {
+      display: flex;
+      justify-content: center;
+      margin: .6rem 0
+    }
+
+    .qr canvas,
+    .qr img {
+      border: 6px solid #fff;
+      border-radius: 6px
+    }
+
+    .url {
+      border: 1px solid var(--line-strong);
+      border-radius: 10px;
+      padding: .5rem .7rem;
+      font-size: .78rem;
+      word-break: break-all;
+      color: var(--ink-soft);
+      background: var(--paper)
+    }
+
+    .sch {
+      display: flex;
+      gap: .5rem;
+      align-items: center;
+      border: 1px solid var(--line-strong);
+      border-radius: 99px;
+      padding: .5rem .85rem;
+      background: var(--paper);
+      margin: .5rem 0
+    }
+
+    /* tour */
+    .tour-on .live,
+    .tour-on .live * {
+      pointer-events: auto
+    }
+
+    .sb.tour-on * {
+      pointer-events: none
+    }
+
+    .sb.tour-on .live,
+    .sb.tour-on .live * {
+      pointer-events: auto
+    }
+
+    .tour {
+      position: fixed;
+      inset: 0;
+      z-index: 150;
+      pointer-events: none;
+      display: none
+    }
+
+    .tour.on {
+      display: block
+    }
+
+    .hole {
+      position: fixed;
+      border-radius: 12px;
+      box-shadow: 0 0 0 9999px rgba(8, 10, 14, .5), 0 0 0 3px var(--accent);
+      pointer-events: none
+    }
+
+    .tip {
+      position: fixed;
+      width: min(330px, calc(100vw - 24px));
+      background: var(--paper-raised);
+      color: var(--ink);
+      border: 1px solid var(--line-strong);
+      border-radius: 14px;
+      box-shadow: var(--shadow-lg);
+      padding: .85rem 1rem;
+      pointer-events: auto
+    }
+
+    .tip .n {
+      font-size: .68rem;
+      font-weight: 700;
+      color: var(--accent-ink);
+      text-transform: uppercase;
+      letter-spacing: .06em
+    }
+
+    .tip p {
+      margin: .2rem 0 .6rem;
+      font-size: .95rem;
+      font-weight: 600;
+      line-height: 1.4
+    }
+
+    .tip .r {
+      display: flex;
+      gap: .5rem;
+      align-items: center
+    }
+
+    .tip .sp {
+      flex: 1
+    }
+
+    .tb {
+      background: none;
+      border: 0;
+      color: var(--ink-faint);
+      font: inherit;
+      font-size: .8rem;
+      cursor: pointer;
+      padding: .2rem
+    }
+
+    .tb:hover {
+      color: var(--ink)
+    }
+
+    .tb.p {
+      background: var(--ink);
+      color: var(--paper);
+      border-radius: 9px;
+      padding: .45rem .9rem;
+      font-weight: 700;
+      font-size: .84rem
+    }
+
+    :root[data-theme="dark"] .tb.p {
+      color: #0d1117
+    }
+
+    .done {
+      text-align: center
+    }
+
+    @media(max-width:640px) {
+      .tip {
+        left: 12px !important;
+        right: 12px;
+        top: auto !important;
+        bottom: 12px;
+        width: auto
+      }
+
+      .tiles,
+      .stats {
+        grid-template-columns: repeat(2, 1fr)
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <nav class="nav">
+    <div class="nav-in">
+      <a class="nav-brand" href="/"><img src="https://theyourms.github.io/YouRMS-banner-no-bg.png" alt="YouRMS"></a>
+      <ul class="nav-links">
+        <li><a href="/">App</a></li>
+        <li><a href="/manual" class="on">Manual</a></li>
+        <li><a href="/about">About</a></li>
+        <li><a href="/contact">Contact</a></li>
+      </ul>
+      <button class="tt" id="tt" aria-label="Light / dark"></button>
+    </div>
+  </nav>
+  <main class="wrap">
+    <section class="hero">
+      <h1>YouRMS manual</h1>
+      <p>Watch the short video, or learn by doing on a practice screen. You do every step yourself, so it sticks.</p>
+      <div class="row"><a class="btn" href="#try"><i class="fas fa-hand-pointer"></i> Learn by doing</a><a
+          class="btn alt" href="#video"><i class="fas fa-circle-play"></i> Watch the video</a><a class="btn alt"
+          href="/">Open the app</a></div>
+    </section>
+
+    <section class="sec" id="video">
+      <h2>Video tutorial</h2>
+      <div class="vid" id="vid"></div>
+    </section>
+
+    <section class="sec" id="try">
+      <h2>Learn by doing</h2>
+      <div class="card intro" id="tryIntro">
+        <div>
+          <h3>About 3 minutes, one tiny step at a time</h3>
+          <p>A small practice screen starts empty. Each step asks you to do one thing. Nothing here is saved or sent.
+          </p>
+        </div><button class="btn" id="startTour"><i class="fas fa-play"></i> Start</button>
+      </div>
+      <div class="sbwrap" id="sbWrap">
+        <div>
+          <div class="sb" id="sb">
+            <div class="sb-bar"><b>Practice screen</b><button class="ic" id="sbShare" hidden aria-label="Share"><i
+                  class="fas fa-share-nodes"></i></button><button class="ic" id="sbTheme" aria-label="Light or dark"><i
+                  class="fas fa-moon"></i></button></div>
+            <div class="sb-body">
+              <div class="sb-empty" id="sbEmpty">No courses yet.<br>Tap the <b>+</b> button to start.</div>
+              <div id="sbCourses"></div>
+              <div id="sbCalWrap" hidden></div>
+            </div>
+            <button class="fab fbuild" id="sbBuild" hidden aria-label="Build a routine"><i
+                class="fas fa-wand-magic-sparkles"></i></button>
+            <button class="fab fadd" id="sbAdd" aria-label="Add courses"><i class="fas fa-plus"></i></button>
+            <div class="dlg" id="dAdd">
+              <div class="dbox" id="acBox">
+                <h4>Add courses <button class="x" data-close aria-label="Close">&times;</button></h4><input class="inp"
+                  id="acInput" placeholder="Type CSE, MAT or a course name" autocomplete="off">
+                <div class="help">Type part of a code to search, then tick courses.</div>
+                <div id="acList"></div>
+                <div class="dact"><span class="sp" id="acNote"></span><button class="b p" id="acAdd"
+                    disabled>Add</button></div>
+              </div>
+            </div>
+            <div class="dlg" id="dRev">
+              <div class="dbox" id="rvBox"></div>
+            </div>
+            <div class="dlg" id="dBuild">
+              <div class="dbox" id="bdBox"></div>
+            </div>
+            <div class="dlg" id="dShare">
+              <div class="dbox">
+                <h4>Share <button class="x" data-close aria-label="Close">&times;</button></h4>
+                <div class="help" style="margin-top:0">A short link and a QR code that scans fast.</div>
+                <div class="qr" id="qr"></div>
+                <div class="url" id="shUrl"></div>
+                <div class="dact"><button class="b p" id="shCopy"><i class="fas fa-copy"></i> Copy link</button></div>
+              </div>
+            </div>
+            <div class="dlg" id="dTeacher">
+              <div class="dbox">
+                <h4>Teacher lookup <button class="x" data-close aria-label="Close">&times;</button></h4>
+                <div class="sch"><i class="fas fa-magnifying-glass"></i><span id="tq"></span></div>
+                <p class="help">In the real app this opens a web search in a popup window, so you can see who the
+                  teacher is.</p>
+              </div>
+            </div>
+            <div class="dlg" id="dMsg">
+              <div class="dbox">
+                <h4>Conflict <button class="x" data-close aria-label="Close">&times;</button></h4>
+                <p id="msgTxt" style="margin:0"></p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="sec" id="features">
+      <h2>Every feature</h2>
+      <p style="color:var(--ink-soft);margin:-.5rem 0 1rem;font-size:.92rem">Cards with a button can be tried on the
+        practice screen. The others are in the app.</p>
+      <div class="grid" id="fgrid"></div>
+    </section>
+    <section class="sec prose">
+      <h2>Quick answers</h2>
+      <p><b>Is my data saved?</b> Yes, in your own browser on this device. To move to another device, share a link or QR
+        code.</p>
+      <p><b>Why does a section look faded?</b> It clashes with something you already picked. Tap it to see which class.
+      </p>
+      <p><b>How is the overall teacher rating worked out?</b> For each review it is the average of behavior, teaching
+        and marking. The teacher&rsquo;s overall is the average across all reviews.</p>
+      <p><b>Need more help?</b> Ask in the <a href="/contact">community</a>.</p>
+    </section>
+  </main>
+  <div class="foot">Developed with <span style="color:#d6453d">&#10084;</span> by <a
+      href="https://fb.com/md.shahriar.alam.sikey" target="_blank" rel="noopener">Shahriar</a></div>
+  <div class="tour" id="tour">
+    <div class="hole" id="hole"></div>
+    <div class="tip" id="tip">
+      <div class="n" id="tn"></div>
+      <p id="tt2"></p>
+      <div class="r"><button class="tb" id="tExit">Exit</button><span class="sp"></span><button class="tb"
+          id="tSkip">Skip step</button><button class="tb p" id="tNext" hidden>Next</button></div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      'use strict';
+      /* Paste your YouTube link or video ID between the quotes, e.g. 'https://youtu.be/XXXXXXXXXXX' */
+      var VIDEO = '';
+
+      function $(s, r) { return (r || document).querySelector(s) }
+      function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c] }) }
+      /* video */
+      (function () {
+        var box = $('#vid'), id = '';
+        var m = String(VIDEO || '').match(/(?:youtu\.be\/|v=|embed\/|shorts\/)([\w-]{11})/) || String(VIDEO || '').match(/^([\w-]{11})$/);
+        if (m) id = m[1];
+        if (id) box.innerHTML = '<iframe src="https://www.youtube-nocookie.com/embed/' + id + '?rel=0" title="YouRMS video tutorial" loading="lazy" allow="accelerometer; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>';
+        else box.innerHTML = '<div class="vid-ph"><i class="fas fa-circle-play"></i><b>Video tutorial coming soon</b><span>Until then, try the practice screen below.</span></div>';
+      })();
+
+      /* demo data (made-up teachers) */
+      var COURSES = {
+        'CSE 1201': {
+          name: 'Intro to Programming', secs: [
+            { n: '1', t: 'TA', tn: 'Demo Teacher A', d: ['Sun', 'Tue'], s: 650, e: 730, r: 4.2 },
+            { n: '2', t: 'TB', tn: 'Demo Teacher B', d: ['Mon', 'Wed'], s: 650, e: 730, r: 3.8 }]
+        },
+        'MAT 1101': {
+          name: 'Calculus I', secs: [
+            { n: '1', t: 'TC', tn: 'Demo Teacher C', d: ['Sun', 'Tue'], s: 660, e: 740, r: 4.5 },
+            { n: '2', t: 'TD', tn: 'Demo Teacher D', d: ['Mon', 'Wed'], s: 660, e: 740, r: 3.9 },
+            { n: '3', t: 'TC', tn: 'Demo Teacher C', d: ['Sun', 'Tue'], s: 740, e: 820, r: 4.5 }]
+        },
+        'ENG 1011': {
+          name: 'English Composition', secs: [
+            { n: '1', t: 'TE', tn: 'Demo Teacher E', d: ['Thu'], s: 540, e: 620, r: 4.0 },
+            { n: '2', t: 'TE', tn: 'Demo Teacher E', d: ['Thu'], s: 630, e: 710, r: 4.0 }]
+        }
+      };
+      var ORDER = Object.keys(COURSES), COL = ['#b14323', '#2f6b4f', '#2557a7'];
+      var added = [], picks = {}, ranks = {}, ticks = {}, maxDays = 3;
+      function fmt(m) { var h = Math.floor(m / 60), mm = m % 60, ap = h >= 12 ? 'pm' : 'am'; if (h > 12) h -= 12; if (h === 0) h = 12; return h + ':' + (mm < 10 ? '0' : '') + mm + ' ' + ap }
+      function sec(c, n) { return COURSES[c].secs.filter(function (x) { return x.n === n })[0] }
+      function over(a, b) { return a.d.some(function (d) { return b.d.indexOf(d) > -1 }) && a.s < b.e && b.s < a.e }
+      function clashOf(c, s) { for (var k in picks) { if (k === c) continue; var o = sec(k, picks[k]); if (over(s, o)) return { c: k, s: o, day: s.d.filter(function (d) { return o.d.indexOf(d) > -1 })[0] } } return null }
+      function npicks() { return Object.keys(picks).length }
+      function stars(r) { var h = ''; for (var i = 1; i <= 5; i++)h += '<i class="' + (r >= i - .25 ? 'fa-solid' : 'fa-regular') + ' fa-star"></i>'; return h }
+
+      /* render */
+      var elE = $('#sbEmpty'), elC = $('#sbCourses'), elCal = $('#sbCalWrap');
+      function render() {
+        elE.hidden = added.length > 0;
+        elC.innerHTML = added.map(function (c) {
+          return '<div class="course fade"><h4>' + c + ' <small>' + COURSES[c].name + '</small></h4><div class="cards">' + COURSES[c].secs.map(function (s) {
+            var sel = picks[c] === s.n, cl = !sel && clashOf(c, s);
+            return '<div class="cd' + (sel ? ' sel' : '') + (cl ? ' clash' : '') + '" data-c="' + c + '" data-n="' + s.n + '"><span class="bx">' + (sel ? '<i class="fas fa-check"></i>' : '') + '</span><span class="tg">Section:</span> ' + s.n + '<br><span class="tg">Teacher:</span> <span class="tl" data-t="' + s.t + '">' + s.t + ' - ' + s.tn + '</span><div class="rate"><span>' + stars(s.r) + '</span>' + s.r.toFixed(1) + ' <button class="rev-btn" data-t="' + s.t + '">see review details</button></div><span class="tg">Days:</span> ' + s.d.join(' ') + '<br><span class="tg">Time:</span> ' + fmt(s.s) + ' - ' + fmt(s.e) + '</div>'
+          }).join('') + '</div></div>'
+        }).join('');
+        $('#sbBuild').hidden = !added.length;
+        $('#sbShare').hidden = !npicks();
+        renderCal();
+      }
+      function renderCal() {
+        var ks = Object.keys(picks); if (!ks.length) { elCal.hidden = true; elCal.innerHTML = ''; return }
+        var days = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu'], min = 1e9, max = 0, hrs = 0, used = {};
+        ks.forEach(function (k) { var s = sec(k, picks[k]); min = Math.min(min, s.s); max = Math.max(max, s.e); hrs += (s.e - s.s) * s.d.length / 60; s.d.forEach(function (d) { used[d] = 1 }) });
+        var g0 = Math.floor((min - 30) / 60) * 60, g1 = Math.ceil((max + 30) / 60) * 60, T = g1 - g0;
+        var cols = days.filter(function (d) { return used[d] }).map(function (d) {
+          return '<div class="col"><em>' + d + '</em>' + ks.filter(function (k) { return sec(k, picks[k]).d.indexOf(d) > -1 }).map(function (k) { var s = sec(k, picks[k]); return '<div class="blk" style="top:' + ((s.s - g0) / T * 100) + '%;height:' + ((s.e - s.s) / T * 100) + '%;background:' + COL[ORDER.indexOf(k)] + '">' + k + '</div>' }).join('') + '</div>'
+        }).join('');
+        elCal.hidden = false;
+        elCal.innerHTML = '<div class="calbox fade"><h4><i class="fas fa-calendar-week"></i> Your week</h4><div class="stats"><div class="stat"><b>' + Object.keys(used).length + '</b><span>days on campus</span></div><div class="stat"><b>' + (Math.round(hrs * 10) / 10) + '</b><span>class hours / week</span></div><div class="stat"><b>' + fmt(min) + '</b><span>earliest start</span></div><div class="stat"><b>' + fmt(max) + '</b><span>latest finish</span></div></div><div class="cal">' + cols + '</div></div>';
+      }
+
+      /* dialogs */
+      function closeD() { document.querySelectorAll('.dlg.show').forEach(function (d) { d.classList.remove('show') }) }
+      function openD(id) { closeD(); $('#' + id).classList.add('show') }
+      $('#sb').addEventListener('click', function (e) {
+        if (e.target.closest('[data-close]')) closeD();
+        else if (e.target.classList && e.target.classList.contains('dlg')) closeD();
+      });
+
+      /* add dialog */
+      function paintAdd() {
+        var q = $('#acInput').value.replace(/\s+/g, '').toUpperCase();
+        $('#acList').innerHTML = ORDER.filter(function (c) { return !q || ticks[c] || c.replace(/ /g, '').indexOf(q) > -1 || COURSES[c].name.toUpperCase().replace(/\s+/g, '').indexOf(q) > -1 }).map(function (c) {
+          return '<label class="lrow' + (ticks[c] ? ' on' : '') + '"><input type="checkbox" data-c="' + c + '"' + (ticks[c] ? ' checked' : '') + '><b>' + c + '</b><span>' + COURSES[c].name + '</span></label>'
+        }).join('') || '<div class="help">No match.</div>';
+        var ok = ticks['CSE 1201'] && ticks['MAT 1101'], n = Object.keys(ticks).filter(function (k) { return ticks[k] }).length;
+        $('#acAdd').disabled = !ok; $('#acAdd').textContent = n > 1 ? 'Add ' + n + ' courses' : 'Add';
+        $('#acNote').textContent = ok ? '' : 'Tick CSE 1201 and MAT 1101';
+      }
+      $('#acInput').addEventListener('input', function () { paintAdd(); emit('typed') });
+      $('#acList').addEventListener('change', function (e) { var c = e.target.getAttribute('data-c'); if (c) { ticks[c] = e.target.checked; paintAdd() } });
+      $('#acAdd').addEventListener('click', function () {
+        added = ORDER.filter(function (c) { return ticks[c] }); closeD(); render(); emit('added');
+      });
+      $('#sbAdd').addEventListener('click', function () { $('#acInput').value = ''; paintAdd(); openD('dAdd'); emit('addOpen'); setTimeout(function () { $('#acInput').focus({ preventScroll: true }) }, 50) });
+
+      /* cards */
+      elC.addEventListener('click', function (e) {
+        var tl = e.target.closest('.tl'), rb = e.target.closest('.rev-btn'), cd = e.target.closest('.cd');
+        if (tl) { showTeacher(tl.getAttribute('data-t')); return }
+        if (rb) { showReview(rb.getAttribute('data-t')); return }
+        if (!cd) return;
+        var c = cd.getAttribute('data-c'), n = cd.getAttribute('data-n');
+        if (picks[c] === n) { delete picks[c]; render(); return }
+        var cl = clashOf(c, sec(c, n));
+        if (cl) { $('#msgTxt').innerHTML = 'Clashes with <b>' + cl.c + ' Sec ' + cl.s.n + '</b> on <b>' + cl.day + '</b> at <b>' + fmt(cl.s.s) + ' - ' + fmt(cl.s.e) + '</b>. Nothing was added.'; openD('dMsg'); emit('clashTapped'); return }
+        picks[c] = n; render(); emit('picked'); if (npicks() >= 2) emit('picked2');
+      });
+      function teacherName(t) { for (var c in COURSES) { var s = COURSES[c].secs.filter(function (x) { return x.t === t })[0]; if (s) return s.tn } return t }
+      function showTeacher(t) { $('#tq').textContent = teacherName(t) + ' ULAB Faculty'; openD('dTeacher'); emit('teacherTap') }
+
+      /* review popup: form appears only after "Submit your review" */
+      function showReview(t) {
+        var r = [4.4, 4.1, 4.1];
+        $('#rvBox').innerHTML = '<h4><span><span class="tl">' + t + ' - ' + teacherName(t) + '</span></span><button class="x" data-close aria-label="Close">&times;</button></h4><div style="font-size:1.4rem;font-weight:800"><span style="color:var(--accent)">' + stars(4.2) + '</span> 4.20</div><div class="help" style="margin:.1rem 0">9 student evaluations (demo)</div><div class="tiles"><div><span>Behavior</span><b>4.4 / 5</b></div><div><span>Teaching</span><b>4.1 / 5</b></div><div><span>Marking</span><b>4.1 / 5</b></div><div><span>Overall</span><b>4.2 / 5</b></div></div><div class="help" style="margin-top:0">Overall is calculated from the other three.</div><div class="cta" id="rvCta"><p>Had this faculty? Share your experience anonymously.</p><button class="b p" id="rvOpen"><i class="fas fa-pen-to-square"></i> Submit your review</button></div><div id="rvWrap"></div>';
+        openD('dRev'); emit('reviewOpen');
+      }
+      $('#rvBox').addEventListener('click', function (e) {
+        if (e.target.closest('#rvOpen')) {
+          $('#rvCta').style.display = 'none';
+          var rate = function (k, l) { return '<fieldset class="fs"><legend>' + l + '</legend><div class="opts">' + [1, 2, 3, 4, 5].map(function (n) { return '<div><input type="radio" name="rv_' + k + '" id="rv_' + k + n + '" value="' + n + '"><label for="rv_' + k + n + '">' + n + '</label></div>' }).join('') + '</div></fieldset>' };
+          $('#rvWrap').innerHTML = '<form id="rvForm" class="fade" novalidate><h4 style="margin-top:.8rem">Your review</h4>' + rate('b', 'Behavior') + rate('t', 'Teaching quality') + rate('m', 'Marking fairness') + '<textarea class="ta" placeholder="Comment (optional)"></textarea><div class="err" id="rvErr" hidden></div><div class="dact"><button type="submit" class="b p">Send review</button></div></form>';
+          $('#rvWrap').scrollIntoView({ block: 'nearest' }); emit('formOpen');
+        }
+      });
+      $('#rvBox').addEventListener('submit', function (e) {
+        e.preventDefault();
+        var f = e.target, ok = ['b', 't', 'm'].every(function (k) { return f.querySelector('input[name=rv_' + k + ']:checked') });
+        if (!ok) { $('#rvErr').textContent = 'Please give all three ratings.'; $('#rvErr').hidden = false; return }
+        $('#rvWrap').innerHTML = '<div class="ok fade"><i class="fa-solid fa-circle-check"></i><div><b>Thank you! Your review was submitted.</b><span>Practice only: nothing was really sent.</span></div></div>';
+        emit('sent');
+      });
+
+      /* builder */
+      function teachersOf(c) { var u = []; COURSES[c].secs.forEach(function (s) { if (u.indexOf(s.t) < 0) u.push(s.t) }); return u }
+      function paintBuild(res) {
+        $('#bdBox').innerHTML = '<h4>Routine Builder <button class="x" data-close aria-label="Close">&times;</button></h4><div class="help" style="margin-top:0">Tap teachers in the order you like them. Skip a course to allow everyone.</div>' +
+          added.map(function (c) { var rk = ranks[c] || []; return '<div style="margin-bottom:.6rem"><b>' + c + '</b><div style="margin-top:.3rem">' + teachersOf(c).map(function (t) { var i = rk.indexOf(t); return '<button class="chip' + (i > -1 ? ' r' : '') + '" data-c="' + c + '" data-t="' + t + '">' + (i > -1 ? '<b>' + (i + 1) + '</b>' : '') + teacherName(t) + '</button>' }).join('') + '</div></div>' }).join('') +
+          '<div style="margin:.3rem 0">Most days on campus <span class="stp"><button data-d="-1" aria-label="Fewer">&minus;</button><b>' + maxDays + '</b><button data-d="1" aria-label="More">+</button></span></div><div class="dact"><button class="b p" id="bdGo"><i class="fas fa-wand-magic-sparkles"></i> Build my routine</button></div><div id="bdRes">' + (res || '') + '</div>';
+      }
+      function solve() {
+        var out = [];
+        function rec(i, asg) {
+          if (i === added.length) {
+            var days = {}, tot = 0;
+            Object.keys(asg).forEach(function (c) { var s = sec(c, asg[c]); s.d.forEach(function (d) { days[d] = 1 }); var rk = ranks[c] || []; tot += rk.length ? (rk.indexOf(s.t) === 0 ? 1 : rk.indexOf(s.t) === 1 ? .7 : .4) : 1 });
+            var nd = Object.keys(days).length; if (nd > maxDays) return;
+            out.push({ a: JSON.parse(JSON.stringify(asg)), days: nd, score: Math.min(100, Math.round(50 + tot / added.length * 35 + (maxDays - nd) * 5)) }); return
+          }
+          var c = added[i];
+          COURSES[c].secs.forEach(function (s) {
+            var rk = ranks[c] || []; if (rk.length && rk.indexOf(s.t) < 0) return;
+            for (var k in asg) { if (over(s, sec(k, asg[k]))) return }
+            asg[c] = s.n; rec(i + 1, asg); delete asg[c];
+          });
+        }
+        rec(0, {}); out.sort(function (a, b) { return b.score - a.score }); return out.slice(0, 3);
+      }
+      $('#sbBuild').addEventListener('click', function () { paintBuild(); openD('dBuild'); emit('buildOpen') });
+      $('#bdBox').addEventListener('click', function (e) {
+        var ch = e.target.closest('.chip'), dd = e.target.closest('[data-d]'), go = e.target.closest('#bdGo'), use = e.target.closest('[data-use]');
+        if (ch) { var c = ch.getAttribute('data-c'), t = ch.getAttribute('data-t'), rk = ranks[c] = ranks[c] || [], i = rk.indexOf(t); if (i > -1) rk.splice(i, 1); else rk.push(t); paintBuild(); emit('ranked') }
+        else if (dd) { maxDays = Math.max(1, Math.min(5, maxDays + (+dd.getAttribute('data-d')))); paintBuild() }
+        else if (go) {
+          var r = solve(), h = r.length ? r.map(function (x, i) { return '<div class="res fade"><div class="h">Routine ' + (i + 1) + (i === 0 ? ' <span class="bd">Best</span>' : '') + ' <span class="bd">' + x.score + '/100</span><span style="color:var(--ink-faint);font-weight:500;font-size:.78rem">' + x.days + ' days</span></div><p>' + Object.keys(x.a).map(function (c) { return c + ' sec ' + x.a[c] }).join(' · ') + '</p><button class="b" data-use="' + i + '">Use this routine</button></div>' }).join('') : '<div class="err">No clash-free routine fits. Try more days or clear a teacher choice.</div>';
+          window.__res = r; paintBuild(h); emit('built');
+        }
+        else if (use) { picks = window.__res[+use.getAttribute('data-use')].a; closeD(); render() }
+      });
+
+      /* share + theme */
+      $('#sbShare').addEventListener('click', function () {
+        var p = Object.keys(picks).map(function (c) { return c.replace(/ /g, '') + '.' + picks[c] }).join(',');
+        var url = 'https://theyourms.github.io/?s=' + btoa(p || 'CSE1201.1').replace(/=/g, '').split('').reverse().join('');
+        $('#shUrl').textContent = url; var q = $('#qr'); q.innerHTML = '';
+        try { new QRCode(q, { text: url, width: 150, height: 150, correctLevel: QRCode.CorrectLevel.L }) } catch (e) { q.innerHTML = '<span class="help">QR needs an internet connection.</span>' }
+        openD('dShare'); emit('shareOpen');
+      });
+      $('#shCopy').addEventListener('click', function () { try { navigator.clipboard.writeText($('#shUrl').textContent) } catch (e) { } this.innerHTML = '<i class="fas fa-check"></i> Copied' });
+      function paintTheme() { $('#sbTheme').innerHTML = document.documentElement.getAttribute('data-theme') === 'dark' ? '<i class="fas fa-sun"></i>' : '<i class="fas fa-moon"></i>' }
+      paintTheme();
+      $('#sbTheme').addEventListener('click', function () {
+        var d = document.documentElement.getAttribute('data-theme') === 'dark';
+        if (d) document.documentElement.removeAttribute('data-theme'); else document.documentElement.setAttribute('data-theme', 'dark');
+        try { localStorage.setItem('theme', d ? 'light' : 'dark') } catch (e) { }
+        paintTheme(); var t = $('#tt'); if (t) t.innerHTML = d ? '<i class="fas fa-moon"></i>' : '<i class="fas fa-sun"></i>'; emit('theme');
+      });
+
+      /* ensure state so any step can be started directly */
+      function ensure(n) {
+        if (n >= 1 && !added.length) { added = ['CSE 1201', 'MAT 1101']; ticks = { 'CSE 1201': 1, 'MAT 1101': 1 } }
+        if (n === 1.5 && npicks() !== 1) picks = { 'CSE 1201': '1' };
+        if (n >= 2 && npicks() < 2) picks = { 'CSE 1201': '1', 'MAT 1101': '3' };
+      }
+
+      /* steps */
+      var q = function (s) { return function () { return $(s) } };
+      var STEPS = [
+        { k: 'addOpen', t: q('#sbAdd'), x: 'Tap the + button to add a course.', w: 'addOpen', need: 0 },
+        { k: 'type', t: q('#acInput'), x: 'Type CSE to search the list.', w: 'typed', need: 0, dlg: 'dAdd' },
+        { k: 'tick', t: q('#acBox'), x: 'The full list is back. Tick CSE 1201 and MAT 1101, then press Add.', w: 'added', need: 0, dlg: 'dAdd', enter: function () { $('#acInput').value = ''; paintAdd() } },
+        { k: 'pick1', t: function () { return $('#sbCourses .course .cards') }, x: 'Tap a section card to pick it. A green tick shows it is picked.', w: 'picked', need: 1 },
+        { k: 'clash', t: function () { return $('#sbCourses .cd.clash') }, x: 'Faded cards clash with your pick. Tap one to see why.', w: 'clashTapped', need: 1.5 },
+        { k: 'pick2', t: function () { return $('#sbCourses .course:nth-child(2) .cd:not(.clash):not(.sel)') || $('#sbCourses .cd:not(.clash):not(.sel)') }, x: 'Now pick a section in the other course that does not clash.', w: 'picked2', need: 1.5 },
+        { k: 'cal', t: q('#sbCalWrap'), x: 'Your week is drawn for you. Check days, hours and start time.', w: 'next', need: 2 },
+        { k: 'teacher', t: function () { return $('#sbCourses .tl') }, x: 'Tap a teacher name to look them up on the web.', w: 'teacherTap', need: 1 },
+        { k: 'rvOpen', t: function () { return $('#sbCourses .rev-btn') }, x: 'Tap "see review details" to read student ratings.', w: 'reviewOpen', need: 1 },
+        { k: 'formOpen', t: q('#rvOpen'), x: 'Tap "Submit your review". The form appears only now.', w: 'formOpen', need: 1, dlg: 'dRev', enter: function () { if (!$('#rvOpen')) showReview('TA') } },
+        { k: 'send', t: q('#rvForm'), x: 'Choose three ratings and press Send. The overall score is automatic.', w: 'sent', need: 1, dlg: 'dRev', enter: function () { if (!$('#rvOpen') && !$('#rvForm')) showReview('TA'); if ($('#rvOpen') && !$('#rvForm')) $('#rvOpen').click() } },
+        { k: 'buildOpen', t: q('#sbBuild'), x: 'Tap the sparkle button to build a routine for you.', w: 'buildOpen', need: 1 },
+        { k: 'build', t: q('#bdBox'), x: 'Tap a teacher you like, then press Build my routine.', w: 'built', need: 1, dlg: 'dBuild', enter: function () { if (!$('#bdBox').innerHTML) paintBuild() } },
+        { k: 'share', t: q('#sbShare'), x: 'Tap Share for a short link and a QR code.', w: 'shareOpen', need: 2 },
+        { k: 'theme', t: q('#sbTheme'), x: 'Tap to switch between light and dark.', w: 'theme', need: 0 },
+        { k: 'done', t: null, x: 'Done. You have tried every main feature.', w: 'next', need: 0, last: true }
+      ];
+      function idx(k) { for (var i = 0; i < STEPS.length; i++)if (STEPS[i].k === k) return i; return 0 }
+
+      /* tour engine: re-measures the target every frame, so the highlight can never drift */
+      var T = { on: false, i: 0, live: [], timer: 0 }, hole = $('#hole'), tip = $('#tip'), tour = $('#tour'), sb = $('#sb');
+      function emit(ev) {
+        if (!T.on) return;
+        for (var j = T.i; j < STEPS.length; j++) { if (STEPS[j].w === ev) { clearTimeout(T.timer); var at = T.i; T.timer = setTimeout(function () { if (T.on && T.i === at) go(j + 1) }, ev === 'typed' ? 900 : 550); return } }
+      }
+      function go(i) {
+        if (i >= STEPS.length) { stop(); return }
+        var s = STEPS[i]; T.i = i;
+        ensure(s.need);
+        if (s.dlg) { if (!$('#' + s.dlg).classList.contains('show')) openD(s.dlg); if (s.dlg === 'dAdd') paintAdd() } else closeD();
+        render();
+        if (s.enter) s.enter();
+        if (s.t && !s.t() && i < STEPS.length - 1) { go(i + 1); return }
+        $('#tn').textContent = s.last ? 'All done' : 'Step ' + (i + 1) + ' of ' + STEPS.length;
+        $('#tt2').textContent = s.x;
+        $('#tNext').hidden = !(s.w === 'next'); $('#tSkip').hidden = !!s.last;
+        $('#tNext').textContent = s.last ? 'Finish' : 'Next';
+        var t = s.t && s.t(); if (t) { var r = t.getBoundingClientRect(); if (r.top < 90 || r.bottom > innerHeight - 110) window.scrollTo({ top: scrollY + r.top - innerHeight * .3, behavior: 'instant' }) }
+      }
+      function frame() {
+        if (!T.on) return;
+        var s = STEPS[T.i], t = s.t && s.t();
+        T.live.forEach(function (e) { if (e !== t) e.classList.remove('live') }); T.live = [];
+        var vw = innerWidth, vh = innerHeight, tw = tip.offsetWidth, th = tip.offsetHeight;
+        if (!t) { hole.style.cssText = 'left:' + vw / 2 + 'px;top:' + vh / 2 + 'px;width:0;height:0;box-shadow:0 0 0 9999px rgba(8,10,14,.5)'; tip.style.left = Math.max(12, (vw - tw) / 2) + 'px'; tip.style.top = Math.max(12, (vh - th) / 2) + 'px' }
+        else {
+          t.classList.add('live'); T.live = [t];
+          var r = t.getBoundingClientRect(), p = 6;
+          hole.style.cssText = 'left:' + (r.left - p) + 'px;top:' + (r.top - p) + 'px;width:' + (r.width + p * 2) + 'px;height:' + (r.height + p * 2) + 'px';
+          if (vw > 640) {
+            var below = vh - r.bottom, top = below > th + 30 ? r.bottom + p + 10 : (r.top > th + 30 ? r.top - p - 10 - th : Math.max(12, vh - th - 12));
+            if (r.height > vh * .6) top = vh - th - 12;
+            tip.style.left = Math.min(Math.max(12, r.left + r.width / 2 - tw / 2), vw - tw - 12) + 'px'; tip.style.top = top + 'px';
+          }
+        }
+        requestAnimationFrame(frame);
+      }
+      function stop() { T.on = false; clearTimeout(T.timer); tour.classList.remove('on'); sb.classList.remove('tour-on'); document.querySelectorAll('.live').forEach(function (e) { e.classList.remove('live') }); closeD() }
+      function begin(i, fresh) {
+        if (fresh) { added = []; picks = {}; ranks = {}; ticks = {}; $('#bdBox').innerHTML = ''; $('#rvBox').innerHTML = '' }
+        $('#tryIntro').style.display = 'none';
+        $('#sbWrap').classList.add('open'); render();
+        var was = T.on; T.on = true; tour.classList.add('on'); sb.classList.add('tour-on');
+        setTimeout(function () {
+          $('#try').scrollIntoView({ block: 'start', behavior: 'smooth' });
+          setTimeout(function () { go(i); if (!was) requestAnimationFrame(frame) }, 450);
+        }, fresh ? 650 : 300);
+      }
+      $('#startTour').addEventListener('click', function () { begin(0, true) });
+      $('#tExit').addEventListener('click', stop);
+      $('#tSkip').addEventListener('click', function () { go(T.i + 1) });
+      $('#tNext').addEventListener('click', function () { go(T.i + 1) });
+      document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && T.on) stop() });
+
+      /* feature list */
+      var F = [
+        ['fa-plus', 'Add courses in bulk', 'Type full codes separated by commas, search by part of a code or course name, and tick many at once. UNESCO codes work too.', 'addOpen'],
+        ['fa-hand-pointer', 'Pick sections', 'Tap anywhere on a card or table row. A green tick shows your pick in both card and table view.', 'pick1'],
+        ['fa-triangle-exclamation', 'Clash detection', 'Sections that overlap your picks fade out. Tap one to see which class it clashes with.', 'clash'],
+        ['fa-calendar-week', 'Weekly calendar', 'See your whole week with days on campus, class hours, earliest start and latest finish.', 'cal'],
+        ['fa-magnifying-glass', 'Teacher lookup', 'Tap any teacher name to search the full name plus ULAB Faculty in a popup.', 'teacher'],
+        ['fa-star', 'Ratings and reviews', 'Stars, individual reviews and an overall score that is calculated from behavior, teaching and marking.', 'rvOpen'],
+        ['fa-pen-to-square', 'Submit a review', 'The form appears only when you tap Submit your review, and the teacher is already filled in. It is anonymous.', 'formOpen'],
+        ['fa-wand-magic-sparkles', 'Routine Builder', 'Rank teachers, set most days and a time window, and get clash-free routines with scores out of 100.', 'buildOpen'],
+        ['fa-share-nodes', 'Share link and QR', 'A short link and a QR code that scans fast. Share one routine or all of them.', 'share'],
+        ['fa-moon', 'Dark mode', 'Switch light and dark any time. It is remembered on every page.', 'theme'],
+        ['fa-layer-group', 'Multiple routines', 'Keep Plan A, Plan B and more. Rename, duplicate or delete each one. In the app.', ''],
+        ['fa-table', 'Card and table view', 'Switch how sections and your courses are shown. The app remembers your choice. In the app.', ''],
+        ['fa-graduation-cap', 'Course names and exams', 'Your Courses shows the code, course name, teacher, time, room and exam day. In the app.', ''],
+        ['fa-download', 'Download as picture', 'Save your courses or calendar as a PNG with a QR code on it. In the app.', ''],
+        ['fa-file-import', 'Open a shared link', 'Replace your routines, add to them, or cancel. Nothing changes until you choose. In the app.', ''],
+        ['fa-mobile-screen', 'Made for phones', 'Swipe a course card sideways to delete it, and drag the builder header down to close it. In the app.', ''],
+        ['fa-arrow-rotate-right', 'Restart', 'Clears all your courses, picks and routines from this browser. Your theme is kept. In the app.', '']
+      ];
+      $('#fgrid').innerHTML = F.map(function (f) { return '<div class="card"><h3><i class="fas ' + f[0] + '"></i>' + f[1] + '</h3><p>' + f[2] + '</p>' + (f[3] ? '<button class="go" data-k="' + f[3] + '">Try it &rarr;</button>' : '') + '</div>' }).join('');
+      $('#fgrid').addEventListener('click', function (e) { var b = e.target.closest('.go'); if (!b) return; begin(idx(b.getAttribute('data-k')), !added.length && !T.on) });
+      if (location.hash === '#tour') setTimeout(function () { begin(0, true) }, 300);
+    })();
+  </script>
+</body>
+
+</html>
