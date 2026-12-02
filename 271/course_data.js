@@ -1194,6 +1194,8 @@ const COURSE_DATA = {
 
 "CSE 4465": "Natural Language Processing",
 
+"CSE 4467": "Topics of Current Interest",
+
 // =================================================================================
 // --- End of CSE Course Allocation Spring 2027 ---
 // =================================================================================
