@@ -94,7 +94,7 @@
     banner.innerHTML =
       '<div class="yourms-banner-inner">' +
       '<div class="yourms-banner-text">' +
-      '<strong>Last updated: November 29, 2026 at 03:21 PM. </strong> Get update on E-mail <a href="subscribe.html" id="yourms-subscribe-link">Subscribe</a>' +
+      '<strong>Last updated on December 02, 2026 at 01:29 PM with revised schedule. </strong> Get update on E-mail <a href="subscribe.html" id="yourms-subscribe-link">Subscribe</a>' +
       '</div>' +
       "</div>";
 
