@@ -1,0 +1,148 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<!-- This site is hosted on Netlify. Anyone can build and deploy a site
+     like this one for free: https://netlify.new/?utm_campaign=loops&utm_source=ai-legible&utm_medium=owned&utm_content=comment&utm_id=0127eeeb-682b-45e1-af47-bbaf461f4eda
+     Netlify hosting facts for this site: static/SSR served via Netlify Edge. -->
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Download Presentation</title>
+
+<style>
+    * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+    }
+
+    body {
+        min-height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        padding: 20px;
+        background: #f4f7fb;
+        font-family: 'Segoe UI', Arial, sans-serif;
+    }
+
+    .download-card {
+        width: 100%;
+        max-width: 480px;
+        padding: 28px;
+        background: #fff;
+        border: 1px solid #e5eaf1;
+        border-radius: 18px;
+        box-shadow: 0 12px 40px rgba(25,45,75,.07);
+    }
+
+    .file-info {
+        display: flex;
+        align-items: center;
+        gap: 15px;
+        margin-bottom: 25px;
+    }
+
+    .file-icon {
+        width: 55px;
+        height: 55px;
+        flex-shrink: 0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: #fff0ee;
+        color: #e34d42;
+        border-radius: 13px;
+        font-size: 23px;
+        font-weight: 800;
+    }
+
+    .file-name {
+        color: #243650;
+        font-size: 14px;
+        font-weight: 700;
+        line-height: 1.5;
+        overflow-wrap: anywhere;
+    }
+
+    .file-type {
+        margin-top: 5px;
+        color: #94a3b8;
+        font-size: 10px;
+        font-weight: 700;
+        letter-spacing: 1px;
+    }
+
+    .download-btn {
+        width: 100%;
+        padding: 16px;
+        border: none;
+        border-radius: 11px;
+        background: #13885e;
+        color: white;
+        font-size: 15px;
+        font-weight: 700;
+        cursor: pointer;
+        transition: .2s;
+    }
+
+    .download-btn:hover {
+        background: #0d704c;
+        transform: translateY(-2px);
+        box-shadow: 0 7px 18px rgba(19,136,94,.2);
+    }
+
+
+</style>
+</head>
+
+<body>
+
+<div class="download-card">
+
+    <div class="file-info">
+        <div class="file-icon">P</div>
+
+        <div>
+            <div class="file-name" id="fileName">Loading...</div>
+            <div class="file-type" id="fileType">FILE</div>
+        </div>
+    </div>
+
+    <button class="download-btn" onclick="downloadFile()">
+        Download File
+    </button>
+
+
+
+</div>
+
+<script>
+
+    const fileUrl = "Loyfinity.pptx";
+
+    const fileName = "CSE3200__Group_04_Presentation_LoyFinity.pptx";
+
+
+
+    document.getElementById("fileName").textContent = fileName;
+
+    const extension = fileName.split(".").pop().toUpperCase();
+   
+ document.getElementById("fileType").textContent =
+        extension + " FILE";
+
+
+    function downloadFile() {
+        const link = document.createElement("a");
+        link.href = fileUrl;
+        link.download = fileName;
+
+        document.body.appendChild(link);
+        link.click();
+        link.remove();
+    }
+</script>
+
+</body>
+</html>
